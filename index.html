@@ -266,6 +266,7 @@
       cursor: pointer;
       transition: transform 0.1s, opacity 0.15s;
       line-height: 1.25;
+      text-decoration: none;
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary {
@@ -277,6 +278,16 @@
       background: linear-gradient(135deg, #d19f45 0%, #9f7122 100%);
       color: #fff;
       box-shadow: 0 4px 14px rgba(184,137,58,0.32);
+    }
+    .btn-max {
+      background: linear-gradient(135deg, #2768f5 0%, #1648bd 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(22, 72, 189, 0.25);
+    }
+    .btn-tg {
+      background: linear-gradient(135deg, #2aabee 0%, #1d87c2 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(29, 135, 194, 0.25);
     }
     .btn-outline {
       background: #fff;
@@ -516,11 +527,11 @@
       display: block;
     }
 
-    /* Paywall Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(13, 28, 22, 0.76);
+      background: rgba(13, 28, 22, 0.78);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -533,13 +544,36 @@
       max-width: 560px;
       border-radius: 24px 24px 0 0;
       padding: 22px 18px 28px;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
       animation: slideUp 0.25s ease;
     }
     @keyframes slideUp {
       from { transform: translateY(100%); }
       to { transform: translateY(0); }
+    }
+    .order-preview-box {
+      background: #f7f5ef;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13px;
+      line-height: 1.42;
+      color: var(--text);
+      white-space: pre-wrap;
+      margin: 10px 0 12px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .copy-status {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--success);
+      background: var(--success-bg);
+      padding: 8px 11px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: none;
     }
     .rule-pill {
       background: var(--gold-bg);
@@ -837,9 +871,40 @@
   </div>
 </div>
 
+<!-- ORDER DISPATCH MODAL (MAX + TELEGRAM + AUTO-COPY, NO BLACK SCREEN) -->
+<div class="modal-backdrop" id="orderModal" onclick="if(event.target===this) closeOrderModal()">
+  <div class="modal-sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:12px; font-weight:800; color:var(--primary); text-transform:uppercase;">ОФОРМЛЕНИЕ ЗАЯВКИ</span>
+      <button type="button" onclick="closeOrderModal()" style="background:none; border:none; font-size:22px; cursor:pointer;">✕</button>
+    </div>
+    <h2 id="orderModalTitle" style="font-size:18px; margin-top:4px;">Заявка готова к отправке</h2>
+    <p style="font-size:13px; margin-bottom:6px;">Выберите удобный мессенджер ниже. Текст заявки автоматически скопирован — просто вставьте его в чат, если он не подставится сам:</p>
+
+    <div id="copyStatusBadge" class="copy-status">✅ Текст заявки скопирован в буфер обмена!</div>
+
+    <div id="orderPreviewText" class="order-preview-box"></div>
+
+    <div class="input-group">
+      <a id="btnOpenMax" href="https://max.ru/u/f9LHodD0cOK3zR_DBlChR67ifxzT36wkq9wb5m3euPMS7ABNg7AqP45b6II" target="_blank" rel="noopener noreferrer" class="btn btn-max" onclick="copyOrderTextOnly()">
+        💬 Отправить заявку в MAX
+      </a>
+      <a id="btnOpenTg" href="https://t.me/Ilgiz_khusainov" target="_blank" rel="noopener noreferrer" class="btn btn-tg" onclick="copyOrderTextOnly()">
+        ✈️ Отправить заявку в Telegram
+      </a>
+      <button type="button" class="btn btn-outline btn-sm" onclick="copyOrderTextOnly()">
+        📋 Скопировать текст заявки ещё раз
+      </button>
+    </div>
+  </div>
+</div>
+
 <script>
   const FREE_LIMIT = 5;
   const PRO_LIMIT = 200;
+
+  const MAX_PROFILE_URL = "https://max.ru/u/f9LHodD0cOK3zR_DBlChR67ifxzT36wkq9wb5m3euPMS7ABNg7AqP45b6II";
+  const TG_CONTACT_URL = "https://t.me/Ilgiz_khusainov?text=";
 
   let state = JSON.parse(localStorage.getItem('arch_state_v5') || 'null') || {
     isPro: false,
@@ -851,8 +916,7 @@
   let pendingPhotoDataUrl = null;
   let editingDreamId = null;
   let rewriteIndex = 0;
-
-  const ORDER_CONTACT_URL = "https://t.me/Ilgiz_khusainov?text=";
+  let currentOrderMessage = '';
 
   const spheres = [
     { id: 'meaning', ru: '1. Смыслы и внутренний стержень', ph: 'Я живу в согласии со своими ценностями, каждый день нахожу время для тишины и благодарности...' },
@@ -1256,7 +1320,47 @@
     }
   }
 
+  function copyTextSafe(text) {
+    const statusEl = document.getElementById('copyStatusBadge');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        statusEl.style.display = 'block';
+        statusEl.textContent = '✅ Текст заявки скопирован! Вставьте его в сообщение в MAX или Telegram.';
+      }).catch(() => {
+        fallbackCopy(text, statusEl);
+      });
+    } else {
+      fallbackCopy(text, statusEl);
+    }
+  }
+
+  function fallbackCopy(text, statusEl) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      statusEl.style.display = 'block';
+      statusEl.textContent = '✅ Текст заявки скопирован! Вставьте его в сообщение в MAX или Telegram.';
+    } catch (e) {
+      statusEl.style.display = 'block';
+      statusEl.textContent = '📋 Выделите и скопируйте текст заявки из рамки ниже:';
+    }
+  }
+
+  function copyOrderTextOnly() {
+    if (currentOrderMessage) {
+      copyTextSafe(currentOrderMessage);
+    }
+  }
+
   function orderPackage(pkgName, price) {
+    closePaywall();
     const name = state.userName || 'Клиент';
     const songGoals = (document.getElementById('songGoalsInput')?.value || '').trim();
     const songMood = document.getElementById('songMood')?.value || '';
@@ -1275,7 +1379,18 @@
         '• Обращение: ' + songPronoun;
     }
 
-    window.open(ORDER_CONTACT_URL + encodeURIComponent(msg), '_blank');
+    currentOrderMessage = msg;
+    document.getElementById('orderModalTitle').textContent = pkgName + ' — ' + price.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('orderPreviewText').textContent = msg;
+    document.getElementById('btnOpenMax').href = MAX_PROFILE_URL;
+    document.getElementById('btnOpenTg').href = TG_CONTACT_URL + encodeURIComponent(msg);
+    document.getElementById('orderModal').classList.add('open');
+
+    copyTextSafe(msg);
+  }
+
+  function closeOrderModal() {
+    document.getElementById('orderModal').classList.remove('open');
   }
 
   function openPaywall() {
