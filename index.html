@@ -6,8 +6,11 @@
   <meta name="theme-color" content="#144434" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Архитектор Сценария — Мои Цели и Карта Жизни</title>
+  <title>Архитектор Сценария — Ручной Макет А1 и Цели</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Marck+Script&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f5f2ea;
@@ -34,7 +37,6 @@
       color: var(--text);
       padding-bottom: 92px;
     }
-    /* Rich Hero Header */
     header {
       background: radial-gradient(circle at top right, #236b53 0%, #144434 55%, #0c2b21 100%);
       color: #fff;
@@ -323,8 +325,12 @@
       margin-bottom: 10px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
+    .dream-item.editing {
+      border: 2px solid var(--gold);
+      background: #fffdf8;
+    }
     .dream-item.done {
-      opacity: 0.72;
+      opacity: 0.75;
       background: var(--success-bg);
     }
     .dream-item.done .dream-text {
@@ -377,7 +383,8 @@
     }
     .dream-actions {
       display: flex;
-      gap: 6px;
+      gap: 5px;
+      flex-shrink: 0;
     }
     .icon-btn {
       background: #faf8f3;
@@ -424,7 +431,7 @@
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
-    /* A1 Preview Box */
+    /* Horizontal A1 Poster Preview Box */
     .a1-preview-wrap {
       background: #e9e4d7;
       padding: 10px;
@@ -435,28 +442,79 @@
     }
     .a1-preview-wrap canvas {
       width: 100%;
-      max-width: 380px;
+      max-width: 520px;
+      aspect-ratio: 841 / 594;
       height: auto;
       border-radius: 8px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.16);
       background: #fff;
     }
-    .service-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+
+    /* Checkable Additional Formats */
+    .format-check-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
       margin-bottom: 10px;
       background: #fcfbf8;
       display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .format-check-card.selected {
+      border-color: var(--primary);
+      background: var(--gold-bg);
+    }
+    .format-check-card input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .format-body {
+      flex: 1;
+    }
+    .format-title-row {
+      display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .format-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
     }
     .service-price {
       font-weight: 800;
       color: var(--primary);
-      font-size: 14px;
+      font-size: 13.5px;
       white-space: nowrap;
+    }
+    .format-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .baguette-select-wrap {
+      margin-top: 8px;
+    }
+    .selected-total-bar {
+      background: #f2efe6;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 10px 0 12px;
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     /* Paywall Modal */
@@ -526,7 +584,7 @@
     </div>
     <div class="header-actions">
       <span id="proBadge" class="pro-pill">PRO</span>
-      <button class="lang-btn" onclick="toggleLang()" id="langToggle">TAT</button>
+      <button type="button" class="lang-btn" onclick="toggleLang()" id="langToggle">TAT</button>
     </div>
   </div>
   <div class="hero-quote">
@@ -541,7 +599,7 @@
   <div id="tab-dreams" class="tab-pane active">
     <div class="card composer-card">
       <div class="stats-strip">
-        <span class="stats-label" data-i18n="dreamsCounterLabel">Мои цели и мечты</span>
+        <span class="stats-label" id="composerHeading" data-i18n="dreamsCounterLabel">Мои цели и мечты</span>
         <span class="stats-badge" id="dreamsCountText">0</span>
       </div>
       <div class="progress-wrap">
@@ -581,7 +639,8 @@
 
         <div style="display:flex; gap:8px;">
           <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="smartRewriteDream()" data-i18n="btnRewrite">✨ Улучшить</button>
-          <button type="button" class="btn btn-primary" style="flex:1.4;" onclick="addDream()" data-i18n="btnAddDream">+ Добавить цель</button>
+          <button type="button" class="btn btn-primary" style="flex:1.4;" id="submitDreamBtn" onclick="addDream()" data-i18n="btnAddDream">+ Добавить цель</button>
+          <button type="button" class="btn btn-outline btn-sm" style="display:none; width:auto;" id="cancelEditBtn" onclick="cancelEditDream()">Отмена</button>
         </div>
       </div>
     </div>
@@ -602,61 +661,97 @@
     </div>
   </div>
 
-  <!-- TAB 3: A1 POSTER GENERATOR & SERVICES -->
+  <!-- TAB 3: HORIZONTAL A1 POSTER GENERATOR & CHECKABLE ADDITIONAL FORMATS -->
   <div id="tab-poster" class="tab-pane">
     <div class="card">
-      <h2>🖼️ Дизайн-макет постера А1</h2>
-      <p>Автоматически собирает ваши цели, фото-визуализации и сценарий в единый плакат формата <strong>А1 (594 × 841 мм)</strong>.</p>
+      <h2>🖼️ Горизонтальный макет постера А1</h2>
+      <p>Собирает ваши цели, фото и сценарий в альбомный плакат <strong>А1 (841 × 594 мм)</strong> с ручной композицией, штрихами и рукописным шрифтом.</p>
 
       <div class="row-2" style="margin-bottom:8px;">
         <select id="posterTheme" onchange="renderA1Poster()">
-          <option value="emerald">🎨 Изумруд и Золото</option>
-          <option value="navy">🌌 Глубокий синий и Золото</option>
-          <option value="cream">📜 Классический пергамент</option>
+          <option value="kraft">✍️ Крафт и тушь (ручная работа)</option>
+          <option value="emerald">🌿 Изумруд и золотое перо</option>
+          <option value="cream">📜 Тёплый пергамент и сепия</option>
         </select>
         <button type="button" class="btn btn-outline btn-sm" onclick="renderA1Poster()">🔄 Обновить макет</button>
       </div>
 
       <div class="a1-preview-wrap">
-        <canvas id="a1Canvas" width="1190" height="1684"></canvas>
+        <canvas id="a1Canvas" width="1684" height="1190"></canvas>
         <div style="font-size:11px; color:var(--muted); margin-top:6px;">
-          Предпросмотр А1 с водяным знаком. Чистый оригинал без водяного знака печатается на плотной бумаге и отправляется почтой.
+          Горизонтальный предпросмотр А1 с водяным знаком. Чистый макет без водяного знака печатается на плотной бумаге и отправляется почтой.
         </div>
       </div>
 
       <button type="button" class="btn btn-primary" style="margin-bottom:10px;" onclick="downloadA1Preview()">
-        ⬇️ Скачать макет А1 (с водяным знаком)
-      </button>
-      <button type="button" class="btn btn-gold" onclick="orderService('Печать постера А1 без водяного знака + отправка почтой', 1200)">
-        📦 Заказать печать А1 на бумаге — 1 200 ₽
+        ⬇️ Скачать горизонтальный макет А1 (с водяным знаком)
       </button>
     </div>
 
     <div class="card">
-      <h3>🎁 Дополнительные форматы воплощения</h3>
-      <div class="service-card">
-        <div>
-          <div style="font-weight:700; font-size:14px;">🖼️ Оформление в багетную рамку</div>
-          <div style="font-size:12px; color:var(--muted);">5 видов багета на выбор под ваш интерьер</div>
+      <h3>☑️ Выберите нужные форматы (можно отметить несколько)</h3>
+      <p style="font-size:12.5px;">Поставьте галочки на тех позициях, которые хотите заказать или оформить:</p>
+
+      <label class="format-check-card selected" id="fmtCard_a1">
+        <input type="checkbox" id="fmt_a1" checked onchange="updateSelectedFormats()" />
+        <div class="format-body">
+          <div class="format-title-row">
+            <span class="format-title">Печать постера А1 без водяного знака + почта</span>
+            <span class="service-price">1 200 ₽</span>
+          </div>
+          <div class="format-sub">Плотная бумага, ручная стилизация, отправка почтой в тубусе</div>
         </div>
-        <div class="service-price">3 000–8 000 ₽</div>
-      </div>
-      <div class="service-card">
-        <div>
-          <div style="font-weight:700; font-size:14px;">📖 Книга «Сценарий жизни» (16 стр.)</div>
-          <div style="font-size:12px; color:var(--muted);">Дизайн, ваши фото и текст в печатной/PDF книге</div>
+      </label>
+
+      <label class="format-check-card" id="fmtCard_baguette">
+        <input type="checkbox" id="fmt_baguette" onchange="updateSelectedFormats()" />
+        <div class="format-body">
+          <div class="format-title-row">
+            <span class="format-title">Багетная рамка (вставка макета в раму)</span>
+            <span class="service-price" id="baguettePriceLabel">3 000–8 000 ₽</span>
+          </div>
+          <div class="format-sub">5 вариантов оформления багета под ваш интерьер</div>
+          <div class="baguette-select-wrap" onclick="event.stopPropagation()">
+            <select id="baguetteVariant" onchange="updateSelectedFormats()">
+              <option value="Вариант 1 — Классический тонкий багет (3 000 ₽)" data-price="3000">1. Тонкий багет — 3 000 ₽</option>
+              <option value="Вариант 2 — Натуральное дерево (4 000 ₽)" data-price="4000">2. Натуральное дерево — 4 000 ₽</option>
+              <option value="Вариант 3 — Резной багет с паспарту (5 000 ₽)" data-price="5000">3. Резной багет с паспарту — 5 000 ₽</option>
+              <option value="Вариант 4 — Премиум-багет «Золото/Венге» (6 500 ₽)" data-price="6500">4. Премиум-багет — 6 500 ₽</option>
+              <option value="Вариант 5 — Мастерская VIP-оформление в раму (8 000 ₽)" data-price="8000">5. Мастерская VIP-багет — 8 000 ₽</option>
+            </select>
+          </div>
         </div>
-        <div class="service-price">от 1 000 ₽</div>
-      </div>
-      <div class="service-card">
-        <div>
-          <div style="font-weight:700; font-size:14px;">🎵 Личная мотивирующая песня</div>
-          <div style="font-size:12px; color:var(--muted);">Трек по вашим целям для ежедневного пропевания</div>
+      </label>
+
+      <label class="format-check-card" id="fmtCard_book">
+        <input type="checkbox" id="fmt_book" onchange="updateSelectedFormats()" />
+        <div class="format-body">
+          <div class="format-title-row">
+            <span class="format-title">Книга «Сценарий жизни» (16 страниц)</span>
+            <span class="service-price">от 1 000 ₽</span>
+          </div>
+          <div class="format-sub">Индивидуальный дизайн, ваши фото и текст на 16 страницах</div>
         </div>
-        <div class="service-price">1 000 ₽</div>
+      </label>
+
+      <label class="format-check-card" id="fmtCard_song">
+        <input type="checkbox" id="fmt_song" onchange="updateSelectedFormats()" />
+        <div class="format-body">
+          <div class="format-title-row">
+            <span class="format-title">Мотивирующая песня по вашим целям</span>
+            <span class="service-price">1 000 ₽</span>
+          </div>
+          <div class="format-sub">Личный трек на основе ваших мечт для ежедневного пропевания</div>
+        </div>
+      </label>
+
+      <div class="selected-total-bar">
+        <span id="selectedCountText">Выбрано позиций: 1</span>
+        <span id="selectedSumText">Ориентир: 1 200 ₽</span>
       </div>
-      <button type="button" class="btn btn-outline" onclick="orderService('Заказ печати / книги / песни / багета', 0)">
-        💬 Оставить заявку на оформление
+
+      <button type="button" class="btn btn-gold" onclick="submitSelectedFormats()">
+        ✅ Отправить заявку по выбранным позициям
       </button>
     </div>
   </div>
@@ -729,12 +824,12 @@
       <button type="button" onclick="closePaywall()" style="background:none; border:none; font-size:22px; cursor:pointer;">✕</button>
     </div>
     <h2 style="font-size:20px; margin-top:4px;">Откройте 100+ целей и полную карту</h2>
-    <p style="font-size:13px;">Вы уже записали 5 главных целей! Чтобы добавить 6-ю и составить масштабный список на 100+ мечтаний с фото, откройте полную версию один раз навсегда:</p>
+    <p style="font-size:13px;">Вы уже записали 5 целей! Чтобы добавить 6-ю цель и составить список на 100+ мечтаний с фото, откройте расширенный доступ за 500 ₽:</p>
     <ul class="feature-list">
       <li>✅ <strong>Более 100 целей и мечтаний</strong> без ограничений</li>
       <li>✅ <strong>Фото и картинки к каждой новой цели</strong></li>
       <li>✅ <strong>Полный конструктор Сценария</strong> по всем 7 сферам жизни</li>
-      <li>✅ <strong>Сборка дизайн-макета постера А1</strong> со всеми целями</li>
+      <li>✅ <strong>Сборка горизонтального макета А1</strong> со всеми целями</li>
     </ul>
     <button type="button" class="btn btn-gold" onclick="processPayment()" style="font-size:16px; padding:14px;">
       Оплатить 500 ₽ (СБП / Карта РФ)
@@ -750,7 +845,7 @@
   const FREE_LIMIT = 5;
   const PRO_LIMIT = 200;
 
-  let state = JSON.parse(localStorage.getItem('arch_state_v3') || 'null') || {
+  let state = JSON.parse(localStorage.getItem('arch_state_v4') || 'null') || {
     lang: 'ru',
     isPro: false,
     userName: '',
@@ -759,6 +854,7 @@
   };
 
   let pendingPhotoDataUrl = null;
+  let editingDreamId = null;
   let rewriteIndex = 0;
 
   const PAYMENT_URL = "https://yoomoney.ru/to/410010000000000";
@@ -831,7 +927,7 @@
 
   function saveState() {
     try {
-      localStorage.setItem('arch_state_v3', JSON.stringify(state));
+      localStorage.setItem('arch_state_v4', JSON.stringify(state));
     } catch (e) {
       alert('Память браузера заполнена. Удалите лишние фото или скачайте макет А1.');
     }
@@ -849,6 +945,9 @@
       const k = el.getAttribute('data-i18n');
       if (dict[k]) el.textContent = dict[k];
     });
+    if (editingDreamId !== null) {
+      document.getElementById('submitDreamBtn').textContent = state.lang === 'ru' ? '💾 Сохранить цель' : '💾 Максатны саклау';
+    }
     document.getElementById('langToggle').textContent = state.lang === 'ru' ? 'TAT' : 'RU';
   }
 
@@ -859,10 +958,10 @@
     btn.classList.add('active');
     if (tabId === 'poster') {
       renderA1Poster();
+      updateSelectedFormats();
     }
   }
 
-  // Photo upload allowed for everyone (first 5 goals in free, 100+ in PRO)
   function triggerPhotoUpload() {
     document.getElementById('dreamPhotoFile').click();
   }
@@ -875,7 +974,7 @@
       const img = new Image();
       img.onload = function() {
         const canvas = document.createElement('canvas');
-        const MAX_SIZE = 320;
+        const MAX_SIZE = 340;
         let w = img.width;
         let h = img.height;
         if (w > h) {
@@ -887,7 +986,7 @@
         canvas.height = h;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, w, h);
-        pendingPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+        pendingPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.75);
         document.getElementById('photoPreviewImg').src = pendingPhotoDataUrl;
         document.getElementById('photoPreviewBox').style.display = 'flex';
       };
@@ -923,13 +1022,13 @@
     if (neg) {
       fb.className = 'alert warn';
       fb.textContent = state.lang === 'ru'
-        ? `⚠️ Обнаружено отрицание («${neg}»). Нажмите «✨ Улучшить» или перепишите в позитиве.`
+        ? `⚠️ Найдено отрицание («${neg}»). Нажмите «✨ Улучшить» или перепишите в позитиве.`
         : `⚠️ Тискәре сүз («${neg}») табылды. «✨ Яхшырту» төймәсенә басыгыз яки уңай итеп языгыз.`;
     } else if (val.length < 15) {
       fb.className = 'alert warn';
       fb.textContent = state.lang === 'ru'
-        ? '💡 Добавьте конкретики: как выглядит этот кадр в реальности?'
-        : '💡 Конкретика өстәгез: бу кадр чынбарлыкта ничек күренә?';
+        ? '💡 Добавьте деталей: как выглядит этот кадр в жизни?'
+        : '💡 Детальләр өстәгез: бу кадр тормышта ничек күренә?';
     } else {
       fb.className = 'alert ok';
       fb.textContent = state.lang === 'ru'
@@ -938,7 +1037,6 @@
     }
   }
 
-  // Smart context-aware rewriter (tailored by category + varied natural phrasing + negation replacement)
   function smartRewriteDream() {
     const inp = document.getElementById('dreamInput');
     const stepInp = document.getElementById('dreamStepInput');
@@ -1007,7 +1105,6 @@
       return;
     }
 
-    // 1. Replace common negative phrases with positive equivalents
     let text = raw
       .replace(/не болеть/gi, 'быть полным здоровья и жизненной энергии')
       .replace(/не иметь долгов/gi, 'жить без финансовых обязательств и свободно управлять капиталом')
@@ -1019,11 +1116,9 @@
       .replace(/авыртмыйм/gi, 'нык сәламәтлек иясе булам')
       .replace(/бурычым юк/gi, 'финанс ирегенә ирешәм');
 
-    // 2. Strip weak wishful openers ("хочу", "мечтаю", "надо бы", "было бы хорошо")
     text = text.replace(/^(я\s+)?(очень\s+)?(хочу|мечтаю|желаю|планирую|надо|было бы здорово)\s+/i, '');
     text = text.replace(/^(мин\s+)?(телим|хыялланам)\s+/i, '');
 
-    // 3. Transform infinitive verbs into vivid present-tense action/result
     const infinitiveMap = [
       [/^купить\s+/i, 'Я приобретаю в собственность '],
       [/^построить\s+/i, 'Я возвожу и обустраиваю '],
@@ -1046,7 +1141,6 @@
       }
     }
 
-    // 4. If not matched by infinitiveMap, apply category-specific vivid framing (varied on each click!)
     if (!transformed) {
       const cleanBody = text.charAt(0).toLowerCase() + text.slice(1).replace(/\.$/, '');
       const framesRu = [
@@ -1063,11 +1157,9 @@
       rewriteIndex++;
     }
 
-    // Capitalize first letter
     text = text.charAt(0).toUpperCase() + text.slice(1);
     inp.value = text;
 
-    // Also suggest a concrete 7-day first step if the step input is empty
     if (!stepInp.value.trim()) {
       const stepSuggestions = {
         'Здоровье и энергия': 'Выделить 20 минут завтра утром на зарядку/прогулку и записать режим сна',
@@ -1084,16 +1176,6 @@
   }
 
   function addDream() {
-    // Check paywall ONLY when trying to add the 6th goal and beyond!
-    if (!state.isPro && state.dreams.length >= FREE_LIMIT) {
-      openPaywall();
-      return;
-    }
-    if (state.isPro && state.dreams.length >= PRO_LIMIT) {
-      alert('Достигнут лимит 200 целей!');
-      return;
-    }
-
     const inp = document.getElementById('dreamInput');
     const cat = document.getElementById('dreamCategory').value;
     const deadline = document.getElementById('dreamDeadline').value;
@@ -1104,9 +1186,38 @@
       const fb = document.getElementById('dreamFeedback');
       fb.className = 'alert warn';
       fb.textContent = state.lang === 'ru'
-        ? '✏️ Сначала напишите текст вашей цели или нажмите «✨ Улучшить» для подсказки.'
-        : '✏️ Башта максатыгызны языгыз яки «✨ Яхшырту» төймәсенә басыгыз.';
+        ? '✏️ Сначала напишите текст цели или нажмите «✨ Улучшить».'
+        : '✏️ Башта максатны языгыз яки «✨ Яхшырту» төймәсенә басыгыз.';
       inp.focus();
+      return;
+    }
+
+    // Editing an existing goal is always allowed
+    if (editingDreamId !== null) {
+      const idx = state.dreams.findIndex(x => x.id === editingDreamId);
+      if (idx !== -1) {
+        state.dreams[idx].text = text;
+        state.dreams[idx].cat = cat;
+        state.dreams[idx].deadline = deadline;
+        state.dreams[idx].step = step;
+        if (pendingPhotoDataUrl) {
+          state.dreams[idx].photo = pendingPhotoDataUrl;
+        }
+      }
+      editingDreamId = null;
+      resetComposerForm();
+      saveState();
+      renderAll();
+      return;
+    }
+
+    // Paywall ONLY when adding 6th goal and beyond
+    if (!state.isPro && state.dreams.length >= FREE_LIMIT) {
+      openPaywall();
+      return;
+    }
+    if (state.isPro && state.dreams.length >= PRO_LIMIT) {
+      alert('Достигнут лимит 200 целей!');
       return;
     }
 
@@ -1120,14 +1231,47 @@
       done: false
     });
 
-    inp.value = '';
-    document.getElementById('dreamStepInput').value = '';
-    document.getElementById('dreamDeadline').value = '';
-    clearSelectedPhoto();
-    document.getElementById('dreamFeedback').className = 'alert';
-
+    resetComposerForm();
     saveState();
     renderAll();
+  }
+
+  function startEditDream(id) {
+    const d = state.dreams.find(x => x.id === id);
+    if (!d) return;
+    editingDreamId = id;
+    document.getElementById('dreamCategory').value = d.cat || 'Здоровье и энергия';
+    document.getElementById('dreamDeadline').value = d.deadline || '';
+    document.getElementById('dreamInput').value = d.text || '';
+    document.getElementById('dreamStepInput').value = d.step || '';
+    pendingPhotoDataUrl = d.photo || null;
+    if (d.photo) {
+      document.getElementById('photoPreviewImg').src = d.photo;
+      document.getElementById('photoPreviewBox').style.display = 'flex';
+    } else {
+      document.getElementById('photoPreviewBox').style.display = 'none';
+    }
+    document.getElementById('submitDreamBtn').textContent = state.lang === 'ru' ? '💾 Сохранить цель' : '💾 Максатны саклау';
+    document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+    liveCheckDream();
+    renderDreams();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function cancelEditDream() {
+    editingDreamId = null;
+    resetComposerForm();
+    renderDreams();
+  }
+
+  function resetComposerForm() {
+    document.getElementById('dreamInput').value = '';
+    document.getElementById('dreamStepInput').value = '';
+    document.getElementById('dreamDeadline').value = '';
+    document.getElementById('submitDreamBtn').textContent = state.lang === 'ru' ? '+ Добавить цель' : '+ Өстәү';
+    document.getElementById('cancelEditBtn').style.display = 'none';
+    clearSelectedPhoto();
+    document.getElementById('dreamFeedback').className = 'alert';
   }
 
   function toggleDreamDone(id) {
@@ -1138,6 +1282,10 @@
   }
 
   function deleteDream(id) {
+    if (editingDreamId === id) {
+      editingDreamId = null;
+      resetComposerForm();
+    }
     state.dreams = state.dreams.filter(x => x.id !== id);
     saveState();
     renderAll();
@@ -1163,15 +1311,16 @@
     if (count === 0) {
       list.innerHTML = `<div class="empty-state">${
         state.lang === 'ru'
-          ? '✨ Ваш список пока пуст. Запишите свою первую главную цель выше и прикрепите её фото!'
-          : '✨ Исемлек әлегә буш. Беренче төп максатыгызны языгыз һәм фотосын беркетегез!'
+          ? '✨ Ваш список пока пуст. Запишите свою первую цель выше и прикрепите её фото!'
+          : '✨ Исемлек әлегә буш. Беренче максатыгызны языгыз һәм фотосын беркетегез!'
       }</div>`;
       return;
     }
 
     state.dreams.forEach((d, idx) => {
       const div = document.createElement('div');
-      div.className = 'dream-item' + (d.done ? ' done' : '');
+      const isEd = d.id === editingDreamId;
+      div.className = 'dream-item' + (d.done ? ' done' : '') + (isEd ? ' editing' : '');
       const imgHtml = d.photo ? `<img class="dream-thumb" src="${d.photo}" alt="Фото цели" />` : '';
       const dateHtml = d.deadline ? `<span class="dream-tag">📅 до ${escapeHtml(d.deadline)}</span>` : '';
       const stepHtml = d.step ? `<div class="dream-step-note">👣 ${escapeHtml(d.step)}</div>` : '';
@@ -1188,6 +1337,7 @@
             </div>
           </div>
           <div class="dream-actions">
+            <button type="button" class="icon-btn" onclick="startEditDream(${d.id})" title="Редактировать">✏️</button>
             <button type="button" class="icon-btn" onclick="toggleDreamDone(${d.id})" title="Выполнено">✓</button>
             <button type="button" class="icon-btn" onclick="deleteDream(${d.id})" title="Удалить">✕</button>
           </div>
@@ -1229,148 +1379,219 @@
     alert(state.lang === 'ru' ? '✅ Сценарий сохранен!' : '✅ Сценарий сакланды!');
   }
 
+  // Draw organic hand-drawn rough line helper on Canvas
+  function drawHandLine(ctx, x1, y1, x2, y2, wobble = 2.2) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * wobble;
+    const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * wobble;
+    ctx.quadraticCurveTo(midX, midY, x2, y2);
+    ctx.stroke();
+  }
+
+  function drawHandRect(ctx, x, y, w, h, wobble = 2.5) {
+    ctx.beginPath();
+    ctx.moveTo(x + (Math.random() - 0.5) * wobble, y + (Math.random() - 0.5) * wobble);
+    ctx.lineTo(x + w + (Math.random() - 0.5) * wobble, y + (Math.random() - 0.5) * wobble);
+    ctx.lineTo(x + w + (Math.random() - 0.5) * wobble, y + h + (Math.random() - 0.5) * wobble);
+    ctx.lineTo(x + (Math.random() - 0.5) * wobble, y + h + (Math.random() - 0.5) * wobble);
+    ctx.closePath();
+    ctx.stroke();
+  }
+
+  // Horizontal A1 Poster (1684 x 1190 = 841mm x 594mm landscape) with handwritten typography & hand-drawn aesthetic
   function renderA1Poster() {
     const canvas = document.getElementById('a1Canvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    const W = canvas.width;
-    const H = canvas.height;
+    const W = canvas.width;   // 1684
+    const H = canvas.height;  // 1190
 
     const theme = document.getElementById('posterTheme').value;
     const palettes = {
-      emerald: { bg: '#f8f5ec', header: '#144434', accent: '#b8893a', card: '#ffffff', text: '#1b2420' },
-      navy:    { bg: '#f2f5fa', header: '#102542', accent: '#c59b27', card: '#ffffff', text: '#141d2b' },
-      cream:   { bg: '#fbf8f1', header: '#4a3520', accent: '#a67c37', card: '#ffffff', text: '#2b2116' }
+      kraft:   { paper: '#efe5d1', grain: 'rgba(130, 98, 58, 0.06)', ink: '#261e16', accent: '#8f5b22', card: '#fbf6ec' },
+      emerald: { paper: '#f5f2e8', grain: 'rgba(20, 68, 52, 0.05)',  ink: '#15382c', accent: '#b8893a', card: '#ffffff' },
+      cream:   { paper: '#faf6ed', grain: 'rgba(92, 67, 40, 0.05)',  ink: '#3a2a1d', accent: '#a8752b', card: '#fffdf9' }
     };
-    const pal = palettes[theme] || palettes.emerald;
+    const pal = palettes[theme] || palettes.kraft;
 
-    ctx.fillStyle = pal.bg;
+    // Paper base
+    ctx.fillStyle = pal.paper;
     ctx.fillRect(0, 0, W, H);
 
-    ctx.strokeStyle = pal.header;
-    ctx.lineWidth = 8;
-    ctx.strokeRect(36, 36, W - 72, H - 72);
+    // Subtle paper fiber / hand-textured speckles
+    ctx.fillStyle = pal.grain;
+    for (let i = 0; i < 420; i++) {
+      const gx = (i * 97) % W;
+      const gy = (i * 151) % H;
+      ctx.fillRect(gx, gy, 3, 2);
+    }
+
+    // Hand-drawn double border
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 4;
+    drawHandRect(ctx, 32, 32, W - 64, H - 64, 4);
+    ctx.strokeStyle = pal.accent;
+    ctx.lineWidth = 2.5;
+    drawHandRect(ctx, 48, 48, W - 96, H - 96, 3);
+
+    // Handwritten Header
+    ctx.fillStyle = pal.ink;
+    ctx.font = '700 62px "Caveat", "Marck Script", cursive';
+    ctx.textAlign = 'center';
+    const titleStr = state.userName
+      ? `Карта жизни и целей — ${state.userName}`
+      : 'Моя Карта Жизни и Целей • Формат А1';
+    ctx.fillText(titleStr, W / 2, 118);
+
+    // Hand-drawn underline flourish
     ctx.strokeStyle = pal.accent;
     ctx.lineWidth = 3;
-    ctx.strokeRect(52, 52, W - 104, H - 104);
+    drawHandLine(ctx, W / 2 - 260, 134, W / 2 + 260, 134, 4);
 
-    ctx.fillStyle = pal.header;
-    ctx.fillRect(72, 72, W - 144, 190);
-
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 46px Georgia, serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('КАРТА МОЕЙ ЖИЗНИ И ЦЕЛЕЙ', W / 2, 148);
-
-    ctx.fillStyle = '#f3d999';
-    ctx.font = '600 26px sans-serif';
-    const ownerLine = state.userName ? `Автор сценария: ${state.userName}` : 'Личный навигатор целей, смыслов и действий';
-    ctx.fillText(ownerLine, W / 2, 198);
-
-    ctx.fillStyle = 'rgba(255,255,255,0.75)';
-    ctx.font = '20px sans-serif';
-    ctx.fillText(`Формат А1 • Целей в карте: ${state.dreams.length}`, W / 2, 236);
-
-    let yCursor = 300;
-    const photoDreams = state.dreams.filter(d => d.photo).slice(0, 6);
+    // Left column (photos + scenario) and Right column (handwritten list of goals)
+    const leftX = 76;
+    const leftW = 760;
+    const rightX = 876;
+    const rightW = 732;
+    const topY = 165;
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = pal.header;
-    ctx.font = 'bold 30px sans-serif';
-    ctx.fillText('МОИ ГЛАВНЫЕ ЦЕЛИ И ВИЗУАЛИЗАЦИЯ', 84, yCursor);
-    yCursor += 22;
+    ctx.fillStyle = pal.accent;
+    ctx.font = '700 38px "Caveat", cursive';
+    ctx.fillText('Фото-образы и живой сценарий', leftX, topY);
+
+    const photoDreams = state.dreams.filter(d => d.photo).slice(0, 4);
+    let pCursorY = topY + 18;
+    const cardW = (leftW - 24) / 2;
+    const cardH = 305;
 
     if (photoDreams.length > 0) {
-      const cols = 3;
-      const boxW = (W - 168 - 32) / cols;
-      const boxH = 260;
       photoDreams.forEach((d, idx) => {
-        const col = idx % cols;
-        const row = Math.floor(idx / cols);
-        const bx = 84 + col * (boxW + 16);
-        const by = yCursor + row * (boxH + 16);
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const bx = leftX + col * (cardW + 24);
+        const by = pCursorY + row * (cardH + 18);
 
         ctx.fillStyle = pal.card;
-        ctx.fillRect(bx, by, boxW, boxH);
-        ctx.strokeStyle = pal.accent;
-        ctx.lineWidth = 2;
-        ctx.strokeRect(bx, by, boxW, boxH);
+        ctx.fillRect(bx, by, cardW, cardH);
+        ctx.strokeStyle = pal.ink;
+        ctx.lineWidth = 2.2;
+        drawHandRect(ctx, bx, by, cardW, cardH, 3);
 
         const img = new Image();
         img.onload = function() {
-          ctx.drawImage(img, bx + 10, by + 10, boxW - 20, 175);
-          drawWatermark(ctx, W, H);
+          ctx.drawImage(img, bx + 12, by + 12, cardW - 24, 210);
+          drawHandRect(ctx, bx + 12, by + 12, cardW - 24, 210, 2);
+          drawHorizontalWatermark(ctx, W, H);
         };
         img.src = d.photo;
 
-        ctx.fillStyle = pal.text;
-        ctx.font = 'bold 18px sans-serif';
-        const shortTxt = d.text.length > 34 ? d.text.slice(0, 32) + '…' : d.text;
-        ctx.fillText(`#${idx + 1} ${shortTxt}`, bx + 12, by + 215);
+        ctx.fillStyle = pal.ink;
+        ctx.font = '600 28px "Caveat", cursive';
+        const cap = d.text.length > 34 ? d.text.slice(0, 32) + '…' : d.text;
+        ctx.fillText(`#${idx + 1} ${cap}`, bx + 14, by + 255);
+
         ctx.fillStyle = pal.accent;
-        ctx.font = '15px sans-serif';
-        ctx.fillText(d.cat, bx + 12, by + 240);
+        ctx.font = '22px "Caveat", cursive';
+        ctx.fillText(d.cat, bx + 14, by + 286);
       });
-      const rowsUsed = Math.ceil(photoDreams.length / cols);
-      yCursor += rowsUsed * (boxH + 16) + 20;
-    }
-
-    const maxListItems = 24;
-    const listDreams = state.dreams.slice(0, maxListItems);
-    if (listDreams.length === 0) {
-      ctx.fillStyle = '#6c7a73';
-      ctx.font = '24px sans-serif';
-      ctx.fillText('Добавьте цели и фото во вкладке «Цели», чтобы заполнить плакат А1.', 84, yCursor + 40);
+      const rows = Math.ceil(photoDreams.length / 2);
+      pCursorY += rows * (cardH + 18) + 12;
     } else {
-      const colW = (W - 188) / 2;
-      listDreams.forEach((d, i) => {
-        const col = i % 2;
-        const row = Math.floor(i / 2);
-        const lx = 84 + col * (colW + 20);
-        const ly = yCursor + 20 + row * 42;
-        if (ly < H - 300) {
-          ctx.fillStyle = pal.accent;
-          ctx.font = 'bold 20px sans-serif';
-          ctx.fillText(`${i + 1}.`, lx, ly);
-          ctx.fillStyle = pal.text;
-          ctx.font = '20px sans-serif';
-          const line = d.text.length > 38 ? d.text.slice(0, 36) + '…' : d.text;
-          ctx.fillText(line, lx + 38, ly);
+      ctx.fillStyle = pal.card;
+      ctx.fillRect(leftX, pCursorY, leftW, 240);
+      ctx.strokeStyle = pal.accent;
+      ctx.setLineDash([8, 6]);
+      ctx.strokeRect(leftX, pCursorY, leftW, 240);
+      ctx.setLineDash([]);
+      ctx.fillStyle = pal.muted;
+      ctx.font = '32px "Caveat", cursive';
+      ctx.fillText('Прикрепите фото к целям во вкладке «Цели» — они появятся здесь в рамке от руки', leftX + 24, pCursorY + 115);
+      pCursorY += 265;
+    }
+
+    // Handwritten Scenario note below photos on left side
+    const scenNoteY = Math.max(pCursorY, 760);
+    if (scenNoteY < H - 150) {
+      ctx.fillStyle = pal.card;
+      ctx.fillRect(leftX, scenNoteY, leftW, H - scenNoteY - 78);
+      ctx.strokeStyle = pal.ink;
+      ctx.lineWidth = 2;
+      drawHandRect(ctx, leftX, scenNoteY, leftW, H - scenNoteY - 78, 3);
+
+      ctx.fillStyle = pal.accent;
+      ctx.font = '700 32px "Caveat", cursive';
+      ctx.fillText('Мой сценарий и вектор движения:', leftX + 20, scenNoteY + 40);
+
+      ctx.fillStyle = pal.ink;
+      ctx.font = '29px "Caveat", cursive';
+      const scenText = state.scenario.health || state.scenario.finance || state.scenario.family || 'Я уверенно иду к своим целям, берегу здоровье, семью и действую шаг за шагом.';
+      const words = scenText.split(' ');
+      let line = '';
+      let ly = scenNoteY + 80;
+      for (let w of words) {
+        const test = line + w + ' ';
+        if (ctx.measureText(test).width > leftW - 44) {
+          ctx.fillText(line.trim(), leftX + 20, ly);
+          line = w + ' ';
+          ly += 34;
+          if (ly > H - 95) break;
+        } else {
+          line = test;
         }
-      });
+      }
+      if (line.trim() && ly <= H - 90) {
+        ctx.fillText(line.trim(), leftX + 20, ly);
+      }
     }
 
-    const footY = H - 260;
+    // Right column: Handwritten notebook lines with goals
     ctx.fillStyle = pal.card;
-    ctx.fillRect(84, footY, W - 168, 175);
-    ctx.strokeStyle = pal.header;
+    ctx.fillRect(rightX, topY - 25, rightW, H - topY - 53);
+    ctx.strokeStyle = pal.ink;
     ctx.lineWidth = 2;
-    ctx.strokeRect(84, footY, W - 168, 175);
+    drawHandRect(ctx, rightX, topY - 25, rightW, H - topY - 53, 3);
 
-    ctx.fillStyle = pal.header;
-    ctx.font = 'bold 24px sans-serif';
-    ctx.fillText('МОЙ ВЕКТОР СЦЕНАРИЯ:', 108, footY + 42);
+    ctx.fillStyle = pal.accent;
+    ctx.font = '700 38px "Caveat", cursive';
+    ctx.fillText('Список моих целей и мечтаний', rightX + 24, topY + 20);
 
-    ctx.fillStyle = pal.text;
-    ctx.font = '20px sans-serif';
-    const sampleScen = state.scenario.health || state.scenario.finance || state.scenario.family || 'Я осознанно выбираю путь созидания, здоровья, крепкой семьи и финансовой свободы.';
-    ctx.fillText(sampleScen.slice(0, 82), 108, footY + 84);
-    if (sampleScen.length > 82) {
-      ctx.fillText(sampleScen.slice(82, 164), 108, footY + 116);
+    const startListY = topY + 62;
+    const lineGap = 44;
+    const maxRows = Math.floor((H - startListY - 85) / lineGap);
+
+    for (let r = 0; r < maxRows; r++) {
+      const yLine = startListY + r * lineGap;
+      ctx.strokeStyle = 'rgba(184, 137, 58, 0.25)';
+      ctx.lineWidth = 1.5;
+      drawHandLine(ctx, rightX + 20, yLine + 6, rightX + rightW - 20, yLine + 6, 1.5);
+
+      const item = state.dreams[r];
+      if (item) {
+        ctx.fillStyle = pal.accent;
+        ctx.font = '700 29px "Caveat", cursive';
+        ctx.fillText(`${r + 1}.`, rightX + 24, yLine);
+
+        ctx.fillStyle = pal.ink;
+        ctx.font = '600 30px "Caveat", cursive';
+        const txt = item.text.length > 52 ? item.text.slice(0, 50) + '…' : item.text;
+        ctx.fillText(txt, rightX + 68, yLine);
+      }
     }
 
-    drawWatermark(ctx, W, H);
+    drawHorizontalWatermark(ctx, W, H);
   }
 
-  function drawWatermark(ctx, W, H) {
+  function drawHorizontalWatermark(ctx, W, H) {
     ctx.save();
     ctx.translate(W / 2, H / 2);
-    ctx.rotate(-Math.PI / 5);
-    ctx.fillStyle = 'rgba(20, 68, 52, 0.13)';
-    ctx.font = 'bold 54px sans-serif';
+    ctx.rotate(-0.24);
+    ctx.fillStyle = 'rgba(20, 68, 52, 0.14)';
+    ctx.font = '700 62px "Caveat", sans-serif';
     ctx.textAlign = 'center';
-    for (let y = -700; y <= 700; y += 260) {
-      ctx.fillText('ПРЕДПРОСМОТР МАКЕТА А1 • ОБРАЗЕЦ', 0, y);
+    for (let y = -480; y <= 480; y += 230) {
+      ctx.fillText('ОБРАЗЕЦ МАКЕТА А1 • ПРЕДПРОСМОТР С ВОДЯНЫМ ЗНАКОМ', 0, y);
     }
     ctx.restore();
   }
@@ -1379,19 +1600,55 @@
     renderA1Poster();
     const canvas = document.getElementById('a1Canvas');
     const link = document.createElement('a');
-    link.download = 'Maket_A1_Preview_Watermark.png';
+    link.download = 'Maket_A1_Gorizontalny_Watermark.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
   }
 
-  function orderService(serviceName, price) {
-    const count = state.dreams.length;
+  function updateSelectedFormats() {
+    const items = [];
+    let sum = 0;
+
+    const cA1 = document.getElementById('fmt_a1').checked;
+    const cBag = document.getElementById('fmt_baguette').checked;
+    const cBook = document.getElementById('fmt_book').checked;
+    const cSong = document.getElementById('fmt_song').checked;
+
+    document.getElementById('fmtCard_a1').classList.toggle('selected', cA1);
+    document.getElementById('fmtCard_baguette').classList.toggle('selected', cBag);
+    document.getElementById('fmtCard_book').classList.toggle('selected', cBook);
+    document.getElementById('fmtCard_song').classList.toggle('selected', cSong);
+
+    const bagSel = document.getElementById('baguetteVariant');
+    const bagOpt = bagSel.options[bagSel.selectedIndex];
+    const bagPrice = Number(bagOpt.getAttribute('data-price') || 3000);
+    document.getElementById('baguettePriceLabel').textContent = bagPrice.toLocaleString('ru-RU') + ' ₽';
+
+    if (cA1) { items.push('Постер А1 (1 200 ₽)'); sum += 1200; }
+    if (cBag) { items.push(bagOpt.value); sum += bagPrice; }
+    if (cBook) { items.push('Книга 16 стр. (от 1 000 ₽)'); sum += 1000; }
+    if (cSong) { items.push('Мотивирующая песня (1 000 ₽)'); sum += 1000; }
+
+    document.getElementById('selectedCountText').textContent = `Выбрано позиций: ${items.length}`;
+    document.getElementById('selectedSumText').textContent = items.length > 0
+      ? `Ориентир: ${sum.toLocaleString('ru-RU')} ₽`
+      : 'Ничего не выбрано';
+
+    return items;
+  }
+
+  function submitSelectedFormats() {
+    const selected = updateSelectedFormats();
+    if (selected.length === 0) {
+      alert('Поставьте галочку хотя бы на одной позиции.');
+      return;
+    }
     const name = state.userName || 'Клиент';
     const rawMsg =
-      'Здравствуйте! Хочу оформить заказ из приложения «Архитектор Сценария».\n' +
-      'Услуга: ' + serviceName + (price ? ' (' + price + ' ₽)' : '') + '\n' +
-      'Имя: ' + name + '\n' +
-      'Целей в списке: ' + count;
+      'Здравствуйте! Хочу оформить заказ по выбранным позициям:\n' +
+      selected.map((x, idx) => (idx + 1) + '. ' + x).join('\n') +
+      '\nИмя: ' + name +
+      '\nЦелей в списке: ' + state.dreams.length;
     window.open(ORDER_CONTACT_URL + encodeURIComponent(rawMsg), '_blank');
   }
 
@@ -1448,6 +1705,7 @@
     applyI18n();
     renderDreams();
     renderScenario();
+    updateSelectedFormats();
   }
 
   renderAll();
