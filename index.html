@@ -96,16 +96,6 @@
       letter-spacing: 0.4px;
       display: none;
     }
-    .lang-btn {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.28);
-      color: #fff;
-      padding: 6px 11px;
-      border-radius: 11px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
     .hero-quote {
       margin-top: 14px;
       padding: 12px 14px;
@@ -445,7 +435,7 @@
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
-    /* Package Cards (690 / 1490 / 1890 RUB) */
+    /* Package Cards (690 / 990 / 499 RUB) */
     .pkg-card {
       border: 1.5px solid var(--border);
       border-radius: 16px;
@@ -468,6 +458,9 @@
       border-radius: 99px;
       margin-bottom: 6px;
       text-transform: uppercase;
+    }
+    .pkg-badge.base {
+      background: var(--primary);
     }
     .pkg-head {
       display: flex;
@@ -503,6 +496,15 @@
     }
     .pkg-list li {
       margin-bottom: 3px;
+    }
+    .pkg-note {
+      font-size: 12px;
+      color: var(--muted);
+      background: #f3efe4;
+      padding: 7px 10px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      line-height: 1.35;
     }
 
     /* Song Brief Box */
@@ -564,16 +566,15 @@
   <div class="top-bar">
     <div class="brand">
       <span class="brand-icon">🧭</span>
-      <span data-i18n="appTitle">Архитектор Сценария</span>
+      <span>Архитектор Сценария</span>
     </div>
     <div class="header-actions">
       <span id="proBadge" class="pro-pill">PRO</span>
-      <button type="button" class="lang-btn" onclick="toggleLang()" id="langToggle">TAT</button>
     </div>
   </div>
   <div class="hero-quote">
-    <div class="hero-quote-title" data-i18n="heroTitle">Превратите мечту в ясный кадр реальности</div>
-    <div class="hero-quote-sub" data-i18n="heroSub">Запишите цель в настоящем времени, прикрепите образ и сделайте первый шаг уже на этой неделе.</div>
+    <div class="hero-quote-title">Превратите мечту в ясный кадр реальности</div>
+    <div class="hero-quote-sub">Запишите цель в настоящем времени, прикрепите образ и сделайте первый шаг уже на этой неделе.</div>
   </div>
 </header>
 
@@ -583,7 +584,7 @@
   <div id="tab-dreams" class="tab-pane active">
     <div class="card composer-card">
       <div class="stats-strip">
-        <span class="stats-label" id="composerHeading" data-i18n="dreamsCounterLabel">Мои цели и мечты</span>
+        <span class="stats-label" id="composerHeading">Мои цели и мечты</span>
         <span class="stats-badge" id="dreamsCountText">0</span>
       </div>
       <div class="progress-wrap">
@@ -593,7 +594,7 @@
       <div class="input-group">
         <div class="row-2">
           <div class="field-col">
-            <span class="mini-field-label" data-i18n="lblSphere">Сфера жизни</span>
+            <span class="mini-field-label">Сфера жизни</span>
             <select id="dreamCategory">
               <option value="Здоровье и энергия">🌿 Здоровье</option>
               <option value="Финансы и дело">💼 Финансы</option>
@@ -604,12 +605,12 @@
             </select>
           </div>
           <div class="field-col">
-            <span class="mini-field-label" data-i18n="lblDeadline">Срок (дата)</span>
+            <span class="mini-field-label">Срок (дата)</span>
             <input type="date" id="dreamDeadline" title="Срок реализации" />
           </div>
         </div>
 
-        <input type="text" id="dreamInput" placeholder="Напишите мечту или цель (например: хочу купить дом у леса)..." oninput="liveCheckDream()" />
+        <input type="text" id="dreamInput" placeholder="Напишите мечту или цель (например: купить дом у леса)..." oninput="liveCheckDream()" />
 
         <input type="text" id="dreamStepInput" placeholder="Первый шаг на ближайшие 7 дней..." />
 
@@ -628,8 +629,8 @@
         <div id="dreamFeedback" class="alert"></div>
 
         <div style="display:flex; gap:8px;">
-          <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="smartRewriteDream()" data-i18n="btnRewrite">✨ Улучшить</button>
-          <button type="button" class="btn btn-primary" style="flex:1.4;" id="submitDreamBtn" onclick="addDream()" data-i18n="btnAddDream">+ Добавить цель</button>
+          <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="smartRewriteDream()">✨ Улучшить</button>
+          <button type="button" class="btn btn-primary" style="flex:1.4;" id="submitDreamBtn" onclick="addDream()">+ Добавить цель</button>
           <button type="button" class="btn btn-outline btn-sm" style="display:none; width:auto;" id="cancelEditBtn" onclick="cancelEditDream()">Отмена</button>
         </div>
       </div>
@@ -641,25 +642,79 @@
   <!-- TAB 2: SCENARIO 7 SPHERES -->
   <div id="tab-scenario" class="tab-pane">
     <div class="card">
-      <h2 data-i18n="scenTitle">Сценарий жизни по 7 сферам</h2>
-      <p data-i18n="scenDesc">Опишите каждую сферу как готовый кадр из фильма о вашей жизни. Без частицы «не» и в настоящем времени.</p>
+      <h2>Сценарий жизни по 7 сферам</h2>
+      <p>Опишите каждую сферу как готовый кадр из фильма о вашей жизни. Без частицы «не» и в настоящем времени.</p>
       <div style="margin-bottom:12px;">
         <input type="text" id="userNameInput" placeholder="Ваше имя (например: Ильгиз и Гульнур)..." onchange="saveUserName()" />
       </div>
       <div id="scenarioContainer"></div>
-      <button type="button" class="btn btn-primary" onclick="saveScenario()" data-i18n="btnSaveScen">💾 Сохранить Сценарий</button>
+      <button type="button" class="btn btn-primary" onclick="saveScenario()">💾 Сохранить Сценарий</button>
     </div>
   </div>
 
-  <!-- TAB 3: PERSONAL SONG BRIEF & PACKAGES (690 / 1490 / 1890 RUB) -->
+  <!-- TAB 3: PACKAGES (1. SCENARIO 690 -> 2. COMBO 990 -> 3. SONG 499) & SONG BRIEF -->
   <div id="tab-song" class="tab-pane">
     <div class="card">
-      <h2>🎵 Личная песня-настрой и пакеты</h2>
-      <p>Закажите персональную мотивирующую песню, написанную на основе ваших целей и сценария, чтобы включать и пропевать каждый день.</p>
+      <h2>💎 Тарифы и личная песня-настрой</h2>
+      <p>Сначала соберите свой <strong>Сценарий жизни</strong> и список целей, а затем усильте его <strong>личной песней-настроем</strong> (2 варианта трека MP3) для ежедневного пропевания.</p>
 
-      <div class="input-group" style="margin-bottom:14px;">
+      <!-- PACKAGE 1: 690 RUB (PRIMARY FOUNDATION) -->
+      <div class="pkg-card">
+        <span class="pkg-badge base">Шаг 1 • Основа</span>
+        <div class="pkg-head">
+          <span class="pkg-title">1. Сценарий жизни PRO</span>
+          <span class="pkg-price">690&nbsp;₽</span>
+        </div>
+        <ul class="pkg-list">
+          <li>Более 100 целей и мечтаний с прикреплением фото</li>
+          <li>Полный конструктор Сценария по всем 7 сферам жизни</li>
+          <li>Умный редактор формулировок без «НЕ» и выгрузка карты</li>
+        </ul>
+        <button type="button" class="btn btn-primary" onclick="orderPackage('Сценарий жизни PRO', 690)">
+          <span>Оформить «Сценарий PRO» — <span class="nowrap-price">690&nbsp;₽</span></span>
+        </button>
+      </div>
+
+      <!-- PACKAGE 2: COMBO 990 RUB -->
+      <div class="pkg-card featured">
+        <span class="pkg-badge">Шаг 2 • Выгодный комбо-пакет</span>
+        <div class="pkg-head">
+          <span class="pkg-title">2. Полный Сценарий + Песня</span>
+          <span class="pkg-price"><span class="pkg-old-price">1&nbsp;189&nbsp;₽</span>990&nbsp;₽</span>
+        </div>
+        <ul class="pkg-list">
+          <li>Полный безлимитный доступ к <strong>«Сценарий жизни PRO»</strong> (100+ целей и фото)</li>
+          <li><strong>Личная мотивирующая песня (2 варианта трека MP3)</strong> по вашим целям и сценарию</li>
+          <li>Максимальный эффект: визуальная карта + ежедневный музыкальный якорь</li>
+        </ul>
+        <button type="button" class="btn btn-gold" onclick="orderPackage('Полный Сценарий + Песня (Комбо)', 990)">
+          <span>Выбрать Комбо — <span class="nowrap-price">990&nbsp;₽</span></span>
+        </button>
+      </div>
+
+      <!-- PACKAGE 3: 499 RUB (ADD-ON WHEN SCENARIO/GOALS ARE READY) -->
+      <div class="pkg-card">
+        <div class="pkg-head">
+          <span class="pkg-title">3. Личная песня-настрой</span>
+          <span class="pkg-price">499&nbsp;₽</span>
+        </div>
+        <ul class="pkg-list">
+          <li>Авторский текст песни на основе ваших целей и сценария</li>
+          <li><strong>Сразу 2 готовых музыкальных трека (MP3)</strong> на выбор</li>
+          <li>Учитываем настроение и обращение в тексте</li>
+        </ul>
+        <div class="pkg-note">
+          Песня создаётся по вашим реальным целям и сценарию — заполните бриф ниже, чтобы мы попали точно в ваши смыслы.
+        </div>
+        <button type="button" class="btn btn-outline" onclick="orderPackage('Личная песня-настрой (2 варианта)', 499)">
+          <span>Заказать песню по сценарию — <span class="nowrap-price">499&nbsp;₽</span></span>
+        </button>
+      </div>
+
+      <h3 style="margin-top:16px;">🎵 Бриф для создания вашей песни</h3>
+      <div class="input-group">
         <div>
-          <label class="brief-label">1. Какие 2–3 главные цели должны прозвучать в песне?</label>
+          <label class="brief-label">1. Какие 2–3 главные цели из вашего сценария должны прозвучать в песне?</label>
           <textarea rows="3" id="songGoalsInput" placeholder="Например: крепкая семья, свой дом, здоровье и энергия, финансовая свобода..."></textarea>
         </div>
         <div>
@@ -670,75 +725,14 @@
             <option value="Торжественный и масштабный">👑 Торжественный и масштабный</option>
           </select>
         </div>
-        <div class="row-2">
-          <div class="field-col">
-            <label class="brief-label">3. Язык песни</label>
-            <select id="songLang">
-              <option value="Русский">Русский</option>
-              <option value="Татарский">Татарча</option>
-              <option value="RU + TAT">RU + TAT</option>
-            </select>
-          </div>
-          <div class="field-col">
-            <label class="brief-label">4. Обращение</label>
-            <select id="songPronoun">
-              <option value="От первого лица («Я иду...»)">От 1-го лица («Я...»)</option>
-              <option value="На «Ты» (поддержка)">На «Ты»</option>
-              <option value="Для семьи («Мы...»)">Для семьи («Мы...»)</option>
-            </select>
-          </div>
+        <div>
+          <label class="brief-label">3. Обращение в тексте</label>
+          <select id="songPronoun">
+            <option value="От первого лица («Я иду, я создаю...»)">От первого лица («Я иду, я создаю...»)</option>
+            <option value="На «Ты» (как поддержка друга)">На «Ты» (голос поддержки)</option>
+            <option value="Для пары / семьи («Мы вместе...»)">Для пары / семьи («Мы вместе...»)</option>
+          </select>
         </div>
-      </div>
-
-      <h3>💎 Выберите подходящий пакет</h3>
-
-      <!-- PACKAGE 1: 690 RUB -->
-      <div class="pkg-card">
-        <div class="pkg-head">
-          <span class="pkg-title">1. Сценарий жизни PRO</span>
-          <span class="pkg-price">690&nbsp;₽</span>
-        </div>
-        <ul class="pkg-list">
-          <li>Более 100 целей и мечтаний с прикреплением фото</li>
-          <li>Полный конструктор Сценария по всем 7 сферам жизни</li>
-          <li>Умный редактор формулировок без «НЕ» и выгрузка карты</li>
-        </ul>
-        <button type="button" class="btn btn-outline" onclick="orderPackage('Сценарий жизни PRO', 690)">
-          <span>Оформить «Сценарий PRO» — <span class="nowrap-price">690&nbsp;₽</span></span>
-        </button>
-      </div>
-
-      <!-- PACKAGE 2: 1490 RUB -->
-      <div class="pkg-card">
-        <div class="pkg-head">
-          <span class="pkg-title">2. Личная песня-настрой</span>
-          <span class="pkg-price">1&nbsp;490&nbsp;₽</span>
-        </div>
-        <ul class="pkg-list">
-          <li>Авторский текст песни по вашим реальным целям и сценарию</li>
-          <li>Готовый музыкальный трек (MP3) для ежедневного настроя</li>
-          <li>Учитываем язык (RU / TAT), настроение и обращение</li>
-        </ul>
-        <button type="button" class="btn btn-primary" onclick="orderPackage('Личная песня-настрой', 1490)">
-          <span>Заказать песню — <span class="nowrap-price">1&nbsp;490&nbsp;₽</span></span>
-        </button>
-      </div>
-
-      <!-- PACKAGE 3: COMBO 1890 RUB -->
-      <div class="pkg-card featured">
-        <span class="pkg-badge">Выгодный комбо-пакет</span>
-        <div class="pkg-head">
-          <span class="pkg-title">3. Полный Сценарий + Песня</span>
-          <span class="pkg-price"><span class="pkg-old-price">2&nbsp;180&nbsp;₽</span>1&nbsp;890&nbsp;₽</span>
-        </div>
-        <ul class="pkg-list">
-          <li>Полный безлимитный доступ к <strong>«Сценарий жизни PRO»</strong> (100+ целей и фото)</li>
-          <li><strong>Личная мотивирующая песня</strong> по вашим целям и сценарию</li>
-          <li>Максимальный эффект: визуальная карта + ежедневный музыкальный якорь</li>
-        </ul>
-        <button type="button" class="btn btn-gold" onclick="orderPackage('Полный Сценарий + Песня (Комбо)', 1890)">
-          <span>Выбрать Комбо — <span class="nowrap-price">1&nbsp;890&nbsp;₽</span></span>
-        </button>
       </div>
     </div>
   </div>
@@ -746,26 +740,26 @@
   <!-- TAB 4: 5 RULES & GUIDE -->
   <div id="tab-guide" class="tab-pane">
     <div class="card">
-      <h2 data-i18n="rulesTitle">5 правил сильной формулировки</h2>
+      <h2>5 правил сильной формулировки</h2>
       <div class="rule-pill">
-        <strong data-i18n="r1t">1. Без частицы «НЕ» (только вектор созидания)</strong><br/>
-        <span data-i18n="r1d">Вместо «не болеть и не иметь долгов» → «Я полон сил и свободно управляю своим капиталом».</span>
+        <strong>1. Без частицы «НЕ» (только вектор созидания)</strong><br/>
+        <span>Вместо «не болеть и не иметь долгов» → «Я полон сил и свободно управляю своим капиталом».</span>
       </div>
       <div class="rule-pill">
-        <strong data-i18n="r2t">2. Киношная конкретика</strong><br/>
-        <span data-i18n="r2d">Описывайте кадр так, чтобы его можно было увидеть: где вы, с кем, что чувствуете.</span>
+        <strong>2. Киношная конкретика</strong><br/>
+        <span>Описывайте кадр так, чтобы его можно было увидеть: где вы, с кем, что чувствуете.</span>
       </div>
       <div class="rule-pill">
-        <strong data-i18n="r3t">3. Свои границы ответственности</strong><br/>
-        <span data-i18n="r3d">Пишите о своих действиях и состоянии, не пытаясь переписать выбор других взрослых людей.</span>
+        <strong>3. Свои границы ответственности</strong><br/>
+        <span>Пишите о своих действиях и состоянии, не пытаясь переписать выбор других взрослых людей.</span>
       </div>
       <div class="rule-pill">
-        <strong data-i18n="r4t">4. Проверка «Сосуда» (без балласта)</strong><br/>
-        <span data-i18n="r4d">Каждая цель должна служить делу или радости, а не создавать лишнее напряжение.</span>
+        <strong>4. Проверка «Сосуда» (без балласта)</strong><br/>
+        <span>Каждая цель должна служить делу или радости, а не создавать лишнее напряжение.</span>
       </div>
       <div class="rule-pill">
-        <strong data-i18n="r5t">5. Связка «Мечта ↔ Здоровье ↔ Ресурс»</strong><br/>
-        <span data-i18n="r5d">Любой большой проект подкрепляйте строкой о здоровье и финансах для его реализации.</span>
+        <strong>5. Связка «Мечта ↔ Здоровье ↔ Ресурс»</strong><br/>
+        <span>Любой большой проект подкрепляйте строкой о здоровье и финансах для его реализации.</span>
       </div>
     </div>
 
@@ -787,19 +781,19 @@
 <nav class="bottom-nav">
   <button type="button" class="nav-item active" onclick="switchTab('dreams', this)">
     <span class="nav-icon">✨</span>
-    <span data-i18n="navDreams">Цели</span>
+    <span>Цели</span>
   </button>
   <button type="button" class="nav-item" onclick="switchTab('scenario', this)">
     <span class="nav-icon">🎬</span>
-    <span data-i18n="navScen">Сценарий</span>
+    <span>Сценарий</span>
   </button>
   <button type="button" class="nav-item" onclick="switchTab('song', this)">
     <span class="nav-icon">🎵</span>
-    <span data-i18n="navSong">Песня и PRO</span>
+    <span>PRO и Песня</span>
   </button>
   <button type="button" class="nav-item" onclick="switchTab('guide', this)">
     <span class="nav-icon">🧭</span>
-    <span data-i18n="navRules">Правила</span>
+    <span>Правила</span>
   </button>
 </nav>
 
@@ -815,7 +809,7 @@
 
     <div class="pkg-card" style="margin-top:10px;">
       <div class="pkg-head">
-        <span class="pkg-title">Сценарий жизни PRO</span>
+        <span class="pkg-title">1. Сценарий жизни PRO</span>
         <span class="pkg-price">690&nbsp;₽</span>
       </div>
       <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">100+ целей с фото, все 7 сфер сценария и экспорт карты</div>
@@ -827,12 +821,12 @@
     <div class="pkg-card featured">
       <span class="pkg-badge">Комбо со скидкой</span>
       <div class="pkg-head">
-        <span class="pkg-title">Полный Сценарий + Личная песня</span>
-        <span class="pkg-price"><span class="pkg-old-price">2&nbsp;180&nbsp;₽</span>1&nbsp;890&nbsp;₽</span>
+        <span class="pkg-title">2. Полный Сценарий + Личная песня</span>
+        <span class="pkg-price"><span class="pkg-old-price">1&nbsp;189&nbsp;₽</span>990&nbsp;₽</span>
       </div>
-      <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Весь функционал PRO (100+ целей и фото) + личный трек по вашим целям</div>
-      <button type="button" class="btn btn-gold" onclick="orderPackage('Полный Сценарий + Песня (Комбо)', 1890)">
-        <span>Взять Комбо за <span class="nowrap-price">1&nbsp;890&nbsp;₽</span></span>
+      <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Весь функционал PRO (100+ целей и фото) + 2 варианта личной песни по вашим целям</div>
+      <button type="button" class="btn btn-gold" onclick="orderPackage('Полный Сценарий + Песня (Комбо)', 990)">
+        <span>Взять Комбо за <span class="nowrap-price">990&nbsp;₽</span></span>
       </button>
     </div>
 
@@ -848,7 +842,6 @@
   const PRO_LIMIT = 200;
 
   let state = JSON.parse(localStorage.getItem('arch_state_v5') || 'null') || {
-    lang: 'ru',
     isPro: false,
     userName: '',
     dreams: [],
@@ -859,75 +852,16 @@
   let editingDreamId = null;
   let rewriteIndex = 0;
 
-  const ORDER_CONTACT_URL = "https://t.me/share/url?url=https://ilyakanit.github.io/DreamPro/&text=";
-
-  const i18n = {
-    ru: {
-      appTitle: "Архитектор Сценария",
-      heroTitle: "Превратите мечту в ясный кадр реальности",
-      heroSub: "Запишите цель в настоящем времени, прикрепите образ и сделайте первый шаг уже на этой неделе.",
-      dreamsCounterLabel: "Мои цели и мечты",
-      lblSphere: "Сфера жизни",
-      lblDeadline: "Срок (дата)",
-      btnRewrite: "✨ Улучшить",
-      btnAddDream: "+ Добавить цель",
-      scenTitle: "Сценарий жизни по 7 сферам",
-      scenDesc: "Опишите каждую сферу как готовый кадр из фильма о вашей жизни. Без частицы «не» и в настоящем времени.",
-      btnSaveScen: "💾 Сохранить Сценарий",
-      rulesTitle: "5 правил сильной формулировки",
-      r1t: "1. Без частицы «НЕ» (только вектор созидания)",
-      r1d: "Вместо «не болеть и не иметь долгов» → «Я полон сил и свободно управляю своим капиталом».",
-      r2t: "2. Киношная конкретика",
-      r2d: "Описывайте кадр так, чтобы его можно было увидеть: где вы, с кем, что чувствуете.",
-      r3t: "3. Свои границы ответственности",
-      r3d: "Пишите о своих действиях и состоянии, не пытаясь переписать выбор других взрослых людей.",
-      r4t: "4. Проверка «Сосуда» (без балласта)",
-      r4d: "Каждая цель должна служить делу или радости, а не создавать лишнее напряжение.",
-      r5t: "5. Связка «Мечта ↔ Здоровье ↔ Ресурс»",
-      r5d: "Любой большой проект подкрепляйте строкой о здоровье и финансах для его реализации.",
-      navDreams: "Цели",
-      navScen: "Сценарий",
-      navSong: "Песня и PRO",
-      navRules: "Правила"
-    },
-    tat: {
-      appTitle: "Сценарий Архитекторы",
-      heroTitle: "Хыялыгызны анык чынбарлык кадрына әйләндерегез",
-      heroSub: "Максатны хәзерге заманда языгыз, рәсем беркетегез һәм беренче адымны шушы атнада ук ясагыз.",
-      dreamsCounterLabel: "Минем максатлар һәм хыяллар",
-      lblSphere: "Тормыш өлкәсе",
-      lblDeadline: "Вакыт чиге",
-      btnRewrite: "✨ Яхшырту",
-      btnAddDream: "+ Өстәү",
-      scenTitle: "7 өлкә буенча тормыш сценарие",
-      scenDesc: "Һәр өлкәне кино кадры кебек сурәтләгез. «Юк/түгел» кисәкчәсеннән башка.",
-      btnSaveScen: "💾 Сценарийне саклау",
-      rulesTitle: "Көчле формулировканың 5 кагыйдәсе",
-      r1t: "1. «ЮК / ТҮГЕЛ» кисәкчәсеннән башка",
-      r1d: "«Авыртмыйм, бурычым юк» урынына → «Мин сәламәтлек иясе һәм финансларымны иркен идарә итәм».",
-      r2t: "2. Кино кадры кебек конкретика",
-      r2d: "Күз алдына китерерлек детальләр белән языгыз: кайда сез, кем белән, нинди хисләр кичерәсез.",
-      r3t: "3. Үз җаваплылык чикләрегез",
-      r3d: "Башкаларның сайлавына кермичә, үз гамәлләрегез турында языгыз.",
-      r4t: "4. «Савыт» тикшерүе (артык йөксез)",
-      r4d: "Һәр максат файдалы миссиягә яки шатлыкка хезмәт итсен.",
-      r5t: "5. «Хыял ↔ Сәламәтлек ↔ Ресурс» бәйләнеше",
-      r5d: "Зур максатны сәламәтлек һәм хәләл керем белән ныгытыгыз.",
-      navDreams: "Максатлар",
-      navScen: "Сценарий",
-      navSong: "Җыр һәм PRO",
-      navRules: "Кагыйдәләр"
-    }
-  };
+  const ORDER_CONTACT_URL = "https://t.me/Ilgiz_khusainov?text=";
 
   const spheres = [
-    { id: 'meaning', ru: '1. Смыслы и внутренний стержень', tat: '1. Мәгънәләр һәм рухи нигез', ph: 'Я живу в согласии со своими ценностями, каждый день нахожу время для тишины и благодарности...' },
-    { id: 'family', ru: '2. Семья и отношения', tat: '2. Гаилә һәм мөнәсәбәтләр', ph: 'В нашем доме царит взаимное уважение, мы поддерживаем друг друга и вместе путешествуем...' },
-    { id: 'children', ru: '3. Дети и наследие', tat: '3. Балалар һәм мирас', ph: 'Я — пример для своих детей, мы общаемся тепло и открыто...' },
-    { id: 'society', ru: '4. Окружение и польза людям', tat: '4. Тирә-юнь һәм җәмгыятькә файда', ph: 'Меня окружают надежные, созидательные люди, мой труд приносит реальную пользу...' },
-    { id: 'skills', ru: '5. Знания и мастерство', tat: '5. Гыйлем һәм осталык', ph: 'Я свободно владею новыми технологиями, изучаю языки и постоянно расту в профессии...' },
-    { id: 'health', ru: '6. Здоровье и энергия (ресурс)', tat: '6. Сәламәтлек һәм энергия', ph: 'У меня ясный ум, легкое тело, я полон сил для всех своих проектов и путешествий...' },
-    { id: 'finance', ru: '7. Финансы и материальный мир', tat: '7. Финанслар һәм матди дөнья', ph: 'Мой доход стабильно растет из экологичных источников, у меня уютный дом и свобода выбора...' }
+    { id: 'meaning', ru: '1. Смыслы и внутренний стержень', ph: 'Я живу в согласии со своими ценностями, каждый день нахожу время для тишины и благодарности...' },
+    { id: 'family', ru: '2. Семья и отношения', ph: 'В нашем доме царит взаимное уважение, мы поддерживаем друг друга и вместе путешествуем...' },
+    { id: 'children', ru: '3. Дети и наследие', ph: 'Я — пример для своих детей, мы общаемся тепло и открыто...' },
+    { id: 'society', ru: '4. Окружение и польза людям', ph: 'Меня окружают надежные, созидательные люди, мой труд приносит реальную пользу...' },
+    { id: 'skills', ru: '5. Знания и мастерство', ph: 'Я свободно владею новыми технологиями, изучаю языки и постоянно расту в профессии...' },
+    { id: 'health', ru: '6. Здоровье и энергия (ресурс)', ph: 'У меня ясный ум, легкое тело, я полон сил для всех своих проектов и путешествий...' },
+    { id: 'finance', ru: '7. Финансы и материальный мир', ph: 'Мой доход стабильно растет из экологичных источников, у меня уютный дом и свобода выбора...' }
   ];
 
   function saveState() {
@@ -936,24 +870,6 @@
     } catch (e) {
       alert('Память браузера заполнена. Удалите лишние фото или выгрузите текстовую карту.');
     }
-  }
-
-  function toggleLang() {
-    state.lang = state.lang === 'ru' ? 'tat' : 'ru';
-    saveState();
-    renderAll();
-  }
-
-  function applyI18n() {
-    const dict = i18n[state.lang];
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const k = el.getAttribute('data-i18n');
-      if (dict[k]) el.textContent = dict[k];
-    });
-    if (editingDreamId !== null) {
-      document.getElementById('submitDreamBtn').textContent = state.lang === 'ru' ? '💾 Сохранить цель' : '💾 Максатны саклау';
-    }
-    document.getElementById('langToggle').textContent = state.lang === 'ru' ? 'TAT' : 'RU';
   }
 
   function switchTab(tabId, btn) {
@@ -1007,7 +923,7 @@
 
   function checkNegation(text) {
     const lower = ' ' + text.toLowerCase().replace(/[.,!?;:()«»"]/g, ' ') + ' ';
-    const badWords = [' не ', ' нет ', ' ни ', ' без ', ' юк ', ' түгел ', ' булмасын ', ' авыртмыйм '];
+    const badWords = [' не ', ' нет ', ' ни ', ' без '];
     for (let w of badWords) {
       if (lower.includes(w)) return w.trim();
     }
@@ -1025,19 +941,13 @@
     const neg = checkNegation(val);
     if (neg) {
       fb.className = 'alert warn';
-      fb.textContent = state.lang === 'ru'
-        ? `⚠️ Найдено отрицание («${neg}»). Нажмите «✨ Улучшить» или перепишите в позитиве.`
-        : `⚠️ Тискәре сүз («${neg}») табылды. «✨ Яхшырту» төймәсенә басыгыз яки уңай итеп языгыз.`;
+      fb.textContent = `⚠️ Найдено отрицание («${neg}»). Нажмите «✨ Улучшить» или перепишите в позитиве.`;
     } else if (val.length < 15) {
       fb.className = 'alert warn';
-      fb.textContent = state.lang === 'ru'
-        ? '💡 Добавьте деталей: как выглядит этот кадр в жизни?'
-        : '💡 Детальләр өстәгез: бу кадр тормышта ничек күренә?';
+      fb.textContent = '💡 Добавьте деталей: как выглядит этот кадр в жизни?';
     } else {
       fb.className = 'alert ok';
-      fb.textContent = state.lang === 'ru'
-        ? '✅ Отличная формулировка: позитивно и конкретно!'
-        : '✅ Бик яхшы формулировка: уңай һәм конкрет!';
+      fb.textContent = '✅ Отличная формулировка: позитивно и конкретно!';
     }
   }
 
@@ -1074,35 +984,8 @@
       ]
     };
 
-    const categorySamplesTat = {
-      'Здоровье и энергия': [
-        'Мин һәр иртә җиңел хәрәкәтләнәм, зиһенем ачык һәм тәнем көч-куәт белән тулы',
-        'Мин сәламәт яшәү рәвеше алып барам һәм һәр көнемне күтәренке кәеф белән каршылыйм'
-      ],
-      'Финансы и дело': [
-        'Минем хәләл керемем даими арта, гаиләм муллыкта һәм финанс ирегендә яши',
-        'Мин кешеләргә файда китерә торган уңышлы проект алып барам һәм яңа үрләр яулыйм'
-      ],
-      'Семья и близкие': [
-        'Гаиләбездә үзара хөрмәт, җылылык һәм аңлашу хөкем сөрә, без бергә сәяхәт итәбез',
-        'Балаларым һәм якыннарым белән күңелле очрашулар үткәрәм, бер-беребезгә терәк булабыз'
-      ],
-      'Развитие и навыки': [
-        'Мин заманча технологияләрне иркен үзләштерәм һәм белемнәремне гамәлдә кулланам',
-        'Мин яңа һөнәри осталык туплыйм һәм тәҗрибәм белән башкаларга да файда китерәм'
-      ],
-      'Путешествия': [
-        'Мин гаиләм белән матур илләргә сәяхәт итәм һәм яңа тәэсирләр белән баемыйм',
-        'Быел мин күптән хыялланган сәяхәткә чыгам һәм дөньяның гүзәллеген күрәм'
-      ],
-      'Дом и вещи': [
-        'Мин якты, иркен һәм уңайлы йортта яшим, анда һәрвакыт кунакларны шатланып каршы алабыз',
-        'Мин гаиләм өчен уңайлы һәм ышанычлы яңа автомобильдә йөрим'
-      ]
-    };
-
     if (!raw) {
-      const pool = state.lang === 'ru' ? (categorySamplesRu[cat] || categorySamplesRu['Финансы и дело']) : (categorySamplesTat[cat] || categorySamplesTat['Финансы и дело']);
+      const pool = categorySamplesRu[cat] || categorySamplesRu['Финансы и дело'];
       inp.value = pool[rewriteIndex % pool.length];
       rewriteIndex++;
       liveCheckDream();
@@ -1116,12 +999,9 @@
       .replace(/не бояться/gi, 'действовать смело, спокойно и уверенно')
       .replace(/не работать на дядю/gi, 'управлять собственным прибыльным проектом')
       .replace(/не ссориться/gi, 'строить тёплый и уважительный диалог')
-      .replace(/не толстеть/gi, 'сохранять стройность, лёгкость и отличную форму')
-      .replace(/авыртмыйм/gi, 'нык сәламәтлек иясе булам')
-      .replace(/бурычым юк/gi, 'финанс ирегенә ирешәм');
+      .replace(/не толстеть/gi, 'сохранять стройность, лёгкость и отличную форму');
 
     text = text.replace(/^(я\s+)?(очень\s+)?(хочу|мечтаю|желаю|планирую|надо|было бы здорово)\s+/i, '');
-    text = text.replace(/^(мин\s+)?(телим|хыялланам)\s+/i, '');
 
     const infinitiveMap = [
       [/^купить\s+/i, 'Я приобретаю в собственность '],
@@ -1152,12 +1032,7 @@
         `В моей жизни уверенно реализовано: ${cleanBody} — с чётким планом и удовольствием`,
         `Мой осознанный выбор и результат: ${cleanBody}`
       ];
-      const framesTat = [
-        `Минем тормышымда бу чынга ашкан: ${cleanBody}, һәм бу миңа шатлык китерә`,
-        `Мин анык максат белән ирешәм: ${cleanBody}`
-      ];
-      const frames = state.lang === 'ru' ? framesRu : framesTat;
-      text = frames[rewriteIndex % frames.length];
+      text = framesRu[rewriteIndex % framesRu.length];
       rewriteIndex++;
     }
 
@@ -1189,9 +1064,7 @@
     if (!text) {
       const fb = document.getElementById('dreamFeedback');
       fb.className = 'alert warn';
-      fb.textContent = state.lang === 'ru'
-        ? '✏️ Сначала напишите текст цели или нажмите «✨ Улучшить».'
-        : '✏️ Башта максатны языгыз яки «✨ Яхшырту» төймәсенә басыгыз.';
+      fb.textContent = '✏️ Сначала напишите текст цели или нажмите «✨ Улучшить».';
       inp.focus();
       return;
     }
@@ -1253,7 +1126,7 @@
     } else {
       document.getElementById('photoPreviewBox').style.display = 'none';
     }
-    document.getElementById('submitDreamBtn').textContent = state.lang === 'ru' ? '💾 Сохранить цель' : '💾 Максатны саклау';
+    document.getElementById('submitDreamBtn').textContent = '💾 Сохранить цель';
     document.getElementById('cancelEditBtn').style.display = 'inline-flex';
     liveCheckDream();
     renderDreams();
@@ -1270,7 +1143,7 @@
     document.getElementById('dreamInput').value = '';
     document.getElementById('dreamStepInput').value = '';
     document.getElementById('dreamDeadline').value = '';
-    document.getElementById('submitDreamBtn').textContent = state.lang === 'ru' ? '+ Добавить цель' : '+ Өстәү';
+    document.getElementById('submitDreamBtn').textContent = '+ Добавить цель';
     document.getElementById('cancelEditBtn').style.display = 'none';
     clearSelectedPhoto();
     document.getElementById('dreamFeedback').className = 'alert';
@@ -1300,7 +1173,7 @@
       countEl.textContent = `${count} / 100+`;
       document.getElementById('proBadge').style.display = 'inline-block';
     } else {
-      countEl.textContent = state.lang === 'ru' ? `В списке: ${count}` : `Исемлектә: ${count}`;
+      countEl.textContent = `В списке: ${count}`;
       document.getElementById('proBadge').style.display = 'none';
     }
 
@@ -1311,11 +1184,7 @@
     list.innerHTML = '';
 
     if (count === 0) {
-      list.innerHTML = `<div class="empty-state">${
-        state.lang === 'ru'
-          ? '✨ Ваш список пока пуст. Запишите свою первую цель выше и прикрепите её фото!'
-          : '✨ Исемлек әлегә буш. Беренче максатыгызны языгыз һәм фотосын беркетегез!'
-      }</div>`;
+      list.innerHTML = `<div class="empty-state">✨ Ваш список пока пуст. Запишите свою первую цель выше и прикрепите её фото!</div>`;
       return;
     }
 
@@ -1362,9 +1231,8 @@
     spheres.forEach((s) => {
       const box = document.createElement('div');
       box.className = 'scenario-box';
-      const title = state.lang === 'ru' ? s.ru : s.tat;
       box.innerHTML = `
-        <div class="scenario-label"><span>${title}</span></div>
+        <div class="scenario-label"><span>${s.ru}</span></div>
         <textarea rows="2" id="scen_${s.id}" placeholder="${s.ph}">${escapeHtml(state.scenario[s.id] || '')}</textarea>
       `;
       container.appendChild(box);
@@ -1378,7 +1246,7 @@
       if (el) state.scenario[s.id] = el.value.trim();
     });
     saveState();
-    alert(state.lang === 'ru' ? '✅ Сценарий сохранен!' : '✅ Сценарий сакланды!');
+    alert('✅ Сценарий сохранён!');
   }
 
   function prefillSongBrief() {
@@ -1392,7 +1260,6 @@
     const name = state.userName || 'Клиент';
     const songGoals = (document.getElementById('songGoalsInput')?.value || '').trim();
     const songMood = document.getElementById('songMood')?.value || '';
-    const songLang = document.getElementById('songLang')?.value || '';
     const songPronoun = document.getElementById('songPronoun')?.value || '';
 
     let msg =
@@ -1401,11 +1268,10 @@
       'Имя: ' + name + '\n' +
       'Целей в списке: ' + state.dreams.length;
 
-    if (price >= 1490 && songGoals) {
+    if ((price === 499 || price >= 990) && songGoals) {
       msg += '\n\nБриф на песню:\n' +
         '• Цели: ' + songGoals + '\n' +
         '• Настроение: ' + songMood + '\n' +
-        '• Язык: ' + songLang + '\n' +
         '• Обращение: ' + songPronoun;
     }
 
@@ -1458,7 +1324,6 @@
   }
 
   function renderAll() {
-    applyI18n();
     renderDreams();
     renderScenario();
   }
