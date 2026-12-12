@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#144434" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Архитектор Сценария — Сценарий жизни и Личная песня</title>
+  <title>Мои Цели и Мечты — Сценарий жизни и Личная песня</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
@@ -565,8 +565,8 @@
 <header>
   <div class="top-bar">
     <div class="brand">
-      <span class="brand-icon">🧭</span>
-      <span>Архитектор Сценария</span>
+      <span class="brand-icon">✨</span>
+      <span>Мои Цели и Мечты</span>
     </div>
     <div class="header-actions">
       <span id="proBadge" class="pro-pill">PRO</span>
@@ -1263,7 +1263,7 @@
     const songPronoun = document.getElementById('songPronoun')?.value || '';
 
     let msg =
-      'Здравствуйте! Хочу оформить пакет из приложения «Архитектор Сценария».\n' +
+      'Здравствуйте! Хочу оформить пакет из приложения «Мои Цели и Мечты».\n' +
       'Пакет: ' + pkgName + ' (' + price.toLocaleString('ru-RU') + ' ₽)\n' +
       'Имя: ' + name + '\n' +
       'Целей в списке: ' + state.dreams.length;
@@ -1300,7 +1300,7 @@
   }
 
   function exportCard() {
-    let out = '=== МОЯ КАРТА ЦЕЛЕЙ И СЦЕНАРИЙ ЖИЗНИ ===\n\n';
+    let out = '=== МОИ ЦЕЛИ И МЕЧТЫ • СЦЕНАРИЙ ЖИЗНИ ===\n\n';
     if (state.userName) out += 'Автор: ' + state.userName + '\n\n';
     state.dreams.forEach((d, i) => {
       out += (i + 1) + '. [' + (d.done ? '✓' : ' ') + '] ' + d.text + ' (' + d.cat + (d.deadline ? ', до ' + d.deadline : '') + ')\n';
@@ -1315,7 +1315,7 @@
     const blob = new Blob([out], { type: 'text/plain;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'Scenariy_Zhizni.txt';
+    a.download = 'Moi_Celi_i_Mechty.txt';
     a.click();
   }
 
