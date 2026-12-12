@@ -198,14 +198,15 @@
     }
     input[type="text"], input[type="date"], textarea, select {
       width: 100%;
-      padding: 12px 14px;
+      padding: 12px 13px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
-      font-size: 15px;
+      font-size: 14.5px;
       font-family: inherit;
       background: #fcfbf8;
       color: var(--text);
       transition: border-color 0.2s, background 0.2s;
+      min-width: 0;
     }
     input:focus, textarea:focus, select:focus {
       outline: none;
@@ -216,6 +217,18 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+    }
+    .field-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .mini-field-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      padding-left: 2px;
     }
     .photo-picker {
       display: flex;
@@ -255,13 +268,14 @@
       justify-content: center;
       gap: 6px;
       width: 100%;
-      padding: 13px 16px;
+      padding: 13px 14px;
       border-radius: 12px;
       border: none;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.1s, opacity 0.15s;
+      line-height: 1.25;
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary {
@@ -282,6 +296,9 @@
     .btn-sm {
       padding: 11px 12px;
       font-size: 14px;
+    }
+    .nowrap-price {
+      white-space: nowrap;
     }
     .alert {
       padding: 10px 12px;
@@ -575,15 +592,21 @@
 
       <div class="input-group">
         <div class="row-2">
-          <select id="dreamCategory">
-            <option value="Здоровье и энергия">🌿 Здоровье</option>
-            <option value="Финансы и дело">💼 Финансы</option>
-            <option value="Семья и близкие">🏡 Семья</option>
-            <option value="Развитие и навыки">📚 Развитие</option>
-            <option value="Путешествия">✈️ Путешествия</option>
-            <option value="Дом и вещи">🏠 Дом и мечты</option>
-          </select>
-          <input type="date" id="dreamDeadline" title="Срок реализации" />
+          <div class="field-col">
+            <span class="mini-field-label" data-i18n="lblSphere">Сфера жизни</span>
+            <select id="dreamCategory">
+              <option value="Здоровье и энергия">🌿 Здоровье</option>
+              <option value="Финансы и дело">💼 Финансы</option>
+              <option value="Семья и близкие">🏡 Семья</option>
+              <option value="Развитие и навыки">📚 Развитие</option>
+              <option value="Путешествия">✈️ Путешествия</option>
+              <option value="Дом и вещи">🏠 Дом и мечты</option>
+            </select>
+          </div>
+          <div class="field-col">
+            <span class="mini-field-label" data-i18n="lblDeadline">Срок (дата)</span>
+            <input type="date" id="dreamDeadline" title="Срок реализации" />
+          </div>
         </div>
 
         <input type="text" id="dreamInput" placeholder="Напишите мечту или цель (например: хочу купить дом у леса)..." oninput="liveCheckDream()" />
@@ -637,33 +660,33 @@
       <div class="input-group" style="margin-bottom:14px;">
         <div>
           <label class="brief-label">1. Какие 2–3 главные цели должны прозвучать в песне?</label>
-          <textarea rows="2" id="songGoalsInput" placeholder="Например: крепкая семья, свой дом, здоровье и энергия, финансовая свобода..."></textarea>
+          <textarea rows="3" id="songGoalsInput" placeholder="Например: крепкая семья, свой дом, здоровье и энергия, финансовая свобода..."></textarea>
+        </div>
+        <div>
+          <label class="brief-label">2. Настроение трека</label>
+          <select id="songMood">
+            <option value="Вдохновляющий и бодрый">🔥 Бодрый и заряжающий</option>
+            <option value="Душевный и тёплый">🌿 Душевный и тёплый</option>
+            <option value="Торжественный и масштабный">👑 Торжественный и масштабный</option>
+          </select>
         </div>
         <div class="row-2">
-          <div>
-            <label class="brief-label">2. Настроение трека</label>
-            <select id="songMood">
-              <option value="Вдохновляющий и бодрый">🔥 Бодрый и заряжающий</option>
-              <option value="Душевный и тёплый">🌿 Душевный и тёплый</option>
-              <option value="Торжественный и масштабный">👑 Торжественный</option>
-            </select>
-          </div>
-          <div>
+          <div class="field-col">
             <label class="brief-label">3. Язык песни</label>
             <select id="songLang">
               <option value="Русский">Русский</option>
               <option value="Татарский">Татарча</option>
-              <option value="Двуязычный (RU + TAT)">RU + TAT</option>
+              <option value="RU + TAT">RU + TAT</option>
             </select>
           </div>
-        </div>
-        <div>
-          <label class="brief-label">4. Обращение в тексте</label>
-          <select id="songPronoun">
-            <option value="От первого лица («Я иду, я создаю...»)">От первого лица («Я иду, я создаю...»)</option>
-            <option value="На «Ты» (как поддержка друга)">На «Ты» (голос поддержки)</option>
-            <option value="Для пары / семьи («Мы вместе...»)">Для пары / семьи («Мы вместе...»)</option>
-          </select>
+          <div class="field-col">
+            <label class="brief-label">4. Обращение</label>
+            <select id="songPronoun">
+              <option value="От первого лица («Я иду...»)">От 1-го лица («Я...»)</option>
+              <option value="На «Ты» (поддержка)">На «Ты»</option>
+              <option value="Для семьи («Мы...»)">Для семьи («Мы...»)</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -673,7 +696,7 @@
       <div class="pkg-card">
         <div class="pkg-head">
           <span class="pkg-title">1. Сценарий жизни PRO</span>
-          <span class="pkg-price">690 ₽</span>
+          <span class="pkg-price">690&nbsp;₽</span>
         </div>
         <ul class="pkg-list">
           <li>Более 100 целей и мечтаний с прикреплением фото</li>
@@ -681,7 +704,7 @@
           <li>Умный редактор формулировок без «НЕ» и выгрузка карты</li>
         </ul>
         <button type="button" class="btn btn-outline" onclick="orderPackage('Сценарий жизни PRO', 690)">
-          Оформить «Сценарий жизни PRO» — 690 ₽
+          <span>Оформить «Сценарий PRO» — <span class="nowrap-price">690&nbsp;₽</span></span>
         </button>
       </div>
 
@@ -689,7 +712,7 @@
       <div class="pkg-card">
         <div class="pkg-head">
           <span class="pkg-title">2. Личная песня-настрой</span>
-          <span class="pkg-price">1 490 ₽</span>
+          <span class="pkg-price">1&nbsp;490&nbsp;₽</span>
         </div>
         <ul class="pkg-list">
           <li>Авторский текст песни по вашим реальным целям и сценарию</li>
@@ -697,7 +720,7 @@
           <li>Учитываем язык (RU / TAT), настроение и обращение</li>
         </ul>
         <button type="button" class="btn btn-primary" onclick="orderPackage('Личная песня-настрой', 1490)">
-          Заказать личную песню — 1 490 ₽
+          <span>Заказать песню — <span class="nowrap-price">1&nbsp;490&nbsp;₽</span></span>
         </button>
       </div>
 
@@ -706,7 +729,7 @@
         <span class="pkg-badge">Выгодный комбо-пакет</span>
         <div class="pkg-head">
           <span class="pkg-title">3. Полный Сценарий + Песня</span>
-          <span class="pkg-price"><span class="pkg-old-price">2 180 ₽</span>1 890 ₽</span>
+          <span class="pkg-price"><span class="pkg-old-price">2&nbsp;180&nbsp;₽</span>1&nbsp;890&nbsp;₽</span>
         </div>
         <ul class="pkg-list">
           <li>Полный безлимитный доступ к <strong>«Сценарий жизни PRO»</strong> (100+ целей и фото)</li>
@@ -714,7 +737,7 @@
           <li>Максимальный эффект: визуальная карта + ежедневный музыкальный якорь</li>
         </ul>
         <button type="button" class="btn btn-gold" onclick="orderPackage('Полный Сценарий + Песня (Комбо)', 1890)">
-          Выбрать Комбо «Сценарий + Песня» — 1 890 ₽
+          <span>Выбрать Комбо — <span class="nowrap-price">1&nbsp;890&nbsp;₽</span></span>
         </button>
       </div>
     </div>
@@ -793,11 +816,11 @@
     <div class="pkg-card" style="margin-top:10px;">
       <div class="pkg-head">
         <span class="pkg-title">Сценарий жизни PRO</span>
-        <span class="pkg-price">690 ₽</span>
+        <span class="pkg-price">690&nbsp;₽</span>
       </div>
       <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">100+ целей с фото, все 7 сфер сценария и экспорт карты</div>
       <button type="button" class="btn btn-primary" onclick="orderPackage('Сценарий жизни PRO', 690)">
-        Открыть PRO за 690 ₽
+        <span>Открыть PRO за <span class="nowrap-price">690&nbsp;₽</span></span>
       </button>
     </div>
 
@@ -805,11 +828,11 @@
       <span class="pkg-badge">Комбо со скидкой</span>
       <div class="pkg-head">
         <span class="pkg-title">Полный Сценарий + Личная песня</span>
-        <span class="pkg-price"><span class="pkg-old-price">2 180 ₽</span>1 890 ₽</span>
+        <span class="pkg-price"><span class="pkg-old-price">2&nbsp;180&nbsp;₽</span>1&nbsp;890&nbsp;₽</span>
       </div>
       <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Весь функционал PRO (100+ целей и фото) + личный трек по вашим целям</div>
       <button type="button" class="btn btn-gold" onclick="orderPackage('Полный Сценарий + Песня (Комбо)', 1890)">
-        Взять Комбо за 1 890 ₽
+        <span>Взять Комбо за <span class="nowrap-price">1&nbsp;890&nbsp;₽</span></span>
       </button>
     </div>
 
@@ -836,8 +859,6 @@
   let editingDreamId = null;
   let rewriteIndex = 0;
 
-  // Replace with your payment page or Telegram/WhatsApp link
-  const PAYMENT_URL_690 = "https://yoomoney.ru/to/410010000000000";
   const ORDER_CONTACT_URL = "https://t.me/share/url?url=https://ilyakanit.github.io/DreamPro/&text=";
 
   const i18n = {
@@ -846,6 +867,8 @@
       heroTitle: "Превратите мечту в ясный кадр реальности",
       heroSub: "Запишите цель в настоящем времени, прикрепите образ и сделайте первый шаг уже на этой неделе.",
       dreamsCounterLabel: "Мои цели и мечты",
+      lblSphere: "Сфера жизни",
+      lblDeadline: "Срок (дата)",
       btnRewrite: "✨ Улучшить",
       btnAddDream: "+ Добавить цель",
       scenTitle: "Сценарий жизни по 7 сферам",
@@ -872,6 +895,8 @@
       heroTitle: "Хыялыгызны анык чынбарлык кадрына әйләндерегез",
       heroSub: "Максатны хәзерге заманда языгыз, рәсем беркетегез һәм беренче адымны шушы атнада ук ясагыз.",
       dreamsCounterLabel: "Минем максатлар һәм хыяллар",
+      lblSphere: "Тормыш өлкәсе",
+      lblDeadline: "Вакыт чиге",
       btnRewrite: "✨ Яхшырту",
       btnAddDream: "+ Өстәү",
       scenTitle: "7 өлкә буенча тормыш сценарие",
@@ -1189,7 +1214,6 @@
       return;
     }
 
-    // Paywall ONLY when adding 6th goal and beyond
     if (!state.isPro && state.dreams.length >= FREE_LIMIT) {
       openPaywall();
       return;
