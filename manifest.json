@@ -1,0 +1,10 @@
+{
+  "name": "Архитектор Сценария — 100+ Целей и Макет А1",
+  "short_name": "Сценарий",
+  "description": "Приложение для постановки 100+ целей с фото-визуализацией и генерацией макета постера А1",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#144434",
+  "orientation": "portrait"
+}

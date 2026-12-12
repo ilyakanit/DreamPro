@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#144434" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Архитектор Сценария — 100+ Целей, Фото и Макет А1</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --card: #ffffff;
+      --primary: #144434;
+      --primary-light: #1e5e49;
+      --gold: #b8893a;
+      --gold-bg: #fbf6eb;
+      --text: #1b2420;
+      --muted: #5c6b64;
+      --danger: #c0392b;
+      --danger-bg: #fdecea;
+      --success: #1e7e56;
+      --success-bg: #eaf7f1;
+      --border: #e2ddd0;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 88px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #0d2e23 100%);
+      color: #fff;
+      padding: 14px 16px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 16px rgba(20,68,52,0.18);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .badge-pro {
+      background: var(--gold);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 99px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .badge-pro.free {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 5px 9px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .subtitle {
+      font-size: 12px;
+      opacity: 0.85;
+      margin-top: 5px;
+    }
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: var(--primary);
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--primary);
+    }
+    p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .progress-wrap {
+      background: #e8e3d5;
+      border-radius: 99px;
+      height: 10px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    input[type="text"], input[type="date"], textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      font-family: inherit;
+      background: #fcfbf8;
+      color: var(--text);
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .photo-picker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--gold);
+      background: var(--gold-bg);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .photo-picker.locked {
+      border-color: #cfc9b8;
+      background: #f4f1e8;
+      color: var(--muted);
+    }
+    .photo-preview-box {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: #faf8f3;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .photo-preview-box img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #c9973e 0%, #9e7124 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(184,137,58,0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 13px;
+      width: auto;
+    }
+    .alert {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.4;
+      display: none;
+    }
+    .alert.warn {
+      display: block;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #f5c6cb;
+    }
+    .alert.ok {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #b7e4cf;
+    }
+    .dream-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #faf8f3;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .dream-item.done {
+      opacity: 0.72;
+      background: var(--success-bg);
+    }
+    .dream-item.done .dream-text {
+      text-decoration: line-through;
+    }
+    .dream-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .dream-thumb {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .dream-num {
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 13px;
+      min-width: 26px;
+      padding-top: 2px;
+    }
+    .dream-body { flex: 1; }
+    .dream-text { font-size: 14px; font-weight: 700; margin-bottom: 5px; line-height: 1.35; }
+    .dream-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .dream-tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: #eae5d7;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .dream-step-note {
+      font-size: 12px;
+      color: var(--muted);
+      background: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border-left: 3px solid var(--primary);
+    }
+    .dream-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .icon-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px 12px;
+      z-index: 30;
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      flex: 1;
+    }
+    .nav-item.active {
+      color: var(--primary);
+    }
+    .nav-icon { font-size: 19px; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* A1 Preview Box */
+    .a1-preview-wrap {
+      background: #e9e4d7;
+      padding: 10px;
+      border-radius: 14px;
+      text-align: center;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+    }
+    .a1-preview-wrap canvas {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+      background: #fff;
+    }
+    .service-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fcfbf8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .service-price {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    /* Paywall Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 28, 22, 0.75);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 24px 24px 0 0;
+      padding: 20px 18px 26px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.25s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0;
+    }
+    .feature-list li {
+      padding: 6px 0;
+      font-size: 13.5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.35;
+    }
+    .rule-pill {
+      background: var(--gold-bg);
+      border-left: 3px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .scenario-box {
+      margin-bottom: 12px;
+    }
+    .scenario-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .lock-overlay {
+      background: var(--gold-bg);
+      border: 1.5px dashed var(--gold);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <div class="brand">
+      <span>🧭</span>
+      <span data-i18n="appTitle">Архитектор Сценария</span>
+    </div>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <span id="proBadge" class="badge-pro free" onclick="openPaywall()">FREE 0/5</span>
+      <button class="lang-btn" onclick="toggleLang()" id="langToggle">TAT</button>
+    </div>
+  </div>
+  <div class="subtitle" data-i18n="appSub">100+ целей, фото-визуализация и макет А1 на стену</div>
+</header>
+
+<div class="container">
+
+  <!-- TAB 1: DREAMS & GOALS (5 FREE / 100+ PRO WITH PHOTOS & DEADLINES) -->
+  <div id="tab-dreams" class="tab-pane active">
+    <div class="card">
+      <div class="progress-meta">
+        <span data-i18n="dreamsCounterLabel">Записано целей и мечтаний</span>
+        <span id="dreamsCountText">0 / 5 (Бесплатно)</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="dreamsProgress"></div>
+      </div>
+      <p style="margin-top:6px; font-size:12px;" data-i18n="freeLimitHint">
+        Бесплатно: до 5 мечтаний. В PRO (500 ₽): более 100 целей, фото к каждой цели, дедлайны, первый шаг и макет постера А1.
+      </p>
+
+      <div class="input-group">
+        <div class="row-2">
+          <select id="dreamCategory">
+            <option value="Здоровье и энергия">🌿 Здоровье</option>
+            <option value="Финансы и дело">💼 Финансы</option>
+            <option value="Семья и близкие">🏡 Семья</option>
+            <option value="Развитие и навыки">📚 Развитие</option>
+            <option value="Путешествия">✈️ Путешествия</option>
+            <option value="Дом и вещи">🏠 Дом и мечты</option>
+          </select>
+          <input type="date" id="dreamDeadline" title="Срок реализации" />
+        </div>
+
+        <input type="text" id="dreamInput" placeholder="Опишите цель как свершившийся факт..." oninput="liveCheckDream()" />
+
+        <!-- PRO Feature 1: First Action Step -->
+        <input type="text" id="dreamStepInput" placeholder="🔒 Первый шаг на ближайшие 7 дней (PRO)" onclick="checkProField(this)" />
+
+        <!-- PRO Feature 2: Photo / Image Upload -->
+        <div id="photoPickerBtn" class="photo-picker locked" onclick="triggerPhotoUpload()">
+          <span id="photoPickerLabel">🖼️ Прикрепить фото / картинку мечты (PRO)</span>
+          <span id="photoLockTag">🔒 500 ₽</span>
+        </div>
+        <input type="file" id="dreamPhotoFile" accept="image/*" style="display:none;" onchange="handlePhotoSelected(event)" />
+
+        <div id="photoPreviewBox" class="photo-preview-box">
+          <img id="photoPreviewImg" src="" alt="Preview" />
+          <div style="flex:1; font-size:12px; color:var(--primary); font-weight:600;">Фото готово к добавлению в карточку и макет А1</div>
+          <button type="button" class="icon-btn" onclick="clearSelectedPhoto()">✕</button>
+        </div>
+
+        <div id="dreamFeedback" class="alert"></div>
+
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline btn-sm" style="flex:1;" onclick="smartRewriteDream()" data-i18n="btnRewrite">✨ Улучшить</button>
+          <button class="btn btn-primary" style="flex:1.4;" onclick="addDream()" data-i18n="btnAddDream">+ Добавить цель</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="dreamsList"></div>
+
+    <div id="upsellCard" class="card lock-overlay" style="display:none;">
+      <div style="font-size:24px; margin-bottom:6px;">🔓</div>
+      <h2 style="margin-bottom:6px;" data-i18n="upsellTitle">Вы заполнили 5 стартовых мечт!</h2>
+      <p data-i18n="upsellText">Откройте PRO-доступ за 500 ₽: пишите более 100 целей, прикрепляйте фото к каждой мечте, добавляйте шаги и соберите дизайн-макет А1.</p>
+      <button class="btn btn-gold" onclick="openPaywall()" data-i18n="btnUnlock500">Открыть 100+ целей, фото и макет А1 — 500 ₽</button>
+    </div>
+  </div>
+
+  <!-- TAB 2: SCENARIO 7 SPHERES -->
+  <div id="tab-scenario" class="tab-pane">
+    <div class="card">
+      <h2 data-i18n="scenTitle">Сценарий жизни по 7 сферам</h2>
+      <p data-i18n="scenDesc">Опишите каждую сферу как готовый кадр из фильма о вашей жизни. Без частицы «не» и в настоящем времени.</p>
+      <div style="margin-bottom:12px;">
+        <input type="text" id="userNameInput" placeholder="Ваше имя для заголовка макета А1 (например: Ильгиз и Гульнур)" onchange="saveUserName()" />
+      </div>
+      <div id="scenarioContainer"></div>
+      <button class="btn btn-primary" onclick="saveScenario()" data-i18n="btnSaveScen">💾 Сохранить Сценарий</button>
+    </div>
+  </div>
+
+  <!-- TAB 3: A1 POSTER GENERATOR (WITH WATERMARK) & ORDER -->
+  <div id="tab-poster" class="tab-pane">
+    <div class="card">
+      <h2>🖼️ Дизайн-макет постера А1</h2>
+      <p>Автоматически собирает ваши главные цели, фото-визуализации и сценарий в единый плакат формата <strong>А1 (594 × 841 мм)</strong>.</p>
+
+      <div class="row-2" style="margin-bottom:8px;">
+        <select id="posterTheme" onchange="renderA1Poster()">
+          <option value="emerald">🎨 Изумруд и Золото</option>
+          <option value="navy">🌌 Глубокий синий и Золото</option>
+          <option value="cream">📜 Классический пергамент</option>
+        </select>
+        <button class="btn btn-outline btn-sm" onclick="renderA1Poster()">🔄 Обновить макет</button>
+      </div>
+
+      <div class="a1-preview-wrap">
+        <canvas id="a1Canvas" width="1190" height="1684"></canvas>
+        <div style="font-size:11px; color:var(--muted); margin-top:6px;">
+          Предпросмотр А1 с защитным водяным знаком. Оригинал без водяного знака печатается на плотной бумаге и отправляется почтой.
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="margin-bottom:10px;" onclick="downloadA1Preview()">
+        ⬇️ Скачать макет А1 (с водяным знаком)
+      </button>
+      <button class="btn btn-gold" onclick="orderService('Печать постера А1 без водяного знака + отправка почтой', 1200)">
+        📦 Заказать печать А1 без водяного знака — 1 200 ₽
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>🎁 Дополнительные форматы воплощения</h3>
+      <div class="service-card">
+        <div>
+          <div style="font-weight:700; font-size:14px;">🖼️ Оформление в багетную рамку</div>
+          <div style="font-size:12px; color:var(--muted);">5 видов багета на выбор под ваш интерьер</div>
+        </div>
+        <div class="service-price">3 000–8 000 ₽</div>
+      </div>
+      <div class="service-card">
+        <div>
+          <div style="font-weight:700; font-size:14px;">📖 Книга «Сценарий жизни» (16 стр.)</div>
+          <div style="font-size:12px; color:var(--muted);">Дизайн, ваши фото и текст в печатной/PDF книге</div>
+        </div>
+        <div class="service-price">от 1 000 ₽</div>
+      </div>
+      <div class="service-card">
+        <div>
+          <div style="font-weight:700; font-size:14px;">🎵 Личная мотивирующая песня</div>
+          <div style="font-size:12px; color:var(--muted);">Трек по вашим целям для ежедневного настроя</div>
+        </div>
+        <div class="service-price">1 000 ₽</div>
+      </div>
+      <button class="btn btn-outline" onclick="orderService('Консультация по книге, песне или багетной рамке', 0)">
+        💬 Оставить заявку на печать / книгу / песню
+      </button>
+    </div>
+  </div>
+
+  <!-- TAB 4: 5 RULES & GUIDE -->
+  <div id="tab-guide" class="tab-pane">
+    <div class="card">
+      <h2 data-i18n="rulesTitle">5 правил сильной формулировки</h2>
+      <div class="rule-pill">
+        <strong data-i18n="r1t">1. Без частицы «НЕ» (только вектор созидания)</strong><br/>
+        <span data-i18n="r1d">Вместо «не болеть и не иметь долгов» → «Я полон сил и свободно управляю своим капиталом».</span>
+      </div>
+      <div class="rule-pill">
+        <strong data-i18n="r2t">2. Киношная конкретика</strong><br/>
+        <span data-i18n="r2d">Описывайте кадр так, чтобы его можно было увидеть: где вы, с кем, что чувствуете.</span>
+      </div>
+      <div class="rule-pill">
+        <strong data-i18n="r3t">3. Свои границы ответственности</strong><br/>
+        <span data-i18n="r3d">Пишите о своих действиях и состоянии, не пытаясь переписать выбор других взрослых людей.</span>
+      </div>
+      <div class="rule-pill">
+        <strong data-i18n="r4t">4. Проверка «Сосуда» (без балласта)</strong><br/>
+        <span data-i18n="r4d">Каждая цель должна служить делу или радости, а не создавать лишнее напряжение.</span>
+      </div>
+      <div class="rule-pill">
+        <strong data-i18n="r5t">5. Связка «Мечта ↔ Здоровье ↔ Ресурс»</strong><br/>
+        <span data-i18n="r5d">Любой большой проект подкрепляйте строкой о здоровье и финансах для его реализации.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🧭 Антикризисный протокол (если сбился план)</h2>
+      <p>Сбой графика — это не провал, а «объездная дорога» в навигаторе. Не бросайте цель, а ответьте на 3 вопроса:</p>
+      <p>1. Куда ушла энергия в последние дни?<br/>2. Какое из 5 правил было нарушено в формулировке?<br/>3. Какой самый маленький шаг я сделаю сегодня за 15 минут?</p>
+    </div>
+
+    <div class="card">
+      <h2>📄 Экспорт и резервная копия</h2>
+      <button class="btn btn-outline" style="margin-bottom:8px;" onclick="exportCard()">📄 Скачать текст всех целей (.txt)</button>
+      <button class="btn btn-gold" onclick="openPaywall()" id="upgradeBtnSettings">⭐ Открыть PRO доступ (100+ целей и фото) — 500 ₽</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="switchTab('dreams', this)">
+    <span class="nav-icon">✨</span>
+    <span data-i18n="navDreams">Цели</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('scenario', this)">
+    <span class="nav-icon">🎬</span>
+    <span data-i18n="navScen">Сценарий</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('poster', this)">
+    <span class="nav-icon">🖼️</span>
+    <span data-i18n="navPoster">Макет А1</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('guide', this)">
+    <span class="nav-icon">🧭</span>
+    <span data-i18n="navRules">Правила</span>
+  </button>
+</nav>
+
+<!-- PAYWALL MODAL (500 RUB) -->
+<div class="modal-backdrop" id="paywallModal" onclick="if(event.target===this) closePaywall()">
+  <div class="modal-sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:12px; font-weight:800; color:var(--gold); text-transform:uppercase;">PRO ДОСТУП НАВСЕГДА • 500 ₽</span>
+      <button onclick="closePaywall()" style="background:none; border:none; font-size:22px; cursor:pointer;">✕</button>
+    </div>
+    <h2 style="font-size:20px; margin-top:4px;">Архитектор Сценария PRO</h2>
+    <p style="font-size:13px;">Разовая оплата без подписок. Сразу открывает полный набор инструментов:</p>
+    <ul class="feature-list">
+      <li>✅ <strong>Более 100 целей и мечтаний</strong> (вместо 5 в бесплатной версии)</li>
+      <li>✅ <strong>Фото и картинки к каждой цели</strong> — визуальная доска мечты в телефоне</li>
+      <li>✅ <strong>Сроки (дедлайны) и «Первый шаг за 7 дней»</strong> для превращения мечты в действие</li>
+      <li>✅ <strong>Все 7 сфер Сценария жизни</strong> + генерация дизайн-макета постера <strong>А1</strong></li>
+    </ul>
+    <button class="btn btn-gold" onclick="processPayment()" style="font-size:16px; padding:14px;">
+      Оплатить 500 ₽ (СБП / Карта РФ)
+    </button>
+    <div style="margin-top:12px; display:flex; gap:8px;">
+      <input type="text" id="promoCodeInput" placeholder="Код активации (тест: PRO500)" style="font-size:13px; padding:9px 12px;" />
+      <button class="btn btn-outline btn-sm" onclick="activateCode()">ОК</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const FREE_LIMIT = 5;
+  const PRO_LIMIT = 200; // More than 100 goals!
+
+  let state = JSON.parse(localStorage.getItem('arch_state_v2') || 'null') || {
+    lang: 'ru',
+    isPro: false,
+    userName: '',
+    dreams: [],
+    scenario: {}
+  };
+
+  let pendingPhotoDataUrl = null;
+
+  // Replace with your real payment link and Telegram/WhatsApp order link
+  const PAYMENT_URL = "https://yoomoney.ru/to/410010000000000";
+  const ORDER_CONTACT_URL = "https://t.me/share/url?url=https://ilyakanit.github.io/Dream/&text=";
+
+  const i18n = {
+    ru: {
+      appTitle: "Архитектор Сценария",
+      appSub: "100+ целей, фото-визуализация и макет А1 на стену",
+      dreamsCounterLabel: "Записано целей и мечтаний",
+      freeLimitHint: "Бесплатно: до 5 мечтаний. В PRO (500 ₽): более 100 целей, фото к каждой цели, дедлайны, первый шаг и макет постера А1.",
+      btnRewrite: "✨ Улучшить",
+      btnAddDream: "+ Добавить цель",
+      upsellTitle: "Вы заполнили 5 стартовых мечт!",
+      upsellText: "Откройте PRO-доступ за 500 ₽: пишите более 100 целей, прикрепляйте фото к каждой мечте, добавляйте шаги и соберите дизайн-макет А1.",
+      btnUnlock500: "Открыть 100+ целей, фото и макет А1 — 500 ₽",
+      scenTitle: "Сценарий жизни по 7 сферам",
+      scenDesc: "Опишите каждую сферу как готовый кадр из фильма о вашей жизни. Без частицы «не» и в настоящем времени.",
+      btnSaveScen: "💾 Сохранить Сценарий",
+      rulesTitle: "5 правил сильной формулировки",
+      r1t: "1. Без частицы «НЕ» (только вектор созидания)",
+      r1d: "Вместо «не болеть и не иметь долгов» → «Я полон сил и свободно управляю своим капиталом».",
+      r2t: "2. Киношная конкретика",
+      r2d: "Описывайте кадр так, чтобы его можно было увидеть: где вы, с кем, что чувствуете.",
+      r3t: "3. Свои границы ответственности",
+      r3d: "Пишите о своих действиях и состоянии, не пытаясь переписать выбор других взрослых людей.",
+      r4t: "4. Проверка «Сосуда» (без балласта)",
+      r4d: "Каждая цель должна служить делу или радости, а не создавать лишнее напряжение.",
+      r5t: "5. Связка «Мечта ↔ Здоровье ↔ Ресурс»",
+      r5d: "Любой большой проект подкрепляйте строкой о здоровье и финансах для его реализации.",
+      navDreams: "Цели",
+      navScen: "Сценарий",
+      navPoster: "Макет А1",
+      navRules: "Правила"
+    },
+    tat: {
+      appTitle: "Сценарий Архитекторы",
+      appSub: "100+ максат, фото-визуализация һәм А1 макеты",
+      dreamsCounterLabel: "Язылган максатлар һәм хыяллар",
+      freeLimitHint: "Бушлай: 5 хыял. PRO версиядә (500 ₽): 100-дән артык максат, фото өстәү, вакыт чиге, беренче адым һәм А1 постер макеты.",
+      btnRewrite: "✨ Яхшырту",
+      btnAddDream: "+ Өстәү",
+      upsellTitle: "Сез 5 старт хыялын тутырдыгыз!",
+      upsellText: "500 ₽ га PRO ачыгыз: 100-дән артык максат языгыз, һәрберсенә фото беркетегез һәм А1 плакат макетын ясагыз.",
+      btnUnlock500: "100+ максат, фото һәм А1 макеты — 500 ₽",
+      scenTitle: "7 өлкә буенча тормыш сценарие",
+      scenDesc: "Һәр өлкәне кино кадры кебек сурәтләгез. «Юк/түгел» кисәкчәсеннән башка.",
+      btnSaveScen: "💾 Сценарийне саклау",
+      rulesTitle: "Көчле формулировканың 5 кагыйдәсе",
+      r1t: "1. «ЮК / ТҮГЕЛ» кисәкчәсеннән башка",
+      r1d: "«Авыртмыйм, бурычым юк» урынына → «Мин сәламәтлек иясе һәм финансларымны иркен идарә итәм».",
+      r2t: "2. Кино кадры кебек конкретика",
+      r2d: "Күз алдына китерерлек детальләр белән языгыз: кайда сез, кем белән, нинди хисләр кичерәсез.",
+      r3t: "3. Үз җаваплылык чикләрегез",
+      r3d: "Башкаларның сайлавына кермичә, үз гамәлләрегез турында языгыз.",
+      r4t: "4. «Савыт» тикшерүе (артык йөксез)",
+      r4d: "Һәр максат файдалы миссиягә яки шатлыкка хезмәт итсен.",
+      r5t: "5. «Хыял ↔ Сәламәтлек ↔ Ресурс» бәйләнеше",
+      r5d: "Зур максатны сәламәтлек һәм хәләл керем белән ныгытыгыз.",
+      navDreams: "Максатлар",
+      navScen: "Сценарий",
+      navPoster: "Макет А1",
+      navRules: "Кагыйдәләр"
+    }
+  };
+
+  const spheres = [
+    { id: 'meaning', ru: '1. Смыслы и внутренний стержень', tat: '1. Мәгънәләр һәм рухи нигез', ph: 'Я живу в согласии со своими ценностями, каждый день нахожу время для тишины и благодарности...' },
+    { id: 'family', ru: '2. Семья и отношения', tat: '2. Гаилә һәм мөнәсәбәтләр', ph: 'В нашем доме царит взаимное уважение, мы поддерживаем друг друга и вместе путешествуем...' },
+    { id: 'children', ru: '3. Дети и наследие', tat: '3. Балалар һәм мирас', ph: 'Я — пример для своих детей, мы общаемся тепло и открыто...' },
+    { id: 'society', ru: '4. Окружение и польза людям', tat: '4. Тирә-юнь һәм җәмгыятькә файда', ph: 'Меня окружают надежные, созидательные люди, мой труд приносит реальную пользу...' },
+    { id: 'skills', ru: '5. Знания и мастерство', tat: '5. Гыйлем һәм осталык', ph: 'Я свободно владею новыми технологиями, изучаю языки и постоянно расту в профессии...' },
+    { id: 'health', ru: '6. Здоровье и энергия (ресурс)', tat: '6. Сәламәтлек һәм энергия', ph: 'У меня ясный ум, легкое тело, я полон сил для всех своих проектов и путешествий...' },
+    { id: 'finance', ru: '7. Финансы и материальный мир', tat: '7. Финанслар һәм матди дөнья', ph: 'Мой доход стабильно растет из экологичных источников, у меня уютный дом и свобода выбора...' }
+  ];
+
+  function saveState() {
+    try {
+      localStorage.setItem('arch_state_v2', JSON.stringify(state));
+    } catch (e) {
+      alert('Память браузера заполнена. Удалите старые фото или скачайте макет А1.');
+    }
+  }
+
+  function toggleLang() {
+    state.lang = state.lang === 'ru' ? 'tat' : 'ru';
+    saveState();
+    renderAll();
+  }
+
+  function applyI18n() {
+    const dict = i18n[state.lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    document.getElementById('langToggle').textContent = state.lang === 'ru' ? 'TAT' : 'RU';
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    btn.classList.add('active');
+    if (tabId === 'poster') {
+      renderA1Poster();
+    }
+  }
+
+  function checkProField(el) {
+    if (!state.isPro) {
+      el.blur();
+      openPaywall();
+    }
+  }
+
+  function triggerPhotoUpload() {
+    if (!state.isPro) {
+      openPaywall();
+      return;
+    }
+    document.getElementById('dreamPhotoFile').click();
+  }
+
+  // Compress uploaded photo to lightweight JPEG so 100+ goals with photos fit easily in localStorage & A1 canvas
+  function handlePhotoSelected(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const MAX_SIZE = 320;
+        let w = img.width;
+        let h = img.height;
+        if (w > h) {
+          if (w > MAX_SIZE) { h *= MAX_SIZE / w; w = MAX_SIZE; }
+        } else {
+          if (h > MAX_SIZE) { w *= MAX_SIZE / h; h = MAX_SIZE; }
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        pendingPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+        document.getElementById('photoPreviewImg').src = pendingPhotoDataUrl;
+        document.getElementById('photoPreviewBox').style.display = 'flex';
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearSelectedPhoto() {
+    pendingPhotoDataUrl = null;
+    document.getElementById('dreamPhotoFile').value = '';
+    document.getElementById('photoPreviewBox').style.display = 'none';
+  }
+
+  function checkNegation(text) {
+    const lower = ' ' + text.toLowerCase().replace(/[.,!?;:()«»"]/g, ' ') + ' ';
+    const badWords = [' не ', ' нет ', ' ни ', ' без ', ' юк ', ' түгел ', ' булмасын ', ' авыртмыйм '];
+    for (let w of badWords) {
+      if (lower.includes(w)) return w.trim();
+    }
+    return null;
+  }
+
+  function liveCheckDream() {
+    const val = document.getElementById('dreamInput').value.trim();
+    const fb = document.getElementById('dreamFeedback');
+    if (!val) {
+      fb.className = 'alert';
+      fb.textContent = '';
+      return;
+    }
+    const neg = checkNegation(val);
+    if (neg) {
+      fb.className = 'alert warn';
+      fb.textContent = state.lang === 'ru'
+        ? `⚠️ Обнаружено отрицание («${neg}»). Перепишите в позитивном ключе: чего вы ХОТИТЕ вместо этого?`
+        : `⚠️ Тискәре сүз («${neg}») табылды. Уңай яктан языгыз: моның урынына нәрсә ТЕЛИСЕЗ?`;
+    } else if (val.length < 15) {
+      fb.className = 'alert warn';
+      fb.textContent = state.lang === 'ru'
+        ? '💡 Добавьте конкретики: как выглядит этот кадр в реальности?'
+        : '💡 Конкретика өстәгез: бу кадр чынбарлыкта ничек күренә?';
+    } else {
+      fb.className = 'alert ok';
+      fb.textContent = state.lang === 'ru'
+        ? '✅ Отличная формулировка: позитивно и конкретно!'
+        : '✅ Бик яхшы формулировка: уңай һәм конкрет!';
+    }
+  }
+
+  function smartRewriteDream() {
+    const inp = document.getElementById('dreamInput');
+    let val = inp.value.trim();
+    if (!val) {
+      inp.value = state.lang === 'ru'
+        ? 'Я полон энергии, легко пробегаю 5 км утром и чувствую бодрость каждый день'
+        : 'Мин энергия белән тулы, һәр иртә җиңел йөгерәм һәм үземне көчле хис итәм';
+      liveCheckDream();
+      return;
+    }
+    let improved = val
+      .replace(/не болеть/gi, 'быть полным здоровья и жизненной энергии')
+      .replace(/не иметь долгов/gi, 'быть финансово свободным и управлять своими накоплениями')
+      .replace(/не бояться/gi, 'действовать смело и уверенно')
+      .replace(/хочу /gi, 'Я с радостью реализую: ');
+    if (improved === val) {
+      improved = (state.lang === 'ru' ? 'Я с радостью проживаю момент, где ' : 'Мин шатланып яшим: ') + val.charAt(0).toLowerCase() + val.slice(1);
+    }
+    inp.value = improved;
+    liveCheckDream();
+  }
+
+  function addDream() {
+    const limit = state.isPro ? PRO_LIMIT : FREE_LIMIT;
+    if (state.dreams.length >= limit) {
+      if (!state.isPro) {
+        openPaywall();
+      } else {
+        alert('Вы добавили 200 целей! Отличный масштаб.');
+      }
+      return;
+    }
+    const inp = document.getElementById('dreamInput');
+    const cat = document.getElementById('dreamCategory').value;
+    const deadline = document.getElementById('dreamDeadline').value;
+    const step = state.isPro ? document.getElementById('dreamStepInput').value.trim() : '';
+    const text = inp.value.trim();
+    if (!text) return;
+
+    state.dreams.push({
+      id: Date.now(),
+      text,
+      cat,
+      deadline,
+      step,
+      photo: state.isPro ? pendingPhotoDataUrl : null,
+      done: false
+    });
+
+    inp.value = '';
+    document.getElementById('dreamStepInput').value = '';
+    document.getElementById('dreamDeadline').value = '';
+    clearSelectedPhoto();
+    document.getElementById('dreamFeedback').className = 'alert';
+    saveState();
+    renderAll();
+
+    if (!state.isPro && state.dreams.length === FREE_LIMIT) {
+      setTimeout(() => openPaywall(), 400);
+    }
+  }
+
+  function toggleDreamDone(id) {
+    const d = state.dreams.find(x => x.id === id);
+    if (d) d.done = !d.done;
+    saveState();
+    renderAll();
+  }
+
+  function deleteDream(id) {
+    state.dreams = state.dreams.filter(x => x.id !== id);
+    saveState();
+    renderAll();
+  }
+
+  function renderDreams() {
+    const count = state.dreams.length;
+    document.getElementById('dreamsCountText').textContent = state.isPro
+      ? `${count} / 100+ (PRO)`
+      : `${count} / 5 (${state.lang === 'ru' ? 'Бесплатно' : 'Бушлай'})`;
+
+    const pct = state.isPro ? Math.min(100, (count / 100) * 100) : Math.min(100, (count / FREE_LIMIT) * 100);
+    document.getElementById('dreamsProgress').style.width = pct + '%';
+
+    const badge = document.getElementById('proBadge');
+    const photoBtn = document.getElementById('photoPickerBtn');
+    const stepInp = document.getElementById('dreamStepInput');
+
+    if (state.isPro) {
+      badge.textContent = `PRO ${count}/100+`;
+      badge.className = 'badge-pro';
+      document.getElementById('upsellCard').style.display = 'none';
+      document.getElementById('upgradeBtnSettings').style.display = 'none';
+      photoBtn.classList.remove('locked');
+      document.getElementById('photoPickerLabel').textContent = '🖼️ Прикрепить фото / картинку мечты';
+      document.getElementById('photoLockTag').textContent = '+ Выбрать';
+      stepInp.placeholder = 'Первый шаг на ближайшие 7 дней...';
+    } else {
+      badge.textContent = `FREE ${count}/5`;
+      badge.className = 'badge-pro free';
+      document.getElementById('upsellCard').style.display = count >= FREE_LIMIT ? 'block' : 'none';
+      document.getElementById('upgradeBtnSettings').style.display = 'inline-flex';
+      photoBtn.classList.add('locked');
+      document.getElementById('photoPickerLabel').textContent = '🖼️ Прикрепить фото / картинку мечты (PRO)';
+      document.getElementById('photoLockTag').textContent = '🔒 500 ₽';
+      stepInp.placeholder = '🔒 Первый шаг на ближайшие 7 дней (PRO)';
+    }
+
+    const list = document.getElementById('dreamsList');
+    list.innerHTML = '';
+    state.dreams.forEach((d, idx) => {
+      const div = document.createElement('div');
+      div.className = 'dream-item' + (d.done ? ' done' : '');
+      const imgHtml = d.photo ? `<img class="dream-thumb" src="${d.photo}" alt="Фото цели" />` : '';
+      const dateHtml = d.deadline ? `<span class="dream-tag">📅 до ${escapeHtml(d.deadline)}</span>` : '';
+      const stepHtml = d.step ? `<div class="dream-step-note">👣 Шаг: ${escapeHtml(d.step)}</div>` : '';
+
+      div.innerHTML = `
+        <div class="dream-top">
+          <div class="dream-num">#${idx + 1}</div>
+          ${imgHtml}
+          <div class="dream-body">
+            <div class="dream-text">${escapeHtml(d.text)}</div>
+            <div class="dream-meta-row">
+              <span class="dream-tag">${escapeHtml(d.cat)}</span>
+              ${dateHtml}
+            </div>
+          </div>
+          <div class="dream-actions">
+            <button class="icon-btn" onclick="toggleDreamDone(${d.id})" title="Выполнено">✓</button>
+            <button class="icon-btn" onclick="deleteDream(${d.id})" title="Удалить">✕</button>
+          </div>
+        </div>
+        ${stepHtml}
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  function saveUserName() {
+    state.userName = document.getElementById('userNameInput').value.trim();
+    saveState();
+  }
+
+  function renderScenario() {
+    document.getElementById('userNameInput').value = state.userName || '';
+    const container = document.getElementById('scenarioContainer');
+    container.innerHTML = '';
+    spheres.forEach((s, idx) => {
+      const locked = !state.isPro && idx >= 2;
+      const box = document.createElement('div');
+      box.className = 'scenario-box';
+      const title = state.lang === 'ru' ? s.ru : s.tat;
+      if (locked) {
+        box.innerHTML = `
+          <div class="scenario-label"><span>${title}</span><span>🔒 PRO</span></div>
+          <div style="padding:10px; border-radius:10px; background:#f4f1e8; font-size:12px; color:var(--muted); cursor:pointer;" onclick="openPaywall()">
+            Доступно в PRO версии (500 ₽) — нажмите, чтобы открыть все 7 сфер и постер А1
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="scenario-label"><span>${title}</span></div>
+          <textarea rows="2" id="scen_${s.id}" placeholder="${s.ph}">${escapeHtml(state.scenario[s.id] || '')}</textarea>
+        `;
+      }
+      container.appendChild(box);
+    });
+  }
+
+  function saveScenario() {
+    saveUserName();
+    spheres.forEach((s, idx) => {
+      if (state.isPro || idx < 2) {
+        const el = document.getElementById('scen_' + s.id);
+        if (el) state.scenario[s.id] = el.value.trim();
+      }
+    });
+    saveState();
+    alert(state.lang === 'ru' ? '✅ Сценарий сохранен!' : '✅ Сценарий сакланды!');
+  }
+
+  // Generate A1 Poster Preview with Watermark on Canvas
+  function renderA1Poster() {
+    const canvas = document.getElementById('a1Canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;   // 1190 (proportional to A1 594x841)
+    const H = canvas.height;  // 1684
+
+    const theme = document.getElementById('posterTheme').value;
+    const palettes = {
+      emerald: { bg: '#f8f5ec', header: '#144434', accent: '#b8893a', card: '#ffffff', text: '#1b2420' },
+      navy:    { bg: '#f2f5fa', header: '#102542', accent: '#c59b27', card: '#ffffff', text: '#141d2b' },
+      cream:   { bg: '#fbf8f1', header: '#4a3520', accent: '#a67c37', card: '#ffffff', text: '#2b2116' }
+    };
+    const pal = palettes[theme] || palettes.emerald;
+
+    // Background
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Outer double border
+    ctx.strokeStyle = pal.header;
+    ctx.lineWidth = 8;
+    ctx.strokeRect(36, 36, W - 72, H - 72);
+    ctx.strokeStyle = pal.accent;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(52, 52, W - 104, H - 104);
+
+    // Header banner
+    ctx.fillStyle = pal.header;
+    ctx.fillRect(72, 72, W - 144, 190);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 46px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('КАРТА МОЕЙ ЖИЗНИ И 100 МЕЧТАНИЙ', W / 2, 148);
+
+    ctx.fillStyle = '#f3d999';
+    ctx.font = '600 26px sans-serif';
+    const ownerLine = state.userName ? `Автор сценария: ${state.userName}` : 'Личный навигатор целей, смыслов и действий';
+    ctx.fillText(ownerLine, W / 2, 198);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    ctx.font = '20px sans-serif';
+    ctx.fillText(`Формат А1 • Всего целей в списке: ${state.dreams.length}`, W / 2, 236);
+
+    // Draw up to 6 photo cards on left/top grid + list of goals
+    let yCursor = 300;
+    const photoDreams = state.dreams.filter(d => d.photo).slice(0, 6);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = pal.header;
+    ctx.font = 'bold 30px sans-serif';
+    ctx.fillText('МОИ ГЛАВНЫЕ ЦЕЛИ И ВИЗУАЛИЗАЦИЯ', 84, yCursor);
+    yCursor += 22;
+
+    if (photoDreams.length > 0) {
+      const cols = 3;
+      const boxW = (W - 168 - 32) / cols;
+      const boxH = 260;
+      photoDreams.forEach((d, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const bx = 84 + col * (boxW + 16);
+        const by = yCursor + row * (boxH + 16);
+
+        ctx.fillStyle = pal.card;
+        ctx.fillRect(bx, by, boxW, boxH);
+        ctx.strokeStyle = pal.accent;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, by, boxW, boxH);
+
+        const img = new Image();
+        img.onload = function() {
+          ctx.drawImage(img, bx + 10, by + 10, boxW - 20, 175);
+          drawWatermark(ctx, W, H);
+        };
+        img.src = d.photo;
+
+        ctx.fillStyle = pal.text;
+        ctx.font = 'bold 18px sans-serif';
+        const shortTxt = d.text.length > 34 ? d.text.slice(0, 32) + '…' : d.text;
+        ctx.fillText(`#${idx + 1} ${shortTxt}`, bx + 12, by + 215);
+        ctx.fillStyle = pal.accent;
+        ctx.font = '15px sans-serif';
+        ctx.fillText(d.cat, bx + 12, by + 240);
+      });
+      const rowsUsed = Math.ceil(photoDreams.length / cols);
+      yCursor += rowsUsed * (boxH + 16) + 20;
+    }
+
+    // List remaining goals in 2 columns
+    const maxListItems = 24;
+    const listDreams = state.dreams.slice(0, maxListItems);
+    if (listDreams.length === 0) {
+      ctx.fillStyle = '#6c7a73';
+      ctx.font = '24px sans-serif';
+      ctx.fillText('Добавьте свои цели и фото во вкладке «Цели», чтобы заполнить плакат А1.', 84, yCursor + 40);
+    } else {
+      const colW = (W - 188) / 2;
+      listDreams.forEach((d, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const lx = 84 + col * (colW + 20);
+        const ly = yCursor + 20 + row * 42;
+        if (ly < H - 300) {
+          ctx.fillStyle = pal.accent;
+          ctx.font = 'bold 20px sans-serif';
+          ctx.fillText(`${i + 1}.`, lx, ly);
+          ctx.fillStyle = pal.text;
+          ctx.font = '20px sans-serif';
+          const line = d.text.length > 38 ? d.text.slice(0, 36) + '…' : d.text;
+          ctx.fillText(line, lx + 38, ly);
+        }
+      });
+    }
+
+    // Bottom Scenario summary box
+    const footY = H - 260;
+    ctx.fillStyle = pal.card;
+    ctx.fillRect(84, footY, W - 168, 175);
+    ctx.strokeStyle = pal.header;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(84, footY, W - 168, 175);
+
+    ctx.fillStyle = pal.header;
+    ctx.font = 'bold 24px sans-serif';
+    ctx.fillText('МОЙ ВЕКТОР СЦЕНАРИЯ:', 108, footY + 42);
+
+    ctx.fillStyle = pal.text;
+    ctx.font = '20px sans-serif';
+    const sampleScen = state.scenario.health || state.scenario.finance || state.scenario.family || 'Я осознанно выбираю путь созидания, здоровья, крепкой семьи и финансовой свободы.';
+    ctx.fillText(sampleScen.slice(0, 82), 108, footY + 84);
+    if (sampleScen.length > 82) {
+      ctx.fillText(sampleScen.slice(82, 164), 108, footY + 116);
+    }
+
+    // Draw diagonal watermark across preview
+    drawWatermark(ctx, W, H);
+  }
+
+  function drawWatermark(ctx, W, H) {
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    ctx.rotate(-Math.PI / 5);
+    ctx.fillStyle = 'rgba(20, 68, 52, 0.13)';
+    ctx.font = 'bold 54px sans-serif';
+    ctx.textAlign = 'center';
+    for (let y = -700; y <= 700; y += 260) {
+      ctx.fillText('ПРЕДПРОСМОТР МАКЕТА А1 • ОБРАЗЕЦ', 0, y);
+    }
+    ctx.restore();
+  }
+
+  function downloadA1Preview() {
+    renderA1Poster();
+    const canvas = document.getElementById('a1Canvas');
+    const link = document.createElement('a');
+    link.download = 'Maket_A1_Preview_Watermark.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }
+
+  function orderService(serviceName, price) {
+    const count = state.dreams.length;
+    const name = state.userName || 'Клиент';
+    const msg = encodeURIComponent(
+      `Здравствуйте! Хочу оформить заказ из приложения «Архитектор Сценария».
+` +
+      `Услуга: ${serviceName}${price ? ' (' + price + ' ₽)' : ''}
+` +
+      `Имя: ${name}
+` +
+      `Целей в списке: ${count}`
+    );
+    window.open(ORDER_CONTACT_URL + msg, '_blank');
+  }
+
+  function openPaywall() {
+    document.getElementById('paywallModal').classList.add('open');
+  }
+
+  function closePaywall() {
+    document.getElementById('paywallModal').classList.remove('open');
+  }
+
+  function processPayment() {
+    window.open(PAYMENT_URL, '_blank');
+  }
+
+  function activateCode() {
+    const code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
+    if (code === 'PRO500' || code === 'SCENARIO2026' || code === 'NEWYEAR' || code === '777') {
+      state.isPro = true;
+      saveState();
+      closePaywall();
+      renderAll();
+      alert('🎉 PRO-доступ активирован! Теперь доступны 100+ целей, загрузка фото к целям, все 7 сфер и конструктор макета А1.');
+    } else {
+      alert('Неверный код. После оплаты на 500 ₽ введите код активации.');
+    }
+  }
+
+  function exportCard() {
+    let out = "=== МОЯ КАРТА ЦЕЛЕЙ И 100+ МЕЧТАНИЙ ===
+
+";
+    if (state.userName) out += `Автор: ${state.userName}
+
+`;
+    state.dreams.forEach((d, i) => {
+      out += `${i + 1}. [${d.done ? '✓' : ' '}] ${d.text} (${d.cat}${d.deadline ? ', до ' + d.deadline : ''})
+`;
+      if (d.step) out += `   -> Первый шаг: ${d.step}
+`;
+    });
+    out += "
+--- СЦЕНАРИЙ ПО 7 СФЕРАМ ---
+";
+    spheres.forEach(s => {
+      if (state.scenario[s.id]) {
+        out += `${s.ru}:
+${state.scenario[s.id]}
+
+`;
+      }
+    });
+    const blob = new Blob([out], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Karta_Celey_A1.txt';
+    a.click();
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  function renderAll() {
+    applyI18n();
+    renderDreams();
+    renderScenario();
+  }
+
+  renderAll();
+</script>
+</body>
+</html>
