@@ -6,11 +6,8 @@
   <meta name="theme-color" content="#144434" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Архитектор Сценария — Ручной Макет А1 и Цели</title>
+  <title>Архитектор Сценария — Сценарий жизни и Личная песня</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Marck+Script&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f5f2ea;
@@ -431,90 +428,73 @@
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
-    /* Horizontal A1 Poster Preview Box */
-    .a1-preview-wrap {
-      background: #e9e4d7;
-      padding: 10px;
-      border-radius: 14px;
-      text-align: center;
-      margin: 12px 0;
-      border: 1px solid var(--border);
-    }
-    .a1-preview-wrap canvas {
-      width: 100%;
-      max-width: 520px;
-      aspect-ratio: 841 / 594;
-      height: auto;
-      border-radius: 8px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.16);
-      background: #fff;
-    }
-
-    /* Checkable Additional Formats */
-    .format-check-card {
+    /* Package Cards (690 / 1490 / 1890 RUB) */
+    .pkg-card {
       border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
       background: #fcfbf8;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+      position: relative;
     }
-    .format-check-card.selected {
-      border-color: var(--primary);
+    .pkg-card.featured {
+      border: 2px solid var(--gold);
       background: var(--gold-bg);
     }
-    .format-check-card input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--primary);
-      margin-top: 2px;
-      flex-shrink: 0;
-      cursor: pointer;
+    .pkg-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
     }
-    .format-body {
-      flex: 1;
-    }
-    .format-title-row {
+    .pkg-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       gap: 8px;
-      margin-bottom: 3px;
+      margin-bottom: 6px;
     }
-    .format-title {
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--text);
-    }
-    .service-price {
+    .pkg-title {
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--primary);
-      font-size: 13.5px;
+    }
+    .pkg-price {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
       white-space: nowrap;
     }
-    .format-sub {
+    .pkg-old-price {
       font-size: 12px;
       color: var(--muted);
-      line-height: 1.35;
+      text-decoration: line-through;
+      margin-right: 4px;
+      font-weight: 500;
     }
-    .baguette-select-wrap {
-      margin-top: 8px;
-    }
-    .selected-total-bar {
-      background: #f2efe6;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin: 10px 0 12px;
+    .pkg-list {
+      margin: 0 0 12px;
+      padding-left: 18px;
       font-size: 13px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .pkg-list li {
+      margin-bottom: 3px;
+    }
+
+    /* Song Brief Box */
+    .brief-label {
+      font-size: 12.5px;
+      font-weight: 700;
       color: var(--primary);
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      margin-bottom: 4px;
+      display: block;
     }
 
     /* Paywall Modal */
@@ -541,19 +521,6 @@
     @keyframes slideUp {
       from { transform: translateY(100%); }
       to { transform: translateY(0); }
-    }
-    .feature-list {
-      list-style: none;
-      padding: 0;
-      margin: 12px 0;
-    }
-    .feature-list li {
-      padding: 6px 0;
-      font-size: 13.5px;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      line-height: 1.35;
     }
     .rule-pill {
       background: var(--gold-bg);
@@ -654,105 +621,102 @@
       <h2 data-i18n="scenTitle">Сценарий жизни по 7 сферам</h2>
       <p data-i18n="scenDesc">Опишите каждую сферу как готовый кадр из фильма о вашей жизни. Без частицы «не» и в настоящем времени.</p>
       <div style="margin-bottom:12px;">
-        <input type="text" id="userNameInput" placeholder="Ваше имя для заголовка плаката А1..." onchange="saveUserName()" />
+        <input type="text" id="userNameInput" placeholder="Ваше имя (например: Ильгиз и Гульнур)..." onchange="saveUserName()" />
       </div>
       <div id="scenarioContainer"></div>
       <button type="button" class="btn btn-primary" onclick="saveScenario()" data-i18n="btnSaveScen">💾 Сохранить Сценарий</button>
     </div>
   </div>
 
-  <!-- TAB 3: HORIZONTAL A1 POSTER GENERATOR & CHECKABLE ADDITIONAL FORMATS -->
-  <div id="tab-poster" class="tab-pane">
+  <!-- TAB 3: PERSONAL SONG BRIEF & PACKAGES (690 / 1490 / 1890 RUB) -->
+  <div id="tab-song" class="tab-pane">
     <div class="card">
-      <h2>🖼️ Горизонтальный макет постера А1</h2>
-      <p>Собирает ваши цели, фото и сценарий в альбомный плакат <strong>А1 (841 × 594 мм)</strong> с ручной композицией, штрихами и рукописным шрифтом.</p>
+      <h2>🎵 Личная песня-настрой и пакеты</h2>
+      <p>Закажите персональную мотивирующую песню, написанную на основе ваших целей и сценария, чтобы включать и пропевать каждый день.</p>
 
-      <div class="row-2" style="margin-bottom:8px;">
-        <select id="posterTheme" onchange="renderA1Poster()">
-          <option value="kraft">✍️ Крафт и тушь (ручная работа)</option>
-          <option value="emerald">🌿 Изумруд и золотое перо</option>
-          <option value="cream">📜 Тёплый пергамент и сепия</option>
-        </select>
-        <button type="button" class="btn btn-outline btn-sm" onclick="renderA1Poster()">🔄 Обновить макет</button>
-      </div>
-
-      <div class="a1-preview-wrap">
-        <canvas id="a1Canvas" width="1684" height="1190"></canvas>
-        <div style="font-size:11px; color:var(--muted); margin-top:6px;">
-          Горизонтальный предпросмотр А1 с водяным знаком. Чистый макет без водяного знака печатается на плотной бумаге и отправляется почтой.
+      <div class="input-group" style="margin-bottom:14px;">
+        <div>
+          <label class="brief-label">1. Какие 2–3 главные цели должны прозвучать в песне?</label>
+          <textarea rows="2" id="songGoalsInput" placeholder="Например: крепкая семья, свой дом, здоровье и энергия, финансовая свобода..."></textarea>
         </div>
-      </div>
-
-      <button type="button" class="btn btn-primary" style="margin-bottom:10px;" onclick="downloadA1Preview()">
-        ⬇️ Скачать горизонтальный макет А1 (с водяным знаком)
-      </button>
-    </div>
-
-    <div class="card">
-      <h3>☑️ Выберите нужные форматы (можно отметить несколько)</h3>
-      <p style="font-size:12.5px;">Поставьте галочки на тех позициях, которые хотите заказать или оформить:</p>
-
-      <label class="format-check-card selected" id="fmtCard_a1">
-        <input type="checkbox" id="fmt_a1" checked onchange="updateSelectedFormats()" />
-        <div class="format-body">
-          <div class="format-title-row">
-            <span class="format-title">Печать постера А1 без водяного знака + почта</span>
-            <span class="service-price">1 200 ₽</span>
+        <div class="row-2">
+          <div>
+            <label class="brief-label">2. Настроение трека</label>
+            <select id="songMood">
+              <option value="Вдохновляющий и бодрый">🔥 Бодрый и заряжающий</option>
+              <option value="Душевный и тёплый">🌿 Душевный и тёплый</option>
+              <option value="Торжественный и масштабный">👑 Торжественный</option>
+            </select>
           </div>
-          <div class="format-sub">Плотная бумага, ручная стилизация, отправка почтой в тубусе</div>
-        </div>
-      </label>
-
-      <label class="format-check-card" id="fmtCard_baguette">
-        <input type="checkbox" id="fmt_baguette" onchange="updateSelectedFormats()" />
-        <div class="format-body">
-          <div class="format-title-row">
-            <span class="format-title">Багетная рамка (вставка макета в раму)</span>
-            <span class="service-price" id="baguettePriceLabel">3 000–8 000 ₽</span>
-          </div>
-          <div class="format-sub">5 вариантов оформления багета под ваш интерьер</div>
-          <div class="baguette-select-wrap" onclick="event.stopPropagation()">
-            <select id="baguetteVariant" onchange="updateSelectedFormats()">
-              <option value="Вариант 1 — Классический тонкий багет (3 000 ₽)" data-price="3000">1. Тонкий багет — 3 000 ₽</option>
-              <option value="Вариант 2 — Натуральное дерево (4 000 ₽)" data-price="4000">2. Натуральное дерево — 4 000 ₽</option>
-              <option value="Вариант 3 — Резной багет с паспарту (5 000 ₽)" data-price="5000">3. Резной багет с паспарту — 5 000 ₽</option>
-              <option value="Вариант 4 — Премиум-багет «Золото/Венге» (6 500 ₽)" data-price="6500">4. Премиум-багет — 6 500 ₽</option>
-              <option value="Вариант 5 — Мастерская VIP-оформление в раму (8 000 ₽)" data-price="8000">5. Мастерская VIP-багет — 8 000 ₽</option>
+          <div>
+            <label class="brief-label">3. Язык песни</label>
+            <select id="songLang">
+              <option value="Русский">Русский</option>
+              <option value="Татарский">Татарча</option>
+              <option value="Двуязычный (RU + TAT)">RU + TAT</option>
             </select>
           </div>
         </div>
-      </label>
-
-      <label class="format-check-card" id="fmtCard_book">
-        <input type="checkbox" id="fmt_book" onchange="updateSelectedFormats()" />
-        <div class="format-body">
-          <div class="format-title-row">
-            <span class="format-title">Книга «Сценарий жизни» (16 страниц)</span>
-            <span class="service-price">от 1 000 ₽</span>
-          </div>
-          <div class="format-sub">Индивидуальный дизайн, ваши фото и текст на 16 страницах</div>
+        <div>
+          <label class="brief-label">4. Обращение в тексте</label>
+          <select id="songPronoun">
+            <option value="От первого лица («Я иду, я создаю...»)">От первого лица («Я иду, я создаю...»)</option>
+            <option value="На «Ты» (как поддержка друга)">На «Ты» (голос поддержки)</option>
+            <option value="Для пары / семьи («Мы вместе...»)">Для пары / семьи («Мы вместе...»)</option>
+          </select>
         </div>
-      </label>
-
-      <label class="format-check-card" id="fmtCard_song">
-        <input type="checkbox" id="fmt_song" onchange="updateSelectedFormats()" />
-        <div class="format-body">
-          <div class="format-title-row">
-            <span class="format-title">Мотивирующая песня по вашим целям</span>
-            <span class="service-price">1 000 ₽</span>
-          </div>
-          <div class="format-sub">Личный трек на основе ваших мечт для ежедневного пропевания</div>
-        </div>
-      </label>
-
-      <div class="selected-total-bar">
-        <span id="selectedCountText">Выбрано позиций: 1</span>
-        <span id="selectedSumText">Ориентир: 1 200 ₽</span>
       </div>
 
-      <button type="button" class="btn btn-gold" onclick="submitSelectedFormats()">
-        ✅ Отправить заявку по выбранным позициям
-      </button>
+      <h3>💎 Выберите подходящий пакет</h3>
+
+      <!-- PACKAGE 1: 690 RUB -->
+      <div class="pkg-card">
+        <div class="pkg-head">
+          <span class="pkg-title">1. Сценарий жизни PRO</span>
+          <span class="pkg-price">690 ₽</span>
+        </div>
+        <ul class="pkg-list">
+          <li>Более 100 целей и мечтаний с прикреплением фото</li>
+          <li>Полный конструктор Сценария по всем 7 сферам жизни</li>
+          <li>Умный редактор формулировок без «НЕ» и выгрузка карты</li>
+        </ul>
+        <button type="button" class="btn btn-outline" onclick="orderPackage('Сценарий жизни PRO', 690)">
+          Оформить «Сценарий жизни PRO» — 690 ₽
+        </button>
+      </div>
+
+      <!-- PACKAGE 2: 1490 RUB -->
+      <div class="pkg-card">
+        <div class="pkg-head">
+          <span class="pkg-title">2. Личная песня-настрой</span>
+          <span class="pkg-price">1 490 ₽</span>
+        </div>
+        <ul class="pkg-list">
+          <li>Авторский текст песни по вашим реальным целям и сценарию</li>
+          <li>Готовый музыкальный трек (MP3) для ежедневного настроя</li>
+          <li>Учитываем язык (RU / TAT), настроение и обращение</li>
+        </ul>
+        <button type="button" class="btn btn-primary" onclick="orderPackage('Личная песня-настрой', 1490)">
+          Заказать личную песню — 1 490 ₽
+        </button>
+      </div>
+
+      <!-- PACKAGE 3: COMBO 1890 RUB -->
+      <div class="pkg-card featured">
+        <span class="pkg-badge">Выгодный комбо-пакет</span>
+        <div class="pkg-head">
+          <span class="pkg-title">3. Полный Сценарий + Песня</span>
+          <span class="pkg-price"><span class="pkg-old-price">2 180 ₽</span>1 890 ₽</span>
+        </div>
+        <ul class="pkg-list">
+          <li>Полный безлимитный доступ к <strong>«Сценарий жизни PRO»</strong> (100+ целей и фото)</li>
+          <li><strong>Личная мотивирующая песня</strong> по вашим целям и сценарию</li>
+          <li>Максимальный эффект: визуальная карта + ежедневный музыкальный якорь</li>
+        </ul>
+        <button type="button" class="btn btn-gold" onclick="orderPackage('Полный Сценарий + Песня (Комбо)', 1890)">
+          Выбрать Комбо «Сценарий + Песня» — 1 890 ₽
+        </button>
+      </div>
     </div>
   </div>
 
@@ -790,7 +754,7 @@
 
     <div class="card">
       <h2>📄 Экспорт и резервная копия</h2>
-      <button type="button" class="btn btn-outline" onclick="exportCard()">📄 Скачать текст всех целей (.txt)</button>
+      <button type="button" class="btn btn-outline" onclick="exportCard()">📄 Скачать текст всех целей и сценария (.txt)</button>
     </div>
   </div>
 
@@ -806,9 +770,9 @@
     <span class="nav-icon">🎬</span>
     <span data-i18n="navScen">Сценарий</span>
   </button>
-  <button type="button" class="nav-item" onclick="switchTab('poster', this)">
-    <span class="nav-icon">🖼️</span>
-    <span data-i18n="navPoster">Макет А1</span>
+  <button type="button" class="nav-item" onclick="switchTab('song', this)">
+    <span class="nav-icon">🎵</span>
+    <span data-i18n="navSong">Песня и PRO</span>
   </button>
   <button type="button" class="nav-item" onclick="switchTab('guide', this)">
     <span class="nav-icon">🧭</span>
@@ -816,26 +780,41 @@
   </button>
 </nav>
 
-<!-- PAYWALL MODAL (TRIGGERED ONLY ON 6TH GOAL AND BEYOND) -->
+<!-- PAYWALL MODAL (TRIGGERED ON 6TH GOAL AND BEYOND) -->
 <div class="modal-backdrop" id="paywallModal" onclick="if(event.target===this) closePaywall()">
   <div class="modal-sheet">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span style="font-size:12px; font-weight:800; color:var(--gold); text-transform:uppercase;">РАСШИРЕННЫЙ ДОСТУП • 500 ₽</span>
+      <span style="font-size:12px; font-weight:800; color:var(--gold); text-transform:uppercase;">РАСШИРЕННЫЙ ДОСТУП НАВСЕГДА</span>
       <button type="button" onclick="closePaywall()" style="background:none; border:none; font-size:22px; cursor:pointer;">✕</button>
     </div>
-    <h2 style="font-size:20px; margin-top:4px;">Откройте 100+ целей и полную карту</h2>
-    <p style="font-size:13px;">Вы уже записали 5 целей! Чтобы добавить 6-ю цель и составить список на 100+ мечтаний с фото, откройте расширенный доступ за 500 ₽:</p>
-    <ul class="feature-list">
-      <li>✅ <strong>Более 100 целей и мечтаний</strong> без ограничений</li>
-      <li>✅ <strong>Фото и картинки к каждой новой цели</strong></li>
-      <li>✅ <strong>Полный конструктор Сценария</strong> по всем 7 сферам жизни</li>
-      <li>✅ <strong>Сборка горизонтального макета А1</strong> со всеми целями</li>
-    </ul>
-    <button type="button" class="btn btn-gold" onclick="processPayment()" style="font-size:16px; padding:14px;">
-      Оплатить 500 ₽ (СБП / Карта РФ)
-    </button>
+    <h2 style="font-size:20px; margin-top:4px;">Откройте 100+ целей и Сценарий жизни</h2>
+    <p style="font-size:13px;">Вы уже записали 5 главных целей! Чтобы добавить 6-ю цель и составить полный список на 100+ мечтаний с фото, выберите свой вариант:</p>
+
+    <div class="pkg-card" style="margin-top:10px;">
+      <div class="pkg-head">
+        <span class="pkg-title">Сценарий жизни PRO</span>
+        <span class="pkg-price">690 ₽</span>
+      </div>
+      <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">100+ целей с фото, все 7 сфер сценария и экспорт карты</div>
+      <button type="button" class="btn btn-primary" onclick="orderPackage('Сценарий жизни PRO', 690)">
+        Открыть PRO за 690 ₽
+      </button>
+    </div>
+
+    <div class="pkg-card featured">
+      <span class="pkg-badge">Комбо со скидкой</span>
+      <div class="pkg-head">
+        <span class="pkg-title">Полный Сценарий + Личная песня</span>
+        <span class="pkg-price"><span class="pkg-old-price">2 180 ₽</span>1 890 ₽</span>
+      </div>
+      <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Весь функционал PRO (100+ целей и фото) + личный трек по вашим целям</div>
+      <button type="button" class="btn btn-gold" onclick="orderPackage('Полный Сценарий + Песня (Комбо)', 1890)">
+        Взять Комбо за 1 890 ₽
+      </button>
+    </div>
+
     <div style="margin-top:12px; display:flex; gap:8px;">
-      <input type="text" id="promoCodeInput" placeholder="Код активации (тест: PRO500)" style="font-size:13px; padding:9px 12px;" />
+      <input type="text" id="promoCodeInput" placeholder="Есть код активации? Введите здесь..." style="font-size:13px; padding:9px 12px;" />
       <button type="button" class="btn btn-outline btn-sm" style="width:auto;" onclick="activateCode()">ОК</button>
     </div>
   </div>
@@ -845,7 +824,7 @@
   const FREE_LIMIT = 5;
   const PRO_LIMIT = 200;
 
-  let state = JSON.parse(localStorage.getItem('arch_state_v4') || 'null') || {
+  let state = JSON.parse(localStorage.getItem('arch_state_v5') || 'null') || {
     lang: 'ru',
     isPro: false,
     userName: '',
@@ -857,7 +836,8 @@
   let editingDreamId = null;
   let rewriteIndex = 0;
 
-  const PAYMENT_URL = "https://yoomoney.ru/to/410010000000000";
+  // Replace with your payment page or Telegram/WhatsApp link
+  const PAYMENT_URL_690 = "https://yoomoney.ru/to/410010000000000";
   const ORDER_CONTACT_URL = "https://t.me/share/url?url=https://ilyakanit.github.io/DreamPro/&text=";
 
   const i18n = {
@@ -884,7 +864,7 @@
       r5d: "Любой большой проект подкрепляйте строкой о здоровье и финансах для его реализации.",
       navDreams: "Цели",
       navScen: "Сценарий",
-      navPoster: "Макет А1",
+      navSong: "Песня и PRO",
       navRules: "Правила"
     },
     tat: {
@@ -910,7 +890,7 @@
       r5d: "Зур максатны сәламәтлек һәм хәләл керем белән ныгытыгыз.",
       navDreams: "Максатлар",
       navScen: "Сценарий",
-      navPoster: "Макет А1",
+      navSong: "Җыр һәм PRO",
       navRules: "Кагыйдәләр"
     }
   };
@@ -927,9 +907,9 @@
 
   function saveState() {
     try {
-      localStorage.setItem('arch_state_v4', JSON.stringify(state));
+      localStorage.setItem('arch_state_v5', JSON.stringify(state));
     } catch (e) {
-      alert('Память браузера заполнена. Удалите лишние фото или скачайте макет А1.');
+      alert('Память браузера заполнена. Удалите лишние фото или выгрузите текстовую карту.');
     }
   }
 
@@ -956,9 +936,8 @@
     document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
     document.getElementById('tab-' + tabId).classList.add('active');
     btn.classList.add('active');
-    if (tabId === 'poster') {
-      renderA1Poster();
-      updateSelectedFormats();
+    if (tabId === 'song') {
+      prefillSongBrief();
     }
   }
 
@@ -1192,7 +1171,6 @@
       return;
     }
 
-    // Editing an existing goal is always allowed
     if (editingDreamId !== null) {
       const idx = state.dreams.findIndex(x => x.id === editingDreamId);
       if (idx !== -1) {
@@ -1379,277 +1357,35 @@
     alert(state.lang === 'ru' ? '✅ Сценарий сохранен!' : '✅ Сценарий сакланды!');
   }
 
-  // Draw organic hand-drawn rough line helper on Canvas
-  function drawHandLine(ctx, x1, y1, x2, y2, wobble = 2.2) {
-    ctx.beginPath();
-    ctx.moveTo(x1, y1);
-    const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * wobble;
-    const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * wobble;
-    ctx.quadraticCurveTo(midX, midY, x2, y2);
-    ctx.stroke();
+  function prefillSongBrief() {
+    const briefEl = document.getElementById('songGoalsInput');
+    if (briefEl && !briefEl.value.trim() && state.dreams.length > 0) {
+      briefEl.value = state.dreams.slice(0, 3).map((d, i) => `${i + 1}) ${d.text}`).join('\n');
+    }
   }
 
-  function drawHandRect(ctx, x, y, w, h, wobble = 2.5) {
-    ctx.beginPath();
-    ctx.moveTo(x + (Math.random() - 0.5) * wobble, y + (Math.random() - 0.5) * wobble);
-    ctx.lineTo(x + w + (Math.random() - 0.5) * wobble, y + (Math.random() - 0.5) * wobble);
-    ctx.lineTo(x + w + (Math.random() - 0.5) * wobble, y + h + (Math.random() - 0.5) * wobble);
-    ctx.lineTo(x + (Math.random() - 0.5) * wobble, y + h + (Math.random() - 0.5) * wobble);
-    ctx.closePath();
-    ctx.stroke();
-  }
-
-  // Horizontal A1 Poster (1684 x 1190 = 841mm x 594mm landscape) with handwritten typography & hand-drawn aesthetic
-  function renderA1Poster() {
-    const canvas = document.getElementById('a1Canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const W = canvas.width;   // 1684
-    const H = canvas.height;  // 1190
-
-    const theme = document.getElementById('posterTheme').value;
-    const palettes = {
-      kraft:   { paper: '#efe5d1', grain: 'rgba(130, 98, 58, 0.06)', ink: '#261e16', accent: '#8f5b22', card: '#fbf6ec' },
-      emerald: { paper: '#f5f2e8', grain: 'rgba(20, 68, 52, 0.05)',  ink: '#15382c', accent: '#b8893a', card: '#ffffff' },
-      cream:   { paper: '#faf6ed', grain: 'rgba(92, 67, 40, 0.05)',  ink: '#3a2a1d', accent: '#a8752b', card: '#fffdf9' }
-    };
-    const pal = palettes[theme] || palettes.kraft;
-
-    // Paper base
-    ctx.fillStyle = pal.paper;
-    ctx.fillRect(0, 0, W, H);
-
-    // Subtle paper fiber / hand-textured speckles
-    ctx.fillStyle = pal.grain;
-    for (let i = 0; i < 420; i++) {
-      const gx = (i * 97) % W;
-      const gy = (i * 151) % H;
-      ctx.fillRect(gx, gy, 3, 2);
-    }
-
-    // Hand-drawn double border
-    ctx.strokeStyle = pal.ink;
-    ctx.lineWidth = 4;
-    drawHandRect(ctx, 32, 32, W - 64, H - 64, 4);
-    ctx.strokeStyle = pal.accent;
-    ctx.lineWidth = 2.5;
-    drawHandRect(ctx, 48, 48, W - 96, H - 96, 3);
-
-    // Handwritten Header
-    ctx.fillStyle = pal.ink;
-    ctx.font = '700 62px "Caveat", "Marck Script", cursive';
-    ctx.textAlign = 'center';
-    const titleStr = state.userName
-      ? `Карта жизни и целей — ${state.userName}`
-      : 'Моя Карта Жизни и Целей • Формат А1';
-    ctx.fillText(titleStr, W / 2, 118);
-
-    // Hand-drawn underline flourish
-    ctx.strokeStyle = pal.accent;
-    ctx.lineWidth = 3;
-    drawHandLine(ctx, W / 2 - 260, 134, W / 2 + 260, 134, 4);
-
-    // Left column (photos + scenario) and Right column (handwritten list of goals)
-    const leftX = 76;
-    const leftW = 760;
-    const rightX = 876;
-    const rightW = 732;
-    const topY = 165;
-
-    ctx.textAlign = 'left';
-    ctx.fillStyle = pal.accent;
-    ctx.font = '700 38px "Caveat", cursive';
-    ctx.fillText('Фото-образы и живой сценарий', leftX, topY);
-
-    const photoDreams = state.dreams.filter(d => d.photo).slice(0, 4);
-    let pCursorY = topY + 18;
-    const cardW = (leftW - 24) / 2;
-    const cardH = 305;
-
-    if (photoDreams.length > 0) {
-      photoDreams.forEach((d, idx) => {
-        const col = idx % 2;
-        const row = Math.floor(idx / 2);
-        const bx = leftX + col * (cardW + 24);
-        const by = pCursorY + row * (cardH + 18);
-
-        ctx.fillStyle = pal.card;
-        ctx.fillRect(bx, by, cardW, cardH);
-        ctx.strokeStyle = pal.ink;
-        ctx.lineWidth = 2.2;
-        drawHandRect(ctx, bx, by, cardW, cardH, 3);
-
-        const img = new Image();
-        img.onload = function() {
-          ctx.drawImage(img, bx + 12, by + 12, cardW - 24, 210);
-          drawHandRect(ctx, bx + 12, by + 12, cardW - 24, 210, 2);
-          drawHorizontalWatermark(ctx, W, H);
-        };
-        img.src = d.photo;
-
-        ctx.fillStyle = pal.ink;
-        ctx.font = '600 28px "Caveat", cursive';
-        const cap = d.text.length > 34 ? d.text.slice(0, 32) + '…' : d.text;
-        ctx.fillText(`#${idx + 1} ${cap}`, bx + 14, by + 255);
-
-        ctx.fillStyle = pal.accent;
-        ctx.font = '22px "Caveat", cursive';
-        ctx.fillText(d.cat, bx + 14, by + 286);
-      });
-      const rows = Math.ceil(photoDreams.length / 2);
-      pCursorY += rows * (cardH + 18) + 12;
-    } else {
-      ctx.fillStyle = pal.card;
-      ctx.fillRect(leftX, pCursorY, leftW, 240);
-      ctx.strokeStyle = pal.accent;
-      ctx.setLineDash([8, 6]);
-      ctx.strokeRect(leftX, pCursorY, leftW, 240);
-      ctx.setLineDash([]);
-      ctx.fillStyle = pal.muted;
-      ctx.font = '32px "Caveat", cursive';
-      ctx.fillText('Прикрепите фото к целям во вкладке «Цели» — они появятся здесь в рамке от руки', leftX + 24, pCursorY + 115);
-      pCursorY += 265;
-    }
-
-    // Handwritten Scenario note below photos on left side
-    const scenNoteY = Math.max(pCursorY, 760);
-    if (scenNoteY < H - 150) {
-      ctx.fillStyle = pal.card;
-      ctx.fillRect(leftX, scenNoteY, leftW, H - scenNoteY - 78);
-      ctx.strokeStyle = pal.ink;
-      ctx.lineWidth = 2;
-      drawHandRect(ctx, leftX, scenNoteY, leftW, H - scenNoteY - 78, 3);
-
-      ctx.fillStyle = pal.accent;
-      ctx.font = '700 32px "Caveat", cursive';
-      ctx.fillText('Мой сценарий и вектор движения:', leftX + 20, scenNoteY + 40);
-
-      ctx.fillStyle = pal.ink;
-      ctx.font = '29px "Caveat", cursive';
-      const scenText = state.scenario.health || state.scenario.finance || state.scenario.family || 'Я уверенно иду к своим целям, берегу здоровье, семью и действую шаг за шагом.';
-      const words = scenText.split(' ');
-      let line = '';
-      let ly = scenNoteY + 80;
-      for (let w of words) {
-        const test = line + w + ' ';
-        if (ctx.measureText(test).width > leftW - 44) {
-          ctx.fillText(line.trim(), leftX + 20, ly);
-          line = w + ' ';
-          ly += 34;
-          if (ly > H - 95) break;
-        } else {
-          line = test;
-        }
-      }
-      if (line.trim() && ly <= H - 90) {
-        ctx.fillText(line.trim(), leftX + 20, ly);
-      }
-    }
-
-    // Right column: Handwritten notebook lines with goals
-    ctx.fillStyle = pal.card;
-    ctx.fillRect(rightX, topY - 25, rightW, H - topY - 53);
-    ctx.strokeStyle = pal.ink;
-    ctx.lineWidth = 2;
-    drawHandRect(ctx, rightX, topY - 25, rightW, H - topY - 53, 3);
-
-    ctx.fillStyle = pal.accent;
-    ctx.font = '700 38px "Caveat", cursive';
-    ctx.fillText('Список моих целей и мечтаний', rightX + 24, topY + 20);
-
-    const startListY = topY + 62;
-    const lineGap = 44;
-    const maxRows = Math.floor((H - startListY - 85) / lineGap);
-
-    for (let r = 0; r < maxRows; r++) {
-      const yLine = startListY + r * lineGap;
-      ctx.strokeStyle = 'rgba(184, 137, 58, 0.25)';
-      ctx.lineWidth = 1.5;
-      drawHandLine(ctx, rightX + 20, yLine + 6, rightX + rightW - 20, yLine + 6, 1.5);
-
-      const item = state.dreams[r];
-      if (item) {
-        ctx.fillStyle = pal.accent;
-        ctx.font = '700 29px "Caveat", cursive';
-        ctx.fillText(`${r + 1}.`, rightX + 24, yLine);
-
-        ctx.fillStyle = pal.ink;
-        ctx.font = '600 30px "Caveat", cursive';
-        const txt = item.text.length > 52 ? item.text.slice(0, 50) + '…' : item.text;
-        ctx.fillText(txt, rightX + 68, yLine);
-      }
-    }
-
-    drawHorizontalWatermark(ctx, W, H);
-  }
-
-  function drawHorizontalWatermark(ctx, W, H) {
-    ctx.save();
-    ctx.translate(W / 2, H / 2);
-    ctx.rotate(-0.24);
-    ctx.fillStyle = 'rgba(20, 68, 52, 0.14)';
-    ctx.font = '700 62px "Caveat", sans-serif';
-    ctx.textAlign = 'center';
-    for (let y = -480; y <= 480; y += 230) {
-      ctx.fillText('ОБРАЗЕЦ МАКЕТА А1 • ПРЕДПРОСМОТР С ВОДЯНЫМ ЗНАКОМ', 0, y);
-    }
-    ctx.restore();
-  }
-
-  function downloadA1Preview() {
-    renderA1Poster();
-    const canvas = document.getElementById('a1Canvas');
-    const link = document.createElement('a');
-    link.download = 'Maket_A1_Gorizontalny_Watermark.png';
-    link.href = canvas.toDataURL('image/png');
-    link.click();
-  }
-
-  function updateSelectedFormats() {
-    const items = [];
-    let sum = 0;
-
-    const cA1 = document.getElementById('fmt_a1').checked;
-    const cBag = document.getElementById('fmt_baguette').checked;
-    const cBook = document.getElementById('fmt_book').checked;
-    const cSong = document.getElementById('fmt_song').checked;
-
-    document.getElementById('fmtCard_a1').classList.toggle('selected', cA1);
-    document.getElementById('fmtCard_baguette').classList.toggle('selected', cBag);
-    document.getElementById('fmtCard_book').classList.toggle('selected', cBook);
-    document.getElementById('fmtCard_song').classList.toggle('selected', cSong);
-
-    const bagSel = document.getElementById('baguetteVariant');
-    const bagOpt = bagSel.options[bagSel.selectedIndex];
-    const bagPrice = Number(bagOpt.getAttribute('data-price') || 3000);
-    document.getElementById('baguettePriceLabel').textContent = bagPrice.toLocaleString('ru-RU') + ' ₽';
-
-    if (cA1) { items.push('Постер А1 (1 200 ₽)'); sum += 1200; }
-    if (cBag) { items.push(bagOpt.value); sum += bagPrice; }
-    if (cBook) { items.push('Книга 16 стр. (от 1 000 ₽)'); sum += 1000; }
-    if (cSong) { items.push('Мотивирующая песня (1 000 ₽)'); sum += 1000; }
-
-    document.getElementById('selectedCountText').textContent = `Выбрано позиций: ${items.length}`;
-    document.getElementById('selectedSumText').textContent = items.length > 0
-      ? `Ориентир: ${sum.toLocaleString('ru-RU')} ₽`
-      : 'Ничего не выбрано';
-
-    return items;
-  }
-
-  function submitSelectedFormats() {
-    const selected = updateSelectedFormats();
-    if (selected.length === 0) {
-      alert('Поставьте галочку хотя бы на одной позиции.');
-      return;
-    }
+  function orderPackage(pkgName, price) {
     const name = state.userName || 'Клиент';
-    const rawMsg =
-      'Здравствуйте! Хочу оформить заказ по выбранным позициям:\n' +
-      selected.map((x, idx) => (idx + 1) + '. ' + x).join('\n') +
-      '\nИмя: ' + name +
-      '\nЦелей в списке: ' + state.dreams.length;
-    window.open(ORDER_CONTACT_URL + encodeURIComponent(rawMsg), '_blank');
+    const songGoals = (document.getElementById('songGoalsInput')?.value || '').trim();
+    const songMood = document.getElementById('songMood')?.value || '';
+    const songLang = document.getElementById('songLang')?.value || '';
+    const songPronoun = document.getElementById('songPronoun')?.value || '';
+
+    let msg =
+      'Здравствуйте! Хочу оформить пакет из приложения «Архитектор Сценария».\n' +
+      'Пакет: ' + pkgName + ' (' + price.toLocaleString('ru-RU') + ' ₽)\n' +
+      'Имя: ' + name + '\n' +
+      'Целей в списке: ' + state.dreams.length;
+
+    if (price >= 1490 && songGoals) {
+      msg += '\n\nБриф на песню:\n' +
+        '• Цели: ' + songGoals + '\n' +
+        '• Настроение: ' + songMood + '\n' +
+        '• Язык: ' + songLang + '\n' +
+        '• Обращение: ' + songPronoun;
+    }
+
+    window.open(ORDER_CONTACT_URL + encodeURIComponent(msg), '_blank');
   }
 
   function openPaywall() {
@@ -1660,25 +1396,21 @@
     document.getElementById('paywallModal').classList.remove('open');
   }
 
-  function processPayment() {
-    window.open(PAYMENT_URL, '_blank');
-  }
-
   function activateCode() {
     const code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
-    if (code === 'PRO500' || code === 'SCENARIO2026' || code === 'NEWYEAR' || code === '777') {
+    if (code === 'PRO690' || code === 'PRO500' || code === 'SCENARIO2026' || code === 'NEWYEAR' || code === '777') {
       state.isPro = true;
       saveState();
       closePaywall();
       renderAll();
       alert('🎉 Доступ открыт! Теперь вы можете добавлять более 100 целей и фото без ограничений.');
     } else {
-      alert('Неверный код. После оплаты на 500 ₽ введите код активации.');
+      alert('Неверный код. После оплаты пакета введите полученный код активации.');
     }
   }
 
   function exportCard() {
-    let out = '=== МОЯ КАРТА ЦЕЛЕЙ И МЕЧТАНИЙ ===\n\n';
+    let out = '=== МОЯ КАРТА ЦЕЛЕЙ И СЦЕНАРИЙ ЖИЗНИ ===\n\n';
     if (state.userName) out += 'Автор: ' + state.userName + '\n\n';
     state.dreams.forEach((d, i) => {
       out += (i + 1) + '. [' + (d.done ? '✓' : ' ') + '] ' + d.text + ' (' + d.cat + (d.deadline ? ', до ' + d.deadline : '') + ')\n';
@@ -1693,7 +1425,7 @@
     const blob = new Blob([out], { type: 'text/plain;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'Karta_Celey_A1.txt';
+    a.download = 'Scenariy_Zhizni.txt';
     a.click();
   }
 
@@ -1705,7 +1437,6 @@
     applyI18n();
     renderDreams();
     renderScenario();
-    updateSelectedFormats();
   }
 
   renderAll();
