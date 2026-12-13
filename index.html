@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#144434" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Мои Цели и Мечты — Карта А1, Сценарий жизни и Личная песня</title>
+  <title>Мои Цели и Мечты — Сценарий жизни и Личная песня</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
@@ -32,12 +32,12 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 94px;
+      padding-bottom: 92px;
     }
     header {
       background: radial-gradient(circle at top right, #236b53 0%, #144434 55%, #0c2b21 100%);
       color: #fff;
-      padding: 18px 16px 22px;
+      padding: 18px 16px 24px;
       border-radius: 0 0 26px 26px;
       box-shadow: 0 8px 24px rgba(20, 68, 52, 0.22);
       position: relative;
@@ -81,6 +81,11 @@
       font-size: 17px;
       box-shadow: 0 3px 10px rgba(0,0,0,0.2);
     }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
     .pro-pill {
       background: linear-gradient(135deg, #d6a64f, #a87928);
       color: #fff;
@@ -91,8 +96,20 @@
       letter-spacing: 0.4px;
       display: none;
     }
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(244, 230, 200, 0.4);
+      color: #f7e3b5;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 99px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
+    .lang-btn:active { transform: scale(0.96); }
     .hero-quote {
-      margin-top: 12px;
+      margin-top: 14px;
       padding: 12px 14px;
       background: rgba(255, 255, 255, 0.09);
       border: 1px solid rgba(244, 230, 200, 0.22);
@@ -143,50 +160,6 @@
       line-height: 1.45;
       color: var(--muted);
     }
-
-    /* Sample Preview Card at Top */
-    .sample-card {
-      background: linear-gradient(145deg, #ffffff 0%, #fbf7ee 100%);
-      border: 1.5px solid var(--gold-light);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-    .sample-badge {
-      display: inline-block;
-      background: var(--gold);
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 99px;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .mini-wheel-sample {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin: 10px 0 12px;
-    }
-    .mini-cell-sample {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 6px;
-      text-align: center;
-      font-size: 10.5px;
-      line-height: 1.25;
-      color: var(--primary);
-      font-weight: 600;
-    }
-    .mini-cell-sample.center-cell {
-      background: var(--primary);
-      color: #f7e3b5;
-      border-color: var(--primary);
-      font-weight: 800;
-    }
-
     .stats-strip {
       display: flex;
       justify-content: space-between;
@@ -220,36 +193,6 @@
       width: 0%;
       transition: width 0.35s ease;
     }
-
-    .input-row-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-    .help-tip-btn {
-      background: var(--gold-bg);
-      border: 1px solid var(--gold);
-      color: var(--primary);
-      border-radius: 99px;
-      padding: 2px 9px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .formula-hint-box {
-      display: none;
-      background: var(--gold-bg);
-      border-left: 3px solid var(--gold);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 12px;
-      color: var(--text);
-      line-height: 1.4;
-      margin-bottom: 4px;
-    }
-    .formula-hint-box.open { display: block; }
-
     .input-group {
       display: flex;
       flex-direction: column;
@@ -289,31 +232,6 @@
       margin-bottom: 4px;
       padding-left: 2px;
     }
-
-    /* Live A1 Placement Strip */
-    .a1-placement-strip {
-      background: #f4f7f5;
-      border: 1px solid #cde0d8;
-      border-radius: 12px;
-      padding: 9px 11px;
-      font-size: 12px;
-      color: var(--primary);
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .a1-placement-pill {
-      background: var(--primary);
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 99px;
-      white-space: nowrap;
-    }
-
     .photo-picker {
       display: flex;
       align-items: center;
@@ -328,7 +246,9 @@
       font-weight: 600;
       color: var(--primary);
     }
-    .photo-picker:active { background: #f5ebd4; }
+    .photo-picker:active {
+      background: #f5ebd4;
+    }
     .photo-preview-box {
       display: none;
       align-items: center;
@@ -358,7 +278,6 @@
       cursor: pointer;
       transition: transform 0.1s, opacity 0.15s;
       line-height: 1.25;
-      text-decoration: none;
     }
     .btn:active { transform: scale(0.98); }
     .btn-primary {
@@ -371,26 +290,18 @@
       color: #fff;
       box-shadow: 0 4px 14px rgba(184,137,58,0.32);
     }
-    .btn-max {
-      background: linear-gradient(135deg, #2768f5 0%, #1648bd 100%);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(22, 72, 189, 0.25);
-    }
-    .btn-tg {
-      background: linear-gradient(135deg, #2aabee 0%, #1d87c2 100%);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(29, 135, 194, 0.25);
-    }
     .btn-outline {
       background: #fff;
       border: 1.5px solid var(--primary);
       color: var(--primary);
     }
     .btn-sm {
-      padding: 10px 12px;
-      font-size: 13.5px;
+      padding: 11px 12px;
+      font-size: 14px;
     }
-    .nowrap-price { white-space: nowrap; }
+    .nowrap-price {
+      white-space: nowrap;
+    }
     .alert {
       padding: 10px 12px;
       border-radius: 12px;
@@ -412,7 +323,7 @@
     }
     .empty-state {
       text-align: center;
-      padding: 20px 14px;
+      padding: 24px 16px;
       background: rgba(255,255,255,0.65);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
@@ -438,7 +349,9 @@
       opacity: 0.75;
       background: var(--success-bg);
     }
-    .dream-item.done .dream-text { text-decoration: line-through; }
+    .dream-item.done .dream-text {
+      text-decoration: line-through;
+    }
     .dream-top {
       display: flex;
       align-items: flex-start;
@@ -476,16 +389,6 @@
       color: var(--primary);
       font-weight: 600;
     }
-    .dream-slot-tag {
-      display: inline-block;
-      font-size: 10.5px;
-      padding: 3px 8px;
-      border-radius: 99px;
-      background: var(--gold-bg);
-      color: #8c6219;
-      border: 1px solid var(--gold-light);
-      font-weight: 700;
-    }
     .dream-step-note {
       font-size: 12.5px;
       color: var(--primary);
@@ -511,158 +414,6 @@
       cursor: pointer;
       font-size: 14px;
     }
-
-    /* 9-Sector Balance Wheel & A1 Layout Builder */
-    .style-pills {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-bottom: 12px;
-    }
-    .style-pill-btn {
-      padding: 9px 10px;
-      border-radius: 11px;
-      border: 1.5px solid var(--border);
-      background: #fcfbf8;
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-    .style-pill-btn.active {
-      border-color: var(--primary);
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .grid-3x3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin: 10px 0 12px;
-    }
-    .sector-tile {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 6px;
-      background: #fcfbf8;
-      min-height: 92px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: border-color 0.2s, transform 0.1s;
-    }
-    .sector-tile.active-target {
-      border-color: var(--gold);
-      background: var(--gold-bg);
-      box-shadow: 0 0 0 2px rgba(194, 145, 59, 0.22);
-    }
-    .sector-tile.center-core {
-      background: linear-gradient(145deg, #1d5c47, #144434);
-      color: #fff;
-      border-color: var(--gold);
-    }
-    .sector-tile-title {
-      font-size: 10.5px;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 4px;
-    }
-    .sector-tile.center-core .sector-tile-title { color: #f7e3b5; }
-    .sector-tile-count {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 99px;
-      background: #efeae0;
-      color: var(--primary);
-      align-self: flex-start;
-    }
-    .sector-tile.center-core .sector-tile-count {
-      background: rgba(255,255,255,0.16);
-      color: #fff;
-    }
-    .sector-tile-preview {
-      font-size: 9.5px;
-      line-height: 1.25;
-      color: var(--muted);
-      margin-top: 4px;
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-    }
-    .sector-tile.center-core .sector-tile-preview {
-      color: rgba(255,255,255,0.9);
-    }
-    .center-avatar-mini {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      margin-bottom: 4px;
-    }
-
-    .balance-advice {
-      background: #f6f4ed;
-      border-left: 3px solid var(--primary);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      color: var(--text);
-      line-height: 1.4;
-      margin-bottom: 12px;
-    }
-
-    .a1-poster-preview {
-      border: 2px solid var(--gold);
-      border-radius: 16px;
-      padding: 12px;
-      background: #fffdf8;
-      margin-top: 10px;
-    }
-    .a1-poster-preview.style-minimal .poster-cell {
-      background: #ffffff;
-      border: 1px solid #e6e0d2;
-    }
-    .a1-poster-preview.style-moodboard .poster-cell {
-      background: #f5efe2;
-      border: 1px dashed var(--gold);
-    }
-    .a1-poster-preview.style-grid .poster-cell {
-      background: #f8faf9;
-      border: 1.5px solid var(--primary-mid);
-    }
-    .a1-poster-preview.style-center .poster-cell.is-center {
-      background: linear-gradient(135deg, #d19f45, #9f7122);
-      color: #fff;
-    }
-    .poster-grid-3x3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .poster-cell {
-      border-radius: 10px;
-      padding: 7px 6px;
-      font-size: 10px;
-      line-height: 1.25;
-      min-height: 76px;
-      background: #fff;
-      border: 1px solid var(--border);
-    }
-    .poster-cell strong {
-      display: block;
-      font-size: 10px;
-      color: var(--primary);
-      margin-bottom: 3px;
-    }
-    .poster-cell.is-center strong { color: inherit; }
-
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -683,14 +434,16 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
       flex: 1;
     }
-    .nav-item.active { color: var(--primary); }
-    .nav-icon { font-size: 18px; }
+    .nav-item.active {
+      color: var(--primary);
+    }
+    .nav-icon { font-size: 19px; }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
@@ -718,7 +471,9 @@
       margin-bottom: 6px;
       text-transform: uppercase;
     }
-    .pkg-badge.base { background: var(--primary); }
+    .pkg-badge.base {
+      background: var(--primary);
+    }
     .pkg-head {
       display: flex;
       justify-content: space-between;
@@ -751,7 +506,9 @@
       color: var(--text);
       line-height: 1.45;
     }
-    .pkg-list li { margin-bottom: 3px; }
+    .pkg-list li {
+      margin-bottom: 3px;
+    }
     .pkg-note {
       font-size: 12px;
       color: var(--muted);
@@ -770,11 +527,11 @@
       display: block;
     }
 
-    /* Modals */
+    /* Paywall Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(13, 28, 22, 0.78);
+      background: rgba(13, 28, 22, 0.76);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -787,36 +544,13 @@
       max-width: 560px;
       border-radius: 24px 24px 0 0;
       padding: 22px 18px 28px;
-      max-height: 92vh;
+      max-height: 90vh;
       overflow-y: auto;
       animation: slideUp 0.25s ease;
     }
     @keyframes slideUp {
       from { transform: translateY(100%); }
       to { transform: translateY(0); }
-    }
-    .order-preview-box {
-      background: #f7f5ef;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 13px;
-      line-height: 1.42;
-      color: var(--text);
-      white-space: pre-wrap;
-      margin: 10px 0 12px;
-      max-height: 180px;
-      overflow-y: auto;
-    }
-    .copy-status {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--success);
-      background: var(--success-bg);
-      padding: 8px 11px;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      display: none;
     }
     .rule-pill {
       background: var(--gold-bg);
@@ -826,7 +560,9 @@
       margin-bottom: 10px;
       font-size: 13px;
     }
-    .scenario-box { margin-bottom: 12px; }
+    .scenario-box {
+      margin-bottom: 12px;
+    }
     .scenario-label {
       font-size: 13px;
       font-weight: 700;
@@ -841,47 +577,26 @@
   <div class="top-bar">
     <div class="brand">
       <span class="brand-icon">✨</span>
-      <span>Мои Цели и Мечты</span>
+      <span data-i18n="brand"></span>
     </div>
-    <span id="proBadge" class="pro-pill">PRO</span>
+    <div class="header-actions">
+      <span id="proBadge" class="pro-pill">PRO</span>
+      <button type="button" id="langBtn" class="lang-btn" onclick="toggleLang()">EN</button>
+    </div>
   </div>
   <div class="hero-quote">
-    <div class="hero-quote-title">Карта 3×3 (9 секторов), Сценарий жизни и Личная песня</div>
-    <div class="hero-quote-sub">В центре — главный образ или фото человека, вокруг — 8 сфер колеса баланса и ваши цели без «НЕ».</div>
+    <div class="hero-quote-title" data-i18n="hero_title"></div>
+    <div class="hero-quote-sub" data-i18n="hero_sub"></div>
   </div>
 </header>
 
 <div class="container">
 
-  <!-- TAB 1: DREAMS & GOALS -->
+  <!-- TAB 1: GOALS -->
   <div id="tab-dreams" class="tab-pane active">
-
-    <!-- Sample Ready Map + Quick Start CTA -->
-    <div class="sample-card" id="sampleHeroCard">
-      <span class="sample-badge">Пример карты 3×3 (9 секторов)</span>
-      <h3 style="margin-bottom:4px;">Как выглядит готовая карта желаний</h3>
-      <p style="font-size:12.5px; margin-bottom:6px;">В центре — главная точка опоры и фото человека, по краям — 8 сфер баланса (доход, здоровье, семья, дом, путешествия и др.).</p>
-      <div class="mini-wheel-sample">
-        <div class="mini-cell-sample">💼 Доход и дело<br/><span style="color:var(--muted); font-weight:500;">Рост дохода</span></div>
-        <div class="mini-cell-sample">🌿 Здоровье<br/><span style="color:var(--muted); font-weight:500;">10 000 шагов</span></div>
-        <div class="mini-cell-sample">🏡 Семья<br/><span style="color:var(--muted); font-weight:500;">Тёплые вечера</span></div>
-        <div class="mini-cell-sample">🏠 Дом и уют<br/><span style="color:var(--muted); font-weight:500;">Свой дом</span></div>
-        <div class="mini-cell-sample center-cell">🧭 ЦЕНТР<br/><span style="font-size:9.5px; font-weight:600;">Фото и главная опора</span></div>
-        <div class="mini-cell-sample">✈️ Путешествия<br/><span style="color:var(--muted); font-weight:500;">Новые страны</span></div>
-        <div class="mini-cell-sample">📚 Развитие<br/><span style="color:var(--muted); font-weight:500;">Навыки и ИИ</span></div>
-        <div class="mini-cell-sample">🤝 Окружение<br/><span style="color:var(--muted); font-weight:500;">Сильный круг</span></div>
-        <div class="mini-cell-sample">🎵 Настрой и дух<br/><span style="color:var(--muted); font-weight:500;">Личная песня</span></div>
-      </div>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="btn btn-gold btn-sm" style="flex:1.4;" onclick="focusDreamComposer()">🚀 Создать свою карту желаний</button>
-        <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="loadDemoDreams()">👀 Подставить пример</button>
-      </div>
-    </div>
-
-    <!-- Composer Card -->
-    <div class="card composer-card" id="dreamComposerCard">
+    <div class="card composer-card">
       <div class="stats-strip">
-        <span class="stats-label" id="composerHeading">Мои цели и мечты</span>
+        <span class="stats-label" id="composerHeading" data-i18n="goals_heading"></span>
         <span class="stats-badge" id="dreamsCountText">0</span>
       </div>
       <div class="progress-wrap">
@@ -891,263 +606,164 @@
       <div class="input-group">
         <div class="row-2">
           <div class="field-col">
-            <span class="mini-field-label">Сектор карты 3×3</span>
-            <select id="dreamCategory" onchange="onSectorChange()">
-              <option value="center">🧭 Центр: Главная цель и ядро</option>
-              <option value="finance">💼 Финансы и дело</option>
-              <option value="health">🌿 Здоровье и энергия</option>
-              <option value="family">🏡 Семья и отношения</option>
-              <option value="home">🏠 Дом и пространство</option>
-              <option value="travel">✈️ Путешествия</option>
-              <option value="growth">📚 Развитие и навыки</option>
-              <option value="circle">🤝 Окружение и вклад</option>
-              <option value="spirit">🎵 Дух и личный настрой</option>
+            <span class="mini-field-label" data-i18n="lbl_category"></span>
+            <select id="dreamCategory">
+              <option value="health" data-i18n="cat_health"></option>
+              <option value="finance" data-i18n="cat_finance"></option>
+              <option value="family" data-i18n="cat_family"></option>
+              <option value="growth" data-i18n="cat_growth"></option>
+              <option value="travel" data-i18n="cat_travel"></option>
+              <option value="home" data-i18n="cat_home"></option>
             </select>
           </div>
           <div class="field-col">
-            <span class="mini-field-label">Срок (дата)</span>
-            <input type="date" id="dreamDeadline" title="Срок реализации" />
+            <span class="mini-field-label" data-i18n="lbl_deadline"></span>
+            <input type="date" id="dreamDeadline" />
           </div>
         </div>
 
-        <!-- Live A1 3x3 Slot Indicator -->
-        <div class="a1-placement-strip">
-          <span id="a1PlacementText">Место на А1: Центр сетки 3×3 (ячейка #5)</span>
-          <span class="a1-placement-pill" id="a1SectorBadge">Центр • 3×3</span>
-        </div>
+        <input type="text" id="dreamInput" data-i18n-ph="ph_goal" oninput="liveCheckDream()" />
 
-        <div class="input-row-label">
-          <span class="mini-field-label" style="margin:0;">Формулировка цели (без «НЕ»)</span>
-          <button type="button" class="help-tip-btn" onclick="toggleFormulaHint()">? Как писать</button>
-        </div>
-
-        <div class="formula-hint-box" id="formulaHintBox">
-          <strong>Подсказка по формулировке:</strong> пишите в настоящем времени — <em>«Я живу…», «Я зарабатываю…», «Я легко прохожу…»</em>. Избегайте «не» и «без», добавьте конкретный срок и эмоцию вместо «хочу».
-        </div>
-
-        <input type="text" id="dreamInput" placeholder="Например: Я живу в светлом доме и свободно управляю своим доходом..." oninput="liveCheckDream()" />
-
-        <input type="text" id="dreamStepInput" placeholder="Первый шаг на ближайшие 7 дней..." />
+        <input type="text" id="dreamStepInput" data-i18n-ph="ph_step" />
 
         <div id="photoPickerBtn" class="photo-picker" onclick="triggerPhotoUpload()">
-          <span id="photoPickerLabel">🖼️ Добавить фото или картинку мечты</span>
-          <span id="photoLockTag">+ Выбрать</span>
+          <span id="photoPickerLabel" data-i18n="photo_label"></span>
+          <span id="photoLockTag" data-i18n="photo_plus"></span>
         </div>
         <input type="file" id="dreamPhotoFile" accept="image/*" style="display:none;" onchange="handlePhotoSelected(event)" />
 
         <div id="photoPreviewBox" class="photo-preview-box">
-          <img id="photoPreviewImg" src="" alt="Preview" />
-          <div style="flex:1; font-size:12px; color:var(--primary); font-weight:600;">Фото готово к сохранению</div>
+          <img id="photoPreviewImg" src="" alt="" />
+          <div style="flex:1; font-size:12px; color:var(--primary); font-weight:600;" data-i18n="photo_ready"></div>
           <button type="button" class="icon-btn" onclick="clearSelectedPhoto()">✕</button>
         </div>
 
         <div id="dreamFeedback" class="alert"></div>
 
         <div style="display:flex; gap:8px;">
-          <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="smartRewriteDream()">✨ Улучшить</button>
-          <button type="button" class="btn btn-primary" style="flex:1.4;" id="submitDreamBtn" onclick="addDream()">+ Добавить цель</button>
-          <button type="button" class="btn btn-outline btn-sm" style="display:none; width:auto;" id="cancelEditBtn" onclick="cancelEditDream()">Отмена</button>
+          <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="smartRewriteDream()" data-i18n="btn_improve"></button>
+          <button type="button" class="btn btn-primary" style="flex:1.4;" id="submitDreamBtn" onclick="addDream()"></button>
+          <button type="button" class="btn btn-outline btn-sm" style="display:none; width:auto;" id="cancelEditBtn" onclick="cancelEditDream()" data-i18n="btn_cancel"></button>
         </div>
       </div>
     </div>
 
-    <!-- Filled Dreams List -->
     <div id="dreamsList"></div>
-
-    <!-- 9-Sector Wheel Balance & A1 Layout Preview Card -->
-    <div class="card" id="balanceWheelCard">
-      <h2>⚖️ Колесо баланса 3×3 (9 секторов) и макет А1</h2>
-      <p style="font-size:13px;">Нажмите на любой сектор, чтобы выбрать его для новой цели и увидеть, как заполняется сетка формата А1.</p>
-
-      <div class="balance-advice" id="balanceAdviceBox">
-        Добавьте цели в разные сферы — покажу, где перекос, а какую сферу стоит усилить для баланса.
-      </div>
-
-      <div class="row-2" style="margin-bottom:10px;">
-        <div class="field-col">
-          <span class="mini-field-label">Фото в центр карты (3×3)</span>
-          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('centerPortraitFile').click()">📷 Загрузить фото в центр</button>
-          <input type="file" id="centerPortraitFile" accept="image/*" style="display:none;" onchange="handleCenterPortrait(event)" />
-        </div>
-        <div class="field-col">
-          <span class="mini-field-label">Сверка через 30 дней</span>
-          <button type="button" class="btn btn-outline btn-sm" id="btn30DayCheck" onclick="set30DayCheck()">🗓️ Напомнить через 30 дн.</button>
-        </div>
-      </div>
-      <div id="check30Status" style="font-size:12px; color:var(--success); font-weight:700; margin-bottom:8px;"></div>
-
-      <div class="grid-3x3" id="wheel9Grid"></div>
-
-      <h3 style="margin-top:12px;">🖼️ Шаблоны макета под формат А1</h3>
-      <div class="style-pills">
-        <button type="button" class="style-pill-btn active" data-style="minimal" onclick="setPosterStyle('minimal', this)">1. Минимализм</button>
-        <button type="button" class="style-pill-btn" data-style="moodboard" onclick="setPosterStyle('moodboard', this)">2. Мудборд</button>
-        <button type="button" class="style-pill-btn" data-style="grid" onclick="setPosterStyle('grid', this)">3. Сеточный 3×3</button>
-        <button type="button" class="style-pill-btn" data-style="center" onclick="setPosterStyle('center', this)">4. Центральный образ</button>
-      </div>
-
-      <div class="a1-poster-preview style-minimal" id="a1PosterPreview">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong style="font-size:12px; color:var(--primary);">Превью карты А1: <span id="posterStyleName">Минимализм</span></strong>
-          <span style="font-size:10.5px; color:var(--muted);">Макет под печать А1</span>
-        </div>
-        <div class="poster-grid-3x3" id="posterCells3x3"></div>
-      </div>
-
-      <button type="button" class="btn btn-gold" style="margin-top:12px;" onclick="switchTabByName('song')">
-        <span>Оформить карту А1 / PRO / Песню →</span>
-      </button>
-    </div>
   </div>
 
   <!-- TAB 2: SCENARIO 7 SPHERES -->
   <div id="tab-scenario" class="tab-pane">
     <div class="card">
-      <h2>Сценарий жизни по 7 сферам</h2>
-      <p>Опишите каждую сферу как готовый кадр из фильма о вашей жизни. Без частицы «не» и в настоящем времени.</p>
+      <h2 data-i18n="scen_title"></h2>
+      <p data-i18n="scen_desc"></p>
       <div style="margin-bottom:12px;">
-        <input type="text" id="userNameInput" placeholder="Ваше имя (например: Ильгиз и Гульнур)..." onchange="saveUserName()" />
+        <input type="text" id="userNameInput" data-i18n-ph="ph_name" onchange="saveUserName()" />
       </div>
       <div id="scenarioContainer"></div>
-      <button type="button" class="btn btn-primary" onclick="saveScenario()">💾 Сохранить Сценарий</button>
+      <button type="button" class="btn btn-primary" onclick="saveScenario()" data-i18n="btn_save_scen"></button>
     </div>
   </div>
 
   <!-- TAB 3: PACKAGES & SONG BRIEF -->
   <div id="tab-song" class="tab-pane">
     <div class="card">
-      <h2>💎 Тарифы: Карта А1, Сценарий PRO и Песня</h2>
-      <p>Выберите формат под вашу задачу: цифровой макет/карта формата А1, полный Сценарий жизни PRO или персональная песня-настрой (2 варианта MP3).</p>
+      <h2 data-i18n="tariff_title"></h2>
+      <p data-i18n="tariff_desc"></p>
 
-      <!-- PACKAGE A1: 1490 RUB -->
+      <div class="pkg-card">
+        <span class="pkg-badge base" data-i18n="pkg1_badge"></span>
+        <div class="pkg-head">
+          <span class="pkg-title" data-i18n="pkg1_title"></span>
+          <span class="pkg-price" data-i18n="p690"></span>
+        </div>
+        <ul class="pkg-list">
+          <li data-i18n="pkg1_li1"></li>
+          <li data-i18n="pkg1_li2"></li>
+          <li data-i18n="pkg1_li3"></li>
+        </ul>
+        <button type="button" class="btn btn-primary" onclick="orderPackage('pkg_pro', 690)">
+          <span data-i18n="pkg1_btn"></span>
+        </button>
+      </div>
+
       <div class="pkg-card featured">
-        <span class="pkg-badge">Формат А1 • Визуальная карта</span>
+        <span class="pkg-badge" data-i18n="pkg2_badge"></span>
         <div class="pkg-head">
-          <span class="pkg-title">Карта мечты формата А1</span>
-          <span class="pkg-price">1&nbsp;490&nbsp;₽</span>
+          <span class="pkg-title" data-i18n="pkg2_title"></span>
+          <span class="pkg-price"><span class="pkg-old-price" data-i18n="old_price"></span><span data-i18n="p990"></span></span>
         </div>
         <ul class="pkg-list">
-          <li>Сетка 3×3 (9 секторов: центральный образ + 8 сфер баланса)</li>
-          <li>Выбор стиля макета (Минимализм, Мудборд, Сеточный, Центральный образ)</li>
-          <li>Полный доступ к Сценарию жизни PRO и подсказки без «НЕ»</li>
+          <li data-i18n="pkg2_li1"></li>
+          <li data-i18n="pkg2_li2"></li>
+          <li data-i18n="pkg2_li3"></li>
         </ul>
-        <button type="button" class="btn btn-gold" onclick="orderPackage('Карта мечты формата А1', 1490)">
-          <span>Заказать карту А1 — <span class="nowrap-price">1&nbsp;490&nbsp;₽</span></span>
+        <button type="button" class="btn btn-gold" onclick="orderPackage('pkg_combo', 990)">
+          <span data-i18n="pkg2_btn"></span>
         </button>
       </div>
 
-      <!-- PACKAGE PRO: 690 RUB -->
-      <div class="pkg-card">
-        <span class="pkg-badge base">Цифровой доступ</span>
-        <div class="pkg-head">
-          <span class="pkg-title">Сценарий жизни PRO</span>
-          <span class="pkg-price">690&nbsp;₽</span>
-        </div>
-        <ul class="pkg-list">
-          <li>Более 100 целей и мечтаний с прикреплением фото</li>
-          <li>Полный конструктор Сценария по 7 сферам и колесо баланса 3×3</li>
-          <li>Умный редактор формулировок без «НЕ» и выгрузка карты</li>
-        </ul>
-        <button type="button" class="btn btn-primary" onclick="orderPackage('Сценарий жизни PRO', 690)">
-          <span>Оформить «Сценарий PRO» — <span class="nowrap-price">690&nbsp;₽</span></span>
-        </button>
-      </div>
-
-      <!-- PACKAGE COMBO: 990 RUB -->
       <div class="pkg-card">
         <div class="pkg-head">
-          <span class="pkg-title">Полный Сценарий + Песня</span>
-          <span class="pkg-price"><span class="pkg-old-price">1&nbsp;189&nbsp;₽</span>990&nbsp;₽</span>
+          <span class="pkg-title" data-i18n="pkg3_title"></span>
+          <span class="pkg-price" data-i18n="p499"></span>
         </div>
         <ul class="pkg-list">
-          <li>Полный доступ к <strong>«Сценарий жизни PRO»</strong> (100+ целей и фото)</li>
-          <li><strong>Личная мотивирующая песня (2 варианта трека MP3)</strong> по вашим целям</li>
-          <li>Визуальный сценарий + ежедневный музыкальный якорь</li>
+          <li data-i18n="pkg3_li1"></li>
+          <li data-i18n="pkg3_li2"></li>
+          <li data-i18n="pkg3_li3"></li>
         </ul>
-        <button type="button" class="btn btn-outline" onclick="orderPackage('Полный Сценарий + Песня (Комбо)', 990)">
-          <span>Выбрать Комбо — <span class="nowrap-price">990&nbsp;₽</span></span>
+        <div class="pkg-note" data-i18n="pkg3_note"></div>
+        <button type="button" class="btn btn-outline" onclick="orderPackage('pkg_song', 499)">
+          <span data-i18n="pkg3_btn"></span>
         </button>
       </div>
 
-      <!-- PACKAGE SONG: 499 RUB -->
-      <div class="pkg-card">
-        <div class="pkg-head">
-          <span class="pkg-title">Личная песня-настрой</span>
-          <span class="pkg-price">499&nbsp;₽</span>
-        </div>
-        <ul class="pkg-list">
-          <li>Авторский текст песни на основе ваших целей и сценария</li>
-          <li><strong>Сразу 2 готовых музыкальных трека (MP3)</strong> на выбор</li>
-          <li>Учитываем настроение и обращение в тексте</li>
-        </ul>
-        <div class="pkg-note">
-          Песня пишется по вашим целям и сценарию — заполните бриф ниже перед отправкой заявки.
-        </div>
-        <button type="button" class="btn btn-outline" onclick="orderPackage('Личная песня-настрой (2 варианта)', 499)">
-          <span>Заказать песню — <span class="nowrap-price">499&nbsp;₽</span></span>
-        </button>
-      </div>
-
-      <h3 style="margin-top:16px;">🎵 Бриф для создания вашей песни</h3>
+      <h3 style="margin-top:16px;" data-i18n="brief_title"></h3>
       <div class="input-group">
         <div>
-          <label class="brief-label">1. Какие 2–3 главные цели из вашего сценария должны прозвучать в песне?</label>
-          <textarea rows="3" id="songGoalsInput" placeholder="Например: крепкая семья, свой дом, здоровье и энергия, финансовая свобода..."></textarea>
+          <label class="brief-label" data-i18n="brief_q1"></label>
+          <textarea rows="3" id="songGoalsInput" data-i18n-ph="ph_brief_goals"></textarea>
         </div>
         <div>
-          <label class="brief-label">2. Настроение трека</label>
+          <label class="brief-label" data-i18n="brief_q2"></label>
           <select id="songMood">
-            <option value="Вдохновляющий и бодрый">🔥 Бодрый и заряжающий</option>
-            <option value="Душевный и тёплый">🌿 Душевный и тёплый</option>
-            <option value="Торжественный и масштабный">👑 Торжественный и масштабный</option>
+            <option value="bright" data-i18n="mood_bright"></option>
+            <option value="warm" data-i18n="mood_warm"></option>
+            <option value="grand" data-i18n="mood_grand"></option>
           </select>
         </div>
         <div>
-          <label class="brief-label">3. Обращение в тексте</label>
+          <label class="brief-label" data-i18n="brief_q3"></label>
           <select id="songPronoun">
-            <option value="От первого лица («Я иду, я создаю...»)">От первого лица («Я иду, я создаю...»)</option>
-            <option value="На «Ты» (как поддержка друга)">На «Ты» (голос поддержки)</option>
-            <option value="Для пары / семьи («Мы вместе...»)">Для пары / семьи («Мы вместе...»)</option>
+            <option value="first" data-i18n="pron_first"></option>
+            <option value="you" data-i18n="pron_you"></option>
+            <option value="we" data-i18n="pron_we"></option>
           </select>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- TAB 4: 5 RULES & GUIDE -->
+  <!-- TAB 4: RULES & GUIDE -->
   <div id="tab-guide" class="tab-pane">
     <div class="card">
-      <h2>5 правил сильной формулировки</h2>
-      <div class="rule-pill">
-        <strong>1. Без частицы «НЕ» (только вектор созидания)</strong><br/>
-        <span>Вместо «не болеть и не иметь долгов» → «Я полон сил и свободно управляю своим капиталом».</span>
-      </div>
-      <div class="rule-pill">
-        <strong>2. Киношная конкретика</strong><br/>
-        <span>Описывайте кадр так, чтобы его можно было увидеть: где вы, с кем, что чувствуете.</span>
-      </div>
-      <div class="rule-pill">
-        <strong>3. Свои границы ответственности</strong><br/>
-        <span>Пишите о своих действиях и состоянии, не пытаясь переписать выбор других взрослых людей.</span>
-      </div>
-      <div class="rule-pill">
-        <strong>4. Проверка «Сосуда» (без балласта)</strong><br/>
-        <span>Каждая цель должна служить делу или радости, а не создавать лишнее напряжение.</span>
-      </div>
-      <div class="rule-pill">
-        <strong>5. Связка «Мечта ↔ Здоровье ↔ Ресурс»</strong><br/>
-        <span>Любой большой проект подкрепляйте строкой о здоровье и финансах для его реализации.</span>
-      </div>
+      <h2 data-i18n="rules_title"></h2>
+      <div class="rule-pill"><strong data-i18n="rule1_t"></strong><br/><span data-i18n="rule1_d"></span></div>
+      <div class="rule-pill"><strong data-i18n="rule2_t"></strong><br/><span data-i18n="rule2_d"></span></div>
+      <div class="rule-pill"><strong data-i18n="rule3_t"></strong><br/><span data-i18n="rule3_d"></span></div>
+      <div class="rule-pill"><strong data-i18n="rule4_t"></strong><br/><span data-i18n="rule4_d"></span></div>
+      <div class="rule-pill"><strong data-i18n="rule5_t"></strong><br/><span data-i18n="rule5_d"></span></div>
     </div>
 
     <div class="card">
-      <h2>🗓️ Сверка карты раз в 30 дней</h2>
-      <p>Раз в 30 дней открывайте свою карту 3×3, отмечайте выполненные шаги и обновляйте формулировки — так карта остаётся живым инструментом на весь год.</p>
+      <h2 data-i18n="protocol_title"></h2>
+      <p data-i18n="protocol_p1"></p>
+      <p data-i18n="protocol_p2"></p>
     </div>
 
     <div class="card">
-      <h2>📄 Экспорт и резервная копия</h2>
-      <button type="button" class="btn btn-outline" onclick="exportCard()">📄 Скачать текст всех целей и сценария (.txt)</button>
+      <h2 data-i18n="export_title"></h2>
+      <button type="button" class="btn btn-outline" onclick="exportCard()" data-i18n="btn_export"></button>
     </div>
   </div>
 
@@ -1155,99 +771,60 @@
 
 <!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
-  <button type="button" class="nav-item active" data-tab="dreams" onclick="switchTab('dreams', this)">
+  <button type="button" class="nav-item active" onclick="switchTab('dreams', this)">
     <span class="nav-icon">✨</span>
-    <span>Цели и А1</span>
+    <span data-i18n="nav_goals"></span>
   </button>
-  <button type="button" class="nav-item" data-tab="scenario" onclick="switchTab('scenario', this)">
+  <button type="button" class="nav-item" onclick="switchTab('scenario', this)">
     <span class="nav-icon">🎬</span>
-    <span>Сценарий</span>
+    <span data-i18n="nav_scen"></span>
   </button>
-  <button type="button" class="nav-item" data-tab="song" onclick="switchTab('song', this)">
-    <span class="nav-icon">💎</span>
-    <span>Тарифы</span>
+  <button type="button" class="nav-item" onclick="switchTab('song', this)">
+    <span class="nav-icon">🎵</span>
+    <span data-i18n="nav_song"></span>
   </button>
-  <button type="button" class="nav-item" data-tab="guide" onclick="switchTab('guide', this)">
+  <button type="button" class="nav-item" onclick="switchTab('guide', this)">
     <span class="nav-icon">🧭</span>
-    <span>Правила</span>
+    <span data-i18n="nav_guide"></span>
   </button>
 </nav>
 
-<!-- PAYWALL MODAL (TRIGGERED ON 6TH GOAL AND BEYOND) -->
+<!-- PAYWALL MODAL -->
 <div class="modal-backdrop" id="paywallModal" onclick="if(event.target===this) closePaywall()">
   <div class="modal-sheet">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span style="font-size:12px; font-weight:800; color:var(--gold); text-transform:uppercase;">РАСШИРЕННЫЙ ДОСТУП</span>
+      <span style="font-size:12px; font-weight:800; color:var(--gold); text-transform:uppercase;" data-i18n="pw_label"></span>
       <button type="button" onclick="closePaywall()" style="background:none; border:none; font-size:22px; cursor:pointer;">✕</button>
     </div>
-    <h2 style="font-size:20px; margin-top:4px;">Откройте 100+ целей и карту А1</h2>
-    <p style="font-size:13px;">Вы уже записали 5 главных целей! Выберите формат для продолжения работы без ограничений:</p>
+    <h2 style="font-size:20px; margin-top:4px;" data-i18n="pw_title"></h2>
+    <p style="font-size:13px;" data-i18n="pw_desc"></p>
 
-    <div class="pkg-card featured" style="margin-top:10px;">
-      <span class="pkg-badge">Формат А1</span>
+    <div class="pkg-card" style="margin-top:10px;">
       <div class="pkg-head">
-        <span class="pkg-title">Карта мечты формата А1</span>
-        <span class="pkg-price">1&nbsp;490&nbsp;₽</span>
+        <span class="pkg-title" data-i18n="pkg1_title"></span>
+        <span class="pkg-price" data-i18n="p690"></span>
       </div>
-      <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Сетка 3×3 (9 секторов), 4 стиля макета + полный доступ PRO</div>
-      <button type="button" class="btn btn-gold" onclick="orderPackage('Карта мечты формата А1', 1490)">
-        <span>Заказать карту А1 — <span class="nowrap-price">1&nbsp;490&nbsp;₽</span></span>
+      <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;" data-i18n="pw_pro_desc"></div>
+      <button type="button" class="btn btn-primary" onclick="orderPackage('pkg_pro', 690)">
+        <span data-i18n="pw_pro_btn"></span>
       </button>
     </div>
 
-    <div class="pkg-card">
+    <div class="pkg-card featured">
+      <span class="pkg-badge" data-i18n="pw_combo_badge"></span>
       <div class="pkg-head">
-        <span class="pkg-title">Сценарий жизни PRO</span>
-        <span class="pkg-price">690&nbsp;₽</span>
+        <span class="pkg-title" data-i18n="pkg2_title"></span>
+        <span class="pkg-price"><span class="pkg-old-price" data-i18n="old_price"></span><span data-i18n="p990"></span></span>
       </div>
-      <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">100+ целей с фото, все 7 сфер сценария и экспорт карты</div>
-      <button type="button" class="btn btn-primary" onclick="orderPackage('Сценарий жизни PRO', 690)">
-        <span>Открыть PRO за <span class="nowrap-price">690&nbsp;₽</span></span>
-      </button>
-    </div>
-
-    <div class="pkg-card">
-      <div class="pkg-head">
-        <span class="pkg-title">Полный Сценарий + Личная песня</span>
-        <span class="pkg-price"><span class="pkg-old-price">1&nbsp;189&nbsp;₽</span>990&nbsp;₽</span>
-      </div>
-      <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">PRO (100+ целей и фото) + 2 варианта личной песни по вашим целям</div>
-      <button type="button" class="btn btn-outline" onclick="orderPackage('Полный Сценарий + Песня (Комбо)', 990)">
-        <span>Взять Комбо за <span class="nowrap-price">990&nbsp;₽</span></span>
+      <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;" data-i18n="pw_combo_desc"></div>
+      <button type="button" class="btn btn-gold" onclick="orderPackage('pkg_combo', 990)">
+        <span data-i18n="pw_combo_btn"></span>
       </button>
     </div>
 
     <div style="margin-top:12px; display:flex; gap:8px;">
-      <input type="text" id="promoCodeInput" placeholder="Есть код активации? Введите здесь..." style="font-size:13px; padding:9px 12px;" />
-      <button type="button" class="btn btn-outline btn-sm" style="width:auto;" onclick="activateCode()">ОК</button>
-    </div>
-  </div>
-</div>
-
-<!-- ORDER DISPATCH MODAL (MAX + TELEGRAM + AUTO-COPY) -->
-<div class="modal-backdrop" id="orderModal" onclick="if(event.target===this) closeOrderModal()">
-  <div class="modal-sheet">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span style="font-size:12px; font-weight:800; color:var(--primary); text-transform:uppercase;">ОФОРМЛЕНИЕ ЗАЯВКИ</span>
-      <button type="button" onclick="closeOrderModal()" style="background:none; border:none; font-size:22px; cursor:pointer;">✕</button>
-    </div>
-    <h2 id="orderModalTitle" style="font-size:18px; margin-top:4px;">Заявка готова к отправке</h2>
-    <p style="font-size:13px; margin-bottom:6px;">Выберите мессенджер ниже. Текст заявки уже скопирован — просто вставьте его в чат, если он не подставится сам:</p>
-
-    <div id="copyStatusBadge" class="copy-status">✅ Текст заявки скопирован в буфер обмена!</div>
-
-    <div id="orderPreviewText" class="order-preview-box"></div>
-
-    <div class="input-group">
-      <a id="btnOpenMax" href="https://max.ru/u/f9LHodD0cOK3zR_DBlChR67ifxzT36wkq9wb5m3euPMS7ABNg7AqP45b6II" target="_blank" rel="noopener noreferrer" class="btn btn-max" onclick="copyOrderTextOnly()">
-        💬 Отправить заявку в MAX
-      </a>
-      <a id="btnOpenTg" href="https://t.me/Ilgiz_khusainov" target="_blank" rel="noopener noreferrer" class="btn btn-tg" onclick="copyOrderTextOnly()">
-        ✈️ Отправить заявку в Telegram
-      </a>
-      <button type="button" class="btn btn-outline btn-sm" onclick="copyOrderTextOnly()">
-        📋 Скопировать текст заявки ещё раз
-      </button>
+      <input type="text" id="promoCodeInput" data-i18n-ph="pw_code_ph" style="font-size:13px; padding:9px 12px;" />
+      <button type="button" class="btn btn-outline btn-sm" style="width:auto;" onclick="activateCode()" data-i18n="pw_ok"></button>
     </div>
   </div>
 </div>
@@ -1255,176 +832,386 @@
 <script>
   const FREE_LIMIT = 5;
   const PRO_LIMIT = 200;
+  const ORDER_CONTACT_URL = "https://t.me/Ilgiz_khusainov?text=";
 
-  const MAX_PROFILE_URL = "https://max.ru/u/f9LHodD0cOK3zR_DBlChR67ifxzT36wkq9wb5m3euPMS7ABNg7AqP45b6II";
-  const TG_CONTACT_URL = "https://t.me/Ilgiz_khusainov?text=";
-
-  // 9 sectors arranged in a 3x3 balance wheel with center (#5) at index 4
-  const SECTORS_3X3 = [
-    { id: 'finance', slot: 1, label: '💼 Финансы и дело', short: 'Финансы', slotDesc: 'Верхний левый угол А1 (сектор 1 из 9)', sample: 'Мой доход растёт из экологичных проектов, и я уверенно создаю капитал' },
-    { id: 'health',  slot: 2, label: '🌿 Здоровье и энергия', short: 'Здоровье', slotDesc: 'Верхний центр А1 (сектор 2 из 9)', sample: 'Я полон сил, легко прохожу 10 000 шагов каждый день и сплю крепко' },
-    { id: 'family',  slot: 3, label: '🏡 Семья и отношения', short: 'Семья', slotDesc: 'Верхний правый угол А1 (сектор 3 из 9)', sample: 'В нашей семье царят тепло, поддержка и радость совместных встреч' },
-    { id: 'home',    slot: 4, label: '🏠 Дом и пространство', short: 'Дом', slotDesc: 'Средний левый сектор А1 (сектор 4 из 9)', sample: 'Я живу в светлом, уютном доме с садом и местом для родных и друзей' },
-    { id: 'center',  slot: 5, label: '🧭 Центр: Главная опора', short: 'Центр • Я', slotDesc: 'Центр карты 3×3 (главный образ / фото человека)', sample: 'Я в фокусе своих целей, действую спокойно и уверенно каждый день', isCenter: true },
-    { id: 'travel',  slot: 6, label: '✈️ Путешествия', short: 'Путешествия', slotDesc: 'Средний правый сектор А1 (сектор 6 из 9)', sample: 'Я открываю новые красивые места и наполняюсь яркими впечатлениями' },
-    { id: 'growth',  slot: 7, label: '📚 Развитие и навыки', short: 'Развитие', slotDesc: 'Нижний левый угол А1 (сектор 7 из 9)', sample: 'Я быстро осваиваю новые инструменты и применяю их в жизни и деле' },
-    { id: 'circle',  slot: 8, label: '🤝 Окружение и вклад', short: 'Окружение', slotDesc: 'Нижний центр А1 (сектор 8 из 9)', sample: 'Меня окружают надёжные люди, и мой труд приносит людям пользу' },
-    { id: 'spirit',  slot: 9, label: '🎵 Дух и личный настрой', short: 'Настрой', slotDesc: 'Нижний правый угол А1 (сектор 9 из 9)', sample: 'Я начинаю день в ясном состоянии и слушаю свою личную песню-настрой' }
-  ];
-
-  const POSTER_STYLES = {
-    minimal: 'Минимализм',
-    moodboard: 'Мудборд',
-    grid: 'Сеточный 3×3',
-    center: 'Центральный образ'
+  const OLD_CAT = {
+    'Здоровье и энергия': 'health',
+    'Финансы и дело': 'finance',
+    'Семья и близкие': 'family',
+    'Развитие и навыки': 'growth',
+    'Путешествия': 'travel',
+    'Дом и вещи': 'home'
   };
 
-  let state = JSON.parse(localStorage.getItem('arch_state_v5_7') || 'null') || {
+  let state = JSON.parse(localStorage.getItem('arch_state_v5') || 'null') || {
     isPro: false,
     userName: '',
-    centerPhoto: null,
-    posterStyle: 'minimal',
-    nextCheckDate: '',
     dreams: [],
     scenario: {}
   };
+  state.dreams = state.dreams || [];
+  state.scenario = state.scenario || {};
+  state.dreams.forEach(d => { if (OLD_CAT[d.cat]) d.cat = OLD_CAT[d.cat]; });
 
+  let lang = localStorage.getItem('arch_lang') === 'en' ? 'en' : 'ru';
   let pendingPhotoDataUrl = null;
   let editingDreamId = null;
   let rewriteIndex = 0;
-  let currentOrderMessage = '';
 
-  const spheres = [
-    { id: 'meaning', ru: '1. Смыслы и внутренний стержень', ph: 'Я живу в согласии со своими ценностями, каждый день нахожу время для тишины и благодарности...' },
-    { id: 'family', ru: '2. Семья и отношения', ph: 'В нашем доме царит взаимное уважение, мы поддерживаем друг друга и вместе путешествуем...' },
-    { id: 'children', ru: '3. Дети и наследие', ph: 'Я — пример для своих детей, мы общаемся тепло и открыто...' },
-    { id: 'society', ru: '4. Окружение и польза людям', ph: 'Меня окружают надежные, созидательные люди, мой труд приносит реальную пользу...' },
-    { id: 'skills', ru: '5. Знания и мастерство', ph: 'Я свободно владею новыми технологиями, изучаю языки и постоянно расту в профессии...' },
-    { id: 'health', ru: '6. Здоровье и энергия (ресурс)', ph: 'У меня ясный ум, легкое тело, я полон сил для всех своих проектов и путешествий...' },
-    { id: 'finance', ru: '7. Финансы и материальный мир', ph: 'Мой доход стабильно растет из экологичных источников, у меня уютный дом и свобода выбора...' }
-  ];
+  const spheres = ['meaning', 'family', 'children', 'society', 'skills', 'health', 'finance'].map(id => ({ id }));
+
+  const STR = {
+    page_title: { ru: 'Мои Цели и Мечты — Сценарий жизни и Личная песня', en: 'My Goals and Dreams — Life Scenario and Personal Song' },
+    brand: { ru: 'Мои Цели и Мечты', en: 'My Goals and Dreams' },
+    hero_title: { ru: 'Превратите мечту в ясный кадр реальности', en: 'Turn a dream into a clear picture of reality' },
+    hero_sub: { ru: 'Запишите цель в настоящем времени, прикрепите образ и сделайте первый шаг уже на этой неделе.', en: 'Write your goal in the present tense, attach a picture and take the first step this week.' },
+
+    goals_heading: { ru: 'Мои цели и мечты', en: 'My goals and dreams' },
+    lbl_category: { ru: 'Сфера жизни', en: 'Life area' },
+    lbl_deadline: { ru: 'Срок (дата)', en: 'Deadline (date)' },
+    ph_goal: { ru: 'Напишите мечту или цель (например: купить дом у леса)...', en: 'Write a dream or goal (for example: buy a house by the forest)...' },
+    ph_step: { ru: 'Первый шаг на ближайшие 7 дней...', en: 'First step for the next 7 days...' },
+    photo_label: { ru: '🖼️ Добавить фото или картинку мечты', en: '🖼️ Add a photo or picture of your dream' },
+    photo_plus: { ru: '+ Выбрать', en: '+ Choose' },
+    photo_ready: { ru: 'Фото готово к сохранению', en: 'Photo ready to save' },
+    btn_improve: { ru: '✨ Улучшить', en: '✨ Improve' },
+    btn_add_goal: { ru: '+ Добавить цель', en: '+ Add goal' },
+    btn_save_goal: { ru: '💾 Сохранить цель', en: '💾 Save goal' },
+    btn_cancel: { ru: 'Отмена', en: 'Cancel' },
+    empty_list: { ru: '✨ Ваш список пока пуст. Запишите свою первую цель выше и прикрепите её фото!', en: '✨ Your list is empty. Write your first goal above and attach a photo!' },
+    count_free: { ru: 'В списке: {n}', en: 'In list: {n}' },
+    count_pro: { ru: '{n} / 100+', en: '{n} / 100+' },
+    due: { ru: '📅 до {d}', en: '📅 by {d}' },
+    tip_edit: { ru: 'Редактировать', en: 'Edit' },
+    tip_done: { ru: 'Выполнено', en: 'Done' },
+    tip_del: { ru: 'Удалить', en: 'Delete' },
+    photo_alt: { ru: 'Фото цели', en: 'Goal photo' },
+
+    cat_health: { ru: '🌿 Здоровье', en: '🌿 Health' },
+    cat_finance: { ru: '💼 Финансы', en: '💼 Finances' },
+    cat_family: { ru: '🏡 Семья', en: '🏡 Family' },
+    cat_growth: { ru: '📚 Развитие', en: '📚 Growth' },
+    cat_travel: { ru: '✈️ Путешествия', en: '✈️ Travel' },
+    cat_home: { ru: '🏠 Дом и мечты', en: '🏠 Home and dreams' },
+    catname_health: { ru: 'Здоровье и энергия', en: 'Health and energy' },
+    catname_finance: { ru: 'Финансы и дело', en: 'Finances and business' },
+    catname_family: { ru: 'Семья и близкие', en: 'Family and loved ones' },
+    catname_growth: { ru: 'Развитие и навыки', en: 'Growth and skills' },
+    catname_travel: { ru: 'Путешествия', en: 'Travel' },
+    catname_home: { ru: 'Дом и вещи', en: 'Home and things' },
+
+    fb_empty: { ru: '✏️ Сначала напишите текст цели или нажмите «✨ Улучшить».', en: '✏️ First write the goal, or tap “✨ Improve”.' },
+    fb_neg: { ru: '⚠️ Найдено отрицание («{w}»). Нажмите «✨ Улучшить» или перепишите в позитиве.', en: '⚠️ Negative word found (“{w}”). Tap “✨ Improve” or rewrite it in the positive.' },
+    fb_short: { ru: '💡 Добавьте деталей: как выглядит этот кадр в жизни?', en: '💡 Add details: what does this scene look like in your life?' },
+    fb_good: { ru: '✅ Отличная формулировка: позитивно и конкретно!', en: '✅ Great wording: positive and specific!' },
+    alert_limit_pro: { ru: 'Достигнут лимит 200 целей!', en: 'The limit of 200 goals has been reached!' },
+    alert_storage: { ru: 'Память браузера заполнена. Удалите лишние фото или выгрузите текстовый файл.', en: 'Browser storage is full. Delete some photos or export a text file.' },
+
+    scen_title: { ru: 'Сценарий жизни по 7 сферам', en: 'Life scenario across 7 areas' },
+    scen_desc: { ru: 'Опишите каждую сферу как готовый кадр из фильма о вашей жизни. Без частицы «не» и в настоящем времени.', en: 'Describe each area as a ready-made frame from a film about your life. Without negatives and in the present tense.' },
+    ph_name: { ru: 'Ваше имя (например: Ильгиз и Гульнур)...', en: 'Your name (for example: Alex and Maria)...' },
+    btn_save_scen: { ru: '💾 Сохранить Сценарий', en: '💾 Save scenario' },
+    alert_scen_saved: { ru: '✅ Сценарий сохранён!', en: '✅ Scenario saved!' },
+    sph_meaning: { ru: '1. Смыслы и внутренний стержень', en: '1. Meaning and inner core' },
+    sph_family: { ru: '2. Семья и отношения', en: '2. Family and relationships' },
+    sph_children: { ru: '3. Дети и наследие', en: '3. Children and legacy' },
+    sph_society: { ru: '4. Окружение и польза людям', en: '4. Circle and service to people' },
+    sph_skills: { ru: '5. Знания и мастерство', en: '5. Knowledge and mastery' },
+    sph_health: { ru: '6. Здоровье и энергия (ресурс)', en: '6. Health and energy (resource)' },
+    sph_finance: { ru: '7. Финансы и материальный мир', en: '7. Finances and the material world' },
+    ph_meaning: { ru: 'Я живу в согласии со своими ценностями, каждый день нахожу время для тишины и благодарности...', en: 'I live in line with my values and find time every day for stillness and gratitude...' },
+    ph_family: { ru: 'В нашем доме царит взаимное уважение, мы поддерживаем друг друга и вместе путешествуем...', en: 'Mutual respect fills our home, we support each other and travel together...' },
+    ph_children: { ru: 'Я — пример для своих детей, мы общаемся тепло и открыто...', en: 'I am an example for my children, we talk warmly and openly...' },
+    ph_society: { ru: 'Меня окружают надёжные, созидательные люди, мой труд приносит реальную пользу...', en: 'I am surrounded by reliable, creative people, and my work brings real value...' },
+    ph_skills: { ru: 'Я свободно владею новыми технологиями, изучаю языки и постоянно расту в профессии...', en: 'I use new technologies with ease, learn languages and keep growing in my profession...' },
+    ph_health: { ru: 'У меня ясный ум, лёгкое тело, я полон сил для всех своих проектов и путешествий...', en: 'I have a clear mind and a light body, and I have energy for all my projects and travels...' },
+    ph_finance: { ru: 'Мой доход стабильно растёт из экологичных источников, у меня уютный дом и свобода выбора...', en: 'My income grows steadily from ethical sources, I have a cozy home and freedom of choice...' },
+
+    tariff_title: { ru: '💎 Тарифы и личная песня-настрой', en: '💎 Plans and personal mood song' },
+    tariff_desc: { ru: 'Сначала соберите свой <strong>Сценарий жизни</strong> и список целей, а затем усильте его <strong>личной песней-настроем</strong> (2 варианта трека MP3) для ежедневного пропевания.', en: 'First build your <strong>Life Scenario</strong> and goal list, then strengthen it with a <strong>personal mood song</strong> (2 MP3 versions) to sing along to every day.' },
+    p690: { ru: '{p:690}', en: '{p:690}' },
+    p990: { ru: '{p:990}', en: '{p:990}' },
+    p499: { ru: '{p:499}', en: '{p:499}' },
+    old_price: { ru: '{p:1189}', en: '{p:1189}' },
+    pkg1_badge: { ru: 'Шаг 1 • Основа', en: 'Step 1 • Foundation' },
+    pkg1_title: { ru: '1. Сценарий жизни PRO', en: '1. Life Scenario PRO' },
+    pkg1_li1: { ru: 'Более 100 целей и мечтаний с прикреплением фото', en: 'More than 100 goals and dreams, with photos attached' },
+    pkg1_li2: { ru: 'Полный конструктор Сценария по всем 7 сферам жизни', en: 'Full Scenario builder across all 7 life areas' },
+    pkg1_li3: { ru: 'Умный редактор формулировок без «НЕ» и выгрузка текста', en: 'Smart wording editor without negatives, and text export' },
+    pkg1_btn: { ru: 'Оформить «Сценарий PRO» — {p:690}', en: 'Get “Scenario PRO” — {p:690}' },
+    pkg2_badge: { ru: 'Шаг 2 • Выгодный комбо-пакет', en: 'Step 2 • Best-value combo' },
+    pkg2_title: { ru: '2. Полный Сценарий + Песня', en: '2. Full Scenario + Song' },
+    pkg2_li1: { ru: 'Полный безлимитный доступ к <strong>«Сценарий жизни PRO»</strong> (100+ целей и фото)', en: 'Full unlimited access to <strong>“Life Scenario PRO”</strong> (100+ goals and photos)' },
+    pkg2_li2: { ru: '<strong>Личная мотивирующая песня (2 варианта трека MP3)</strong> по вашим целям и сценарию', en: '<strong>Personal motivating song (2 MP3 versions)</strong> based on your goals and scenario' },
+    pkg2_li3: { ru: 'Максимальный эффект: письменный сценарий + ежедневный музыкальный якорь', en: 'Maximum effect: a written scenario plus a daily musical anchor' },
+    pkg2_btn: { ru: 'Выбрать Комбо — {p:990}', en: 'Choose Combo — {p:990}' },
+    pkg3_title: { ru: '3. Личная песня-настрой', en: '3. Personal mood song' },
+    pkg3_li1: { ru: 'Авторский текст песни на основе ваших целей и сценария', en: 'Original song lyrics based on your goals and scenario' },
+    pkg3_li2: { ru: '<strong>Сразу 2 готовых музыкальных трека (MP3)</strong> на выбор', en: '<strong>2 ready-made music tracks (MP3)</strong> to choose from' },
+    pkg3_li3: { ru: 'Учитываем настроение и обращение в тексте', en: 'We take the mood and the form of address into account' },
+    pkg3_note: { ru: 'Песня создаётся по вашим реальным целям и сценарию — заполните бриф ниже, чтобы мы попали точно в ваши смыслы.', en: 'The song is made from your real goals and scenario. Fill in the brief below so we hit your exact meaning.' },
+    pkg3_btn: { ru: 'Заказать песню по сценарию — {p:499}', en: 'Order a song from your scenario — {p:499}' },
+    brief_title: { ru: '🎵 Бриф для создания вашей песни', en: '🎵 Brief for your song' },
+    brief_q1: { ru: '1. Какие 2–3 главные цели из вашего сценария должны прозвучать в песне?', en: '1. Which 2–3 main goals from your scenario should be heard in the song?' },
+    ph_brief_goals: { ru: 'Например: крепкая семья, свой дом, здоровье и энергия, финансовая свобода...', en: 'For example: a strong family, my own home, health and energy, financial freedom...' },
+    brief_q2: { ru: '2. Настроение трека', en: '2. Track mood' },
+    brief_q3: { ru: '3. Обращение в тексте', en: '3. Form of address' },
+    mood_bright: { ru: '🔥 Бодрый и заряжающий', en: '🔥 Upbeat and energizing' },
+    mood_warm: { ru: '🌿 Душевный и тёплый', en: '🌿 Warm and heartfelt' },
+    mood_grand: { ru: '👑 Торжественный и масштабный', en: '👑 Grand and majestic' },
+    pron_first: { ru: 'От первого лица («Я иду, я создаю...»)', en: 'First person (“I go, I create...”)' },
+    pron_you: { ru: 'На «Ты» (голос поддержки)', en: 'Second person (a supportive voice)' },
+    pron_we: { ru: 'Для пары / семьи («Мы вместе...»)', en: 'For a couple or family (“We together...”)' },
+
+    nav_goals: { ru: 'Цели', en: 'Goals' },
+    nav_scen: { ru: 'Сценарий', en: 'Scenario' },
+    nav_song: { ru: 'PRO и Песня', en: 'PRO and Song' },
+    nav_guide: { ru: 'Правила', en: 'Rules' },
+
+    rules_title: { ru: '5 правил сильной формулировки', en: '5 rules for strong wording' },
+    rule1_t: { ru: '1. Без частицы «НЕ» (только вектор созидания)', en: '1. No negatives (only the direction of creation)' },
+    rule1_d: { ru: 'Вместо «не болеть и не иметь долгов» → «Я полон сил и свободно управляю своим капиталом».', en: 'Instead of “not being sick and having no debts”, write “I am full of energy and I freely manage my money.”' },
+    rule2_t: { ru: '2. Киношная конкретика', en: '2. Cinematic detail' },
+    rule2_d: { ru: 'Описывайте кадр так, чтобы его можно было увидеть: где вы, с кем, что чувствуете.', en: 'Describe the scene so it can be seen: where you are, who is with you, what you feel.' },
+    rule3_t: { ru: '3. Свои границы ответственности', en: '3. Your own boundaries of responsibility' },
+    rule3_d: { ru: 'Пишите о своих действиях и состоянии, не пытаясь переписать выбор других взрослых людей.', en: 'Write about your own actions and state, without trying to rewrite the choices of other adults.' },
+    rule4_t: { ru: '4. Проверка «Сосуда» (без балласта)', en: '4. The “vessel” check (no dead weight)' },
+    rule4_d: { ru: 'Каждая цель должна служить делу или радости, а не создавать лишнее напряжение.', en: 'Every goal should serve a purpose or bring joy, not create extra strain.' },
+    rule5_t: { ru: '5. Связка «Мечта ↔ Здоровье ↔ Ресурс»', en: '5. The link “Dream ↔ Health ↔ Resources”' },
+    rule5_d: { ru: 'Любой большой проект подкрепляйте строкой о здоровье и финансах для его реализации.', en: 'Back up every big project with a line about the health and money it needs.' },
+    protocol_title: { ru: '🧭 Антикризисный протокол (если сбился план)', en: '🧭 Recovery protocol (if the plan slipped)' },
+    protocol_p1: { ru: 'Сбой графика — это не провал, а «объездная дорога» в навигаторе. Не бросайте цель, а ответьте на 3 вопроса:', en: 'A missed schedule is not a failure but a detour on the map. Don’t drop the goal, answer 3 questions:' },
+    protocol_p2: { ru: '1. Куда ушла энергия в последние дни?<br/>2. Какое из 5 правил было нарушено в формулировке?<br/>3. Какой самый маленький шаг я сделаю сегодня за 15 минут?', en: '1. Where did my energy go in the last few days?<br/>2. Which of the 5 rules was broken in the wording?<br/>3. What is the smallest step I will take today, in 15 minutes?' },
+    export_title: { ru: '📄 Экспорт и резервная копия', en: '📄 Export and backup' },
+    btn_export: { ru: '📄 Скачать текст всех целей и сценария (.txt)', en: '📄 Download all goals and the scenario as text (.txt)' },
+    exp_head: { ru: '=== МОИ ЦЕЛИ И МЕЧТЫ • СЦЕНАРИЙ ЖИЗНИ ===', en: '=== MY GOALS AND DREAMS • LIFE SCENARIO ===' },
+    exp_author: { ru: 'Автор: {name}', en: 'Author: {name}' },
+    exp_by: { ru: ', до {d}', en: ', by {d}' },
+    exp_step: { ru: '-> Первый шаг: {s}', en: '-> First step: {s}' },
+    exp_scen: { ru: '--- СЦЕНАРИЙ ПО 7 СФЕРАМ ---', en: '--- SCENARIO ACROSS 7 AREAS ---' },
+
+    pw_label: { ru: 'Расширенный доступ навсегда', en: 'Extended access for good' },
+    pw_title: { ru: 'Откройте 100+ целей и Сценарий жизни', en: 'Unlock 100+ goals and the Life Scenario' },
+    pw_desc: { ru: 'Вы уже записали 5 главных целей! Чтобы добавить 6-ю цель и составить полный список на 100+ мечтаний с фото, выберите свой вариант:', en: 'You have already written 5 main goals! To add a 6th goal and build a full list of 100+ dreams with photos, choose an option:' },
+    pw_pro_desc: { ru: '100+ целей с фото, все 7 сфер сценария и выгрузка текста', en: '100+ goals with photos, all 7 areas of the scenario and text export' },
+    pw_pro_btn: { ru: 'Открыть PRO за {p:690}', en: 'Unlock PRO for {p:690}' },
+    pw_combo_badge: { ru: 'Комбо со скидкой', en: 'Combo discount' },
+    pw_combo_desc: { ru: 'Весь функционал PRO (100+ целей и фото) + 2 варианта личной песни по вашим целям', en: 'All PRO features (100+ goals and photos) + 2 versions of a personal song based on your goals' },
+    pw_combo_btn: { ru: 'Взять Комбо за {p:990}', en: 'Get the Combo for {p:990}' },
+    pw_code_ph: { ru: 'Есть код активации? Введите здесь...', en: 'Have an activation code? Enter it here...' },
+    pw_ok: { ru: 'ОК', en: 'OK' },
+
+    alert_pro_on: { ru: '🎉 Доступ открыт! Теперь вы можете добавлять более 100 целей и фото без ограничений.', en: '🎉 Access unlocked! You can now add more than 100 goals and photos without limits.' },
+    alert_bad_code: { ru: 'Неверный код. После оплаты пакета введите полученный код активации.', en: 'Invalid code. After paying for a plan, enter the activation code you received.' },
+
+    msg_hello: { ru: 'Здравствуйте! Хочу оформить пакет из приложения «Мои Цели и Мечты».', en: 'Hello! I would like to order a plan from the “My Goals and Dreams” app.' },
+    msg_pkg: { ru: 'Пакет: {name} ({price})', en: 'Plan: {name} ({price})' },
+    msg_name: { ru: 'Имя: {name}', en: 'Name: {name}' },
+    msg_count: { ru: 'Целей в списке: {n}', en: 'Goals in list: {n}' },
+    msg_brief: { ru: 'Бриф на песню:', en: 'Song brief:' },
+    msg_b_goals: { ru: '• Цели: {v}', en: '• Goals: {v}' },
+    msg_b_mood: { ru: '• Настроение: {v}', en: '• Mood: {v}' },
+    msg_b_pron: { ru: '• Обращение: {v}', en: '• Address: {v}' },
+    msg_client: { ru: 'Клиент', en: 'Client' },
+    pkg_pro: { ru: 'Сценарий жизни PRO', en: 'Life Scenario PRO' },
+    pkg_combo: { ru: 'Полный Сценарий + Песня (Комбо)', en: 'Full Scenario + Song (Combo)' },
+    pkg_song: { ru: 'Личная песня-настрой (2 варианта)', en: 'Personal mood song (2 versions)' }
+  };
+
+  const RW = {
+    ru: {
+      negWords: [' не ', ' нет ', ' ни ', ' без '],
+      lead: /^(я\s+)?(очень\s+)?(хочу|мечтаю|желаю|планирую|надо|было бы здорово)\s+/i,
+      replacements: [
+        [/не болеть/gi, 'быть полным здоровья и жизненной энергии'],
+        [/не иметь долгов/gi, 'жить без финансовых обязательств и свободно управлять капиталом'],
+        [/закрыть долги/gi, 'полностью освободиться от кредитов и создать финансовую подушку'],
+        [/не бояться/gi, 'действовать смело, спокойно и уверенно'],
+        [/не работать на дядю/gi, 'управлять собственным прибыльным проектом'],
+        [/не ссориться/gi, 'строить тёплый и уважительный диалог'],
+        [/не толстеть/gi, 'сохранять стройность, лёгкость и отличную форму']
+      ],
+      infinitives: [
+        [/^купить\s+/i, 'Я приобретаю в собственность '],
+        [/^построить\s+/i, 'Я возвожу и обустраиваю '],
+        [/^заработать\s+/i, 'Мой доход достигает уровня, где я получаю '],
+        [/^поехать\s+/i, 'Я отправляюсь в незабываемое путешествие — '],
+        [/^съездить\s+/i, 'Я с радостью посещаю '],
+        [/^выучить\s+/i, 'Я свободно владею и применяю '],
+        [/^создать\s+/i, 'Я запускаю и успешно развиваю '],
+        [/^открыть\s+/i, 'Я открываю и развиваю '],
+        [/^найти\s+/i, 'В мою жизнь приходит '],
+        [/^похудеть\s+/i, 'Я прихожу в отличную физическую форму и лёгкость ']
+      ],
+      frames: [
+        b => `Я в реальности проживаю этот кадр: ${b}, и это приносит мне радость и энергию`,
+        b => `В моей жизни уверенно реализовано: ${b} — с чётким планом и удовольствием`,
+        b => `Мой осознанный выбор и результат: ${b}`
+      ],
+      samples: {
+        health: ['Я легко пробегаю 5 км по утрам, чувствую бодрость и ясность ума весь день', 'Моё тело сильное и выносливое, я сплю 8 часов и просыпаюсь полным энергии'],
+        finance: ['Мой ежемесячный доход стабильно растёт из экологичных проектов, у меня сформирован резерв', 'Я развиваю прибыльное дело, которое приносит пользу людям и финансовую свободу моей семье'],
+        family: ['В нашей семье царят тепло, взаимное уважение и поддержка, мы регулярно проводим время вместе', 'Я создаю гармоничные отношения, где каждый чувствует заботу, доверие и радость общения'],
+        growth: ['Я свободно владею современными цифровыми инструментами и применяю новые знания на практике', 'Я уверенно выступаю перед аудиторией и передаю свой опыт сотням благодарных учеников'],
+        travel: ['Я путешествую всей семьёй по новым красивым местам и наполняюсь яркими впечатлениями', 'Этой осенью я открываю для себя новую страну, наслаждаясь культурой, природой и свободой'],
+        home: ['Я живу в светлом просторном доме с уютной террасой, где собираются мои родные и друзья', 'Я управляю надёжным комфортным автомобилем, который дарит свободу передвижения всей семье']
+      },
+      steps: {
+        health: 'Выделить 20 минут завтра утром на зарядку или прогулку и записать режим сна',
+        finance: 'Составить расчёт финансовой цели и выделить 1 час на ключевое действие по доходу',
+        family: 'Организовать тёплый семейный вечер без телефонов и обсудить общие планы',
+        growth: 'Выбрать курс или книгу по теме и пройти первый практический урок на этой неделе',
+        travel: 'Выписать маршрут, бюджет поездки и сохранить 3 фото места мечты',
+        home: 'Определить точные параметры, бюджет и сделать первый просмотр или расчёт',
+        default: 'Записать 3 конкретных действия на ближайшие 7 дней'
+      }
+    },
+    en: {
+      negWords: [' not ', ' no ', ' never ', ' without ', ' nothing ', ' nobody ', " don't ", " can't ", " won't "],
+      lead: /^(i\s+)?(really\s+|very\s+)?(want to|want|dream of|plan to|would like to|wish to|hope to)\s+/i,
+      replacements: [
+        [/\bnot be sick\b/gi, 'be full of health and vitality'],
+        [/\bhave no debts\b/gi, 'live free of financial obligations and freely manage my money'],
+        [/\bclose debts\b|\bpay off debts\b/gi, 'become completely free of loans and build a financial cushion'],
+        [/\bnot be afraid\b/gi, 'act boldly, calmly and confidently'],
+        [/\bnot work for (a|the) boss\b/gi, 'run my own profitable project'],
+        [/\bnot fight\b/gi, 'have a warm and respectful dialogue'],
+        [/\bnot gain weight\b/gi, 'keep a slim, light and healthy shape']
+      ],
+      infinitives: [
+        [/^buy\s+/i, 'I own '],
+        [/^build\s+/i, 'I build and furnish '],
+        [/^earn\s+/i, 'My income reaches a level where I receive '],
+        [/^travel\s+(to\s+)?/i, 'I set off on an unforgettable trip to '],
+        [/^visit\s+/i, 'I joyfully visit '],
+        [/^learn\s+/i, 'I speak fluently and apply '],
+        [/^create\s+/i, 'I launch and successfully grow '],
+        [/^open\s+/i, 'I open and develop '],
+        [/^find\s+/i, 'Into my life comes '],
+        [/^lose weight\s*/i, 'I am in excellent physical shape and feel light ']
+      ],
+      frames: [
+        b => `I live this scene in reality: ${b}, and it brings me joy and energy`,
+        b => `In my life it is confidently achieved: ${b}, with a clear plan and pleasure`,
+        b => `My conscious choice and result: ${b}`
+      ],
+      samples: {
+        health: ['I run 5 km every morning and feel alert and clear-minded all day', 'My body is strong and enduring; I sleep 8 hours and wake up full of energy'],
+        finance: ['My monthly income grows steadily from ethical projects, and I have a solid savings reserve', 'I build a profitable business that serves people and gives my family financial freedom'],
+        family: ['Our home is full of warmth, mutual respect and support, and we spend time together regularly', 'I build harmonious relationships where everyone feels care, trust and the joy of connection'],
+        growth: ['I use modern digital tools with confidence and apply new knowledge in practice', 'I speak in front of an audience with confidence and share my experience with hundreds of grateful students'],
+        travel: ['I travel with my family to new beautiful places and feel full of vivid impressions', 'This autumn I discover a new country, enjoying its culture, nature and freedom'],
+        home: ['I live in a bright, spacious home with a cozy terrace where my family and friends gather', 'I drive a reliable, comfortable car that gives my whole family freedom of movement']
+      },
+      steps: {
+        health: 'Set aside 20 minutes tomorrow morning for exercise or a walk, and write down your sleep routine',
+        finance: 'Work out the numbers for your money goal and set aside 1 hour for the key income action',
+        family: 'Plan a warm family evening without phones and talk through your shared plans',
+        growth: 'Choose a course or book on the topic and complete the first practical lesson this week',
+        travel: 'Write down the route and the trip budget, and save 3 photos of your dream place',
+        home: 'Define the exact requirements and budget, and book the first viewing or calculation',
+        default: 'Write down 3 specific actions for the next 7 days'
+      }
+    }
+  };
+
+  function fmtPrice(n) {
+    const digits = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'en' ? ',' : '\u00a0');
+    return lang === 'en' ? digits + ' RUB' : digits + '\u00a0₽';
+  }
+
+  function t(key, vars) {
+    const entry = STR[key];
+    let s = entry ? (entry[lang] || entry.ru) : key;
+    s = s.replace(/\{p:(\d+)\}/g, (m, n) => fmtPrice(+n));
+    if (vars) {
+      Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(vars[k]); });
+    }
+    return s;
+  }
+
+  function rw() { return RW[lang]; }
+
+  function catName(id) {
+    const key = 'catname_' + id;
+    return STR[key] ? t(key) : id;
+  }
 
   function saveState() {
     try {
-      localStorage.setItem('arch_state_v5_7', JSON.stringify(state));
+      localStorage.setItem('arch_state_v5', JSON.stringify(state));
     } catch (e) {
-      alert('Память браузера заполнена. Удалите лишние фото или выгрузите текстовую карту.');
+      alert(t('alert_storage'));
     }
+  }
+
+  function toggleLang() {
+    collectUnsaved();
+    lang = lang === 'ru' ? 'en' : 'ru';
+    localStorage.setItem('arch_lang', lang);
+    applyLang();
+  }
+
+  function collectUnsaved() {
+    const nameEl = document.getElementById('userNameInput');
+    if (nameEl) state.userName = nameEl.value.trim();
+    spheres.forEach(s => {
+      const el = document.getElementById('scen_' + s.id);
+      if (el) state.scenario[s.id] = el.value;
+    });
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.title = t('page_title');
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+    document.getElementById('langBtn').textContent = lang === 'ru' ? 'EN' : 'RU';
+    document.getElementById('submitDreamBtn').textContent = editingDreamId !== null ? t('btn_save_goal') : t('btn_add_goal');
+    renderAll();
   }
 
   function switchTab(tabId, btn) {
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
     document.getElementById('tab-' + tabId).classList.add('active');
-    if (btn) btn.classList.add('active');
+    btn.classList.add('active');
     if (tabId === 'song') {
       prefillSongBrief();
     }
-  }
-
-  function switchTabByName(tabId) {
-    const btn = document.querySelector(`.nav-item[data-tab="${tabId}"]`);
-    switchTab(tabId, btn);
-  }
-
-  function focusDreamComposer() {
-    document.getElementById('dreamComposerCard').scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => document.getElementById('dreamInput').focus(), 250);
-  }
-
-  function loadDemoDreams() {
-    if (state.dreams.length > 0 && !confirm('Добавить пример целей к вашему списку?')) return;
-    const demoItems = [
-      { sectorId: 'center', text: 'Я живу в ясном фокусе своих целей и каждый день делаю шаги к мечте', step: 'Выписать 3 главных приоритета на ближайшие 7 дней', deadline: '2027-06-01' },
-      { sectorId: 'finance', text: 'Мой ежемесячный доход стабильно растёт до 500 000 рублей из честных проектов', step: 'Провести 3 встречи/переговора по ключевому направлению на этой неделе', deadline: '2027-12-20' },
-      { sectorId: 'health', text: 'Я полон энергии, легко прохожу 10 000 шагов каждый день и сплю по 8 часов', step: 'Пройти прогулку 40 минут сегодня вечером', deadline: '2027-03-01' },
-      { sectorId: 'family', text: 'В нашей семье царят тепло, взаимопонимание и регулярные совместные поездки', step: 'Устроить тёплый семейный ужин без телефонов на этой неделе', deadline: '2027-05-01' }
-    ];
-    demoItems.forEach((item, i) => {
-      if (!state.isPro && state.dreams.length >= FREE_LIMIT) return;
-      state.dreams.push({
-        id: Date.now() + i,
-        sectorId: item.sectorId,
-        text: item.text,
-        step: item.step,
-        deadline: item.deadline,
-        photo: null,
-        done: false
-      });
-    });
-    saveState();
-    renderAll();
-  }
-
-  function toggleFormulaHint() {
-    document.getElementById('formulaHintBox').classList.toggle('open');
-  }
-
-  function getSectorObj(sectorId) {
-    return SECTORS_3X3.find(s => s.id === sectorId) || SECTORS_3X3[4];
-  }
-
-  function onSectorChange() {
-    const secId = document.getElementById('dreamCategory').value;
-    const sec = getSectorObj(secId);
-    document.getElementById('a1PlacementText').textContent = `Место на А1: ${sec.slotDesc}`;
-    document.getElementById('a1SectorBadge').textContent = `${sec.short} • #${sec.slot}`;
-    renderWheel9();
-  }
-
-  function selectSectorFromWheel(sectorId) {
-    document.getElementById('dreamCategory').value = sectorId;
-    onSectorChange();
-    document.getElementById('dreamComposerCard').scrollIntoView({ behavior: 'smooth' });
   }
 
   function triggerPhotoUpload() {
     document.getElementById('dreamPhotoFile').click();
   }
 
-  function resizeImageFile(file, maxSize, callback) {
+  function handlePhotoSelected(event) {
+    const file = event.target.files[0];
+    if (!file) return;
     const reader = new FileReader();
     reader.onload = function(e) {
       const img = new Image();
       img.onload = function() {
         const canvas = document.createElement('canvas');
+        const MAX_SIZE = 340;
         let w = img.width;
         let h = img.height;
         if (w > h) {
-          if (w > maxSize) { h *= maxSize / w; w = maxSize; }
+          if (w > MAX_SIZE) { h *= MAX_SIZE / w; w = MAX_SIZE; }
         } else {
-          if (h > maxSize) { w *= maxSize / h; h = maxSize; }
+          if (h > MAX_SIZE) { w *= MAX_SIZE / h; h = MAX_SIZE; }
         }
         canvas.width = w;
         canvas.height = h;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, w, h);
-        callback(canvas.toDataURL('image/jpeg', 0.75));
+        pendingPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.75);
+        document.getElementById('photoPreviewImg').src = pendingPhotoDataUrl;
+        document.getElementById('photoPreviewBox').style.display = 'flex';
       };
       img.src = e.target.result;
     };
     reader.readAsDataURL(file);
-  }
-
-  function handlePhotoSelected(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    resizeImageFile(file, 340, (dataUrl) => {
-      pendingPhotoDataUrl = dataUrl;
-      document.getElementById('photoPreviewImg').src = pendingPhotoDataUrl;
-      document.getElementById('photoPreviewBox').style.display = 'flex';
-    });
-  }
-
-  function handleCenterPortrait(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    resizeImageFile(file, 260, (dataUrl) => {
-      state.centerPhoto = dataUrl;
-      saveState();
-      renderWheel9();
-      renderPosterPreview();
-    });
   }
 
   function clearSelectedPhoto() {
@@ -1435,8 +1222,7 @@
 
   function checkNegation(text) {
     const lower = ' ' + text.toLowerCase().replace(/[.,!?;:()«»"]/g, ' ') + ' ';
-    const badWords = [' не ', ' нет ', ' ни ', ' без '];
-    for (let w of badWords) {
+    for (const w of rw().negWords) {
       if (lower.includes(w)) return w.trim();
     }
     return null;
@@ -1453,70 +1239,47 @@
     const neg = checkNegation(val);
     if (neg) {
       fb.className = 'alert warn';
-      fb.textContent = `⚠️ Найдено отрицание («${neg}»). Нажмите «✨ Улучшить» или перепишите в позитиве.`;
+      fb.textContent = t('fb_neg', { w: neg });
     } else if (val.length < 15) {
       fb.className = 'alert warn';
-      fb.textContent = '💡 Добавьте деталей: как выглядит этот кадр в настоящем времени?';
+      fb.textContent = t('fb_short');
     } else {
       fb.className = 'alert ok';
-      fb.textContent = '✅ Отличная формулировка: позитивно и конкретно!';
+      fb.textContent = t('fb_good');
     }
   }
 
   function smartRewriteDream() {
+    const R = rw();
     const inp = document.getElementById('dreamInput');
     const stepInp = document.getElementById('dreamStepInput');
-    const secId = document.getElementById('dreamCategory').value;
-    const sec = getSectorObj(secId);
-    let raw = inp.value.trim();
+    const cat = document.getElementById('dreamCategory').value;
+    const raw = inp.value.trim();
 
     if (!raw) {
-      inp.value = sec.sample;
+      const pool = R.samples[cat] || R.samples.finance;
+      inp.value = pool[rewriteIndex % pool.length];
+      rewriteIndex++;
       liveCheckDream();
       return;
     }
 
-    let text = raw
-      .replace(/не болеть/gi, 'быть полным здоровья и жизненной энергии')
-      .replace(/не иметь долгов/gi, 'жить без финансовых обязательств и свободно управлять капиталом')
-      .replace(/закрыть долги/gi, 'полностью освободиться от кредитов и создать финансовую подушку')
-      .replace(/не бояться/gi, 'действовать смело, спокойно и уверенно')
-      .replace(/не работать на дядю/gi, 'управлять собственным прибыльным проектом')
-      .replace(/не ссориться/gi, 'строить тёплый и уважительный диалог')
-      .replace(/не толстеть/gi, 'сохранять стройность, лёгкость и отличную форму');
-
-    text = text.replace(/^(я\s+)?(очень\s+)?(хочу|мечтаю|желаю|планирую|надо|было бы здорово)\s+/i, '');
-
-    const infinitiveMap = [
-      [/^купить\s+/i, 'Я приобретаю в собственность '],
-      [/^построить\s+/i, 'Я возвожу и обустраиваю '],
-      [/^заработать\s+/i, 'Мой доход достигает уровня, где я получаю '],
-      [/^поехать\s+/i, 'Я отправляюсь в незабываемое путешествие — '],
-      [/^съездить\s+/i, 'Я с радостью посещаю '],
-      [/^выучить\s+/i, 'Я свободно владею и применяю '],
-      [/^создать\s+/i, 'Я запускаю и успешно развиваю '],
-      [/^открыть\s+/i, 'Я открываю и развиваю '],
-      [/^найти\s+/i, 'В мою жизнь приходит '],
-      [/^похудеть\s+/i, 'Я прихожу в отличную физическую форму и лёгкость ']
-    ];
+    let text = raw;
+    R.replacements.forEach(([re, to]) => { text = text.replace(re, to); });
+    text = text.replace(R.lead, '');
 
     let transformed = false;
-    for (let [regex, replacement] of infinitiveMap) {
-      if (regex.test(text)) {
-        text = text.replace(regex, replacement);
+    for (const [re, to] of R.infinitives) {
+      if (re.test(text)) {
+        text = text.replace(re, to);
         transformed = true;
         break;
       }
     }
 
     if (!transformed) {
-      const cleanBody = text.charAt(0).toLowerCase() + text.slice(1).replace(/\.$/, '');
-      const framesRu = [
-        `Я в реальности проживаю этот кадр: ${cleanBody}, и это приносит мне радость и энергию`,
-        `В моей жизни уверенно реализовано: ${cleanBody} — с чётким планом и удовольствием`,
-        `Я живу в этом результате: ${cleanBody}`
-      ];
-      text = framesRu[rewriteIndex % framesRu.length];
+      const body = text.charAt(0).toLowerCase() + text.slice(1).replace(/\.$/, '');
+      text = R.frames[rewriteIndex % R.frames.length](body);
       rewriteIndex++;
     }
 
@@ -1524,7 +1287,7 @@
     inp.value = text;
 
     if (!stepInp.value.trim()) {
-      stepInp.value = `Сделать первый конкретный шаг по сектору «${sec.short}» на этой неделе`;
+      stepInp.value = R.steps[cat] || R.steps.default;
     }
 
     liveCheckDream();
@@ -1532,7 +1295,7 @@
 
   function addDream() {
     const inp = document.getElementById('dreamInput');
-    const sectorId = document.getElementById('dreamCategory').value;
+    const cat = document.getElementById('dreamCategory').value;
     const deadline = document.getElementById('dreamDeadline').value;
     const step = document.getElementById('dreamStepInput').value.trim();
     const text = inp.value.trim();
@@ -1540,7 +1303,7 @@
     if (!text) {
       const fb = document.getElementById('dreamFeedback');
       fb.className = 'alert warn';
-      fb.textContent = '✏️ Сначала напишите текст цели или нажмите «✨ Улучшить».';
+      fb.textContent = t('fb_empty');
       inp.focus();
       return;
     }
@@ -1549,7 +1312,7 @@
       const idx = state.dreams.findIndex(x => x.id === editingDreamId);
       if (idx !== -1) {
         state.dreams[idx].text = text;
-        state.dreams[idx].sectorId = sectorId;
+        state.dreams[idx].cat = cat;
         state.dreams[idx].deadline = deadline;
         state.dreams[idx].step = step;
         if (pendingPhotoDataUrl) {
@@ -1568,14 +1331,14 @@
       return;
     }
     if (state.isPro && state.dreams.length >= PRO_LIMIT) {
-      alert('Достигнут лимит 200 целей!');
+      alert(t('alert_limit_pro'));
       return;
     }
 
     state.dreams.push({
       id: Date.now(),
       text: text,
-      sectorId: sectorId,
+      cat: cat,
       deadline: deadline,
       step: step,
       photo: pendingPhotoDataUrl,
@@ -1591,8 +1354,7 @@
     const d = state.dreams.find(x => x.id === id);
     if (!d) return;
     editingDreamId = id;
-    document.getElementById('dreamCategory').value = d.sectorId || 'center';
-    onSectorChange();
+    document.getElementById('dreamCategory').value = d.cat || 'health';
     document.getElementById('dreamDeadline').value = d.deadline || '';
     document.getElementById('dreamInput').value = d.text || '';
     document.getElementById('dreamStepInput').value = d.step || '';
@@ -1603,7 +1365,7 @@
     } else {
       document.getElementById('photoPreviewBox').style.display = 'none';
     }
-    document.getElementById('submitDreamBtn').textContent = '💾 Сохранить цель';
+    document.getElementById('submitDreamBtn').textContent = t('btn_save_goal');
     document.getElementById('cancelEditBtn').style.display = 'inline-flex';
     liveCheckDream();
     renderDreams();
@@ -1620,7 +1382,7 @@
     document.getElementById('dreamInput').value = '';
     document.getElementById('dreamStepInput').value = '';
     document.getElementById('dreamDeadline').value = '';
-    document.getElementById('submitDreamBtn').textContent = '+ Добавить цель';
+    document.getElementById('submitDreamBtn').textContent = t('btn_add_goal');
     document.getElementById('cancelEditBtn').style.display = 'none';
     clearSelectedPhoto();
     document.getElementById('dreamFeedback').className = 'alert';
@@ -1647,10 +1409,10 @@
     const count = state.dreams.length;
     const countEl = document.getElementById('dreamsCountText');
     if (state.isPro) {
-      countEl.textContent = `${count} / 100+`;
+      countEl.textContent = t('count_pro', { n: count });
       document.getElementById('proBadge').style.display = 'inline-block';
     } else {
-      countEl.textContent = `В списке: ${count} (бесплатно до ${FREE_LIMIT})`;
+      countEl.textContent = t('count_free', { n: count });
       document.getElementById('proBadge').style.display = 'none';
     }
 
@@ -1661,17 +1423,16 @@
     list.innerHTML = '';
 
     if (count === 0) {
-      list.innerHTML = `<div class="empty-state">✨ Ваших целей пока нет в списке. Запишите первую цель выше или нажмите «Подставить пример».</div>`;
+      list.innerHTML = `<div class="empty-state">${t('empty_list')}</div>`;
       return;
     }
 
     state.dreams.forEach((d, idx) => {
-      const sec = getSectorObj(d.sectorId);
       const div = document.createElement('div');
       const isEd = d.id === editingDreamId;
       div.className = 'dream-item' + (d.done ? ' done' : '') + (isEd ? ' editing' : '');
-      const imgHtml = d.photo ? `<img class="dream-thumb" src="${d.photo}" alt="Фото цели" />` : '';
-      const dateHtml = d.deadline ? `<span class="dream-tag">📅 до ${escapeHtml(d.deadline)}</span>` : '';
+      const imgHtml = d.photo ? `<img class="dream-thumb" src="${d.photo}" alt="${escapeHtml(t('photo_alt'))}" />` : '';
+      const dateHtml = d.deadline ? `<span class="dream-tag">${escapeHtml(t('due', { d: d.deadline }))}</span>` : '';
       const stepHtml = d.step ? `<div class="dream-step-note">👣 ${escapeHtml(d.step)}</div>` : '';
 
       div.innerHTML = `
@@ -1681,142 +1442,20 @@
           <div class="dream-body">
             <div class="dream-text">${escapeHtml(d.text)}</div>
             <div class="dream-meta-row">
-              <span class="dream-tag">${escapeHtml(sec.label)}</span>
-              <span class="dream-slot-tag">А1: ячейка #${sec.slot}</span>
+              <span class="dream-tag">${escapeHtml(catName(d.cat))}</span>
               ${dateHtml}
             </div>
           </div>
           <div class="dream-actions">
-            <button type="button" class="icon-btn" onclick="startEditDream(${d.id})" title="Редактировать">✏️</button>
-            <button type="button" class="icon-btn" onclick="toggleDreamDone(${d.id})" title="Выполнено">✓</button>
-            <button type="button" class="icon-btn" onclick="deleteDream(${d.id})" title="Удалить">✕</button>
+            <button type="button" class="icon-btn" onclick="startEditDream(${d.id})" title="${escapeHtml(t('tip_edit'))}">✏️</button>
+            <button type="button" class="icon-btn" onclick="toggleDreamDone(${d.id})" title="${escapeHtml(t('tip_done'))}">✓</button>
+            <button type="button" class="icon-btn" onclick="deleteDream(${d.id})" title="${escapeHtml(t('tip_del'))}">✕</button>
           </div>
         </div>
         ${stepHtml}
       `;
       list.appendChild(div);
     });
-  }
-
-  function getSectorCounts() {
-    const counts = {};
-    SECTORS_3X3.forEach(s => { counts[s.id] = 0; });
-    state.dreams.forEach(d => {
-      const key = counts[d.sectorId] !== undefined ? d.sectorId : 'center';
-      counts[key]++;
-    });
-    return counts;
-  }
-
-  function renderWheel9() {
-    const selectedId = document.getElementById('dreamCategory').value;
-    const counts = getSectorCounts();
-    const grid = document.getElementById('wheel9Grid');
-    grid.innerHTML = '';
-
-    SECTORS_3X3.forEach(sec => {
-      const c = counts[sec.id] || 0;
-      const sectorDreams = state.dreams.filter(d => d.sectorId === sec.id);
-      const latestText = sectorDreams.length > 0 ? sectorDreams[sectorDreams.length - 1].text : 'Пока пусто — нажмите, чтобы добавить';
-
-      const tile = document.createElement('div');
-      tile.className = 'sector-tile' + (sec.isCenter ? ' center-core' : '') + (sec.id === selectedId ? ' active-target' : '');
-      tile.onclick = () => selectSectorFromWheel(sec.id);
-
-      const avatarHtml = (sec.isCenter && state.centerPhoto)
-        ? `<img class="center-avatar-mini" src="${state.centerPhoto}" alt="Центр" />`
-        : '';
-
-      tile.innerHTML = `
-        <div>
-          ${avatarHtml}
-          <div class="sector-tile-title">${escapeHtml(sec.label)}</div>
-          <div class="sector-tile-preview">${escapeHtml(latestText)}</div>
-        </div>
-        <div class="sector-tile-count">${c} ${c === 1 ? 'цель' : (c >= 2 && c <= 4 ? 'цели' : 'целей')}</div>
-      `;
-      grid.appendChild(tile);
-    });
-
-    // Balance diagnosis
-    const adviceEl = document.getElementById('balanceAdviceBox');
-    const total = state.dreams.length;
-    if (total === 0) {
-      adviceEl.innerHTML = '<strong>Индикатор баланса (9 секторов):</strong> начните с центра (#5 — главная цель/образ) и добавьте цели в ключевые сферы жизни.';
-      return;
-    }
-
-    const entries = SECTORS_3X3.map(s => ({ sec: s, count: counts[s.id] || 0 }));
-    const maxEntry = entries.reduce((a, b) => (b.count > a.count ? b : a), entries[0]);
-    const zeroSectors = entries.filter(e => e.count === 0).map(e => e.sec.short);
-    const minEntry = entries.reduce((a, b) => (b.count < a.count ? b : a), entries[0]);
-
-    if (zeroSectors.length === 0) {
-      adviceEl.innerHTML = `<strong>Баланс 3×3:</strong> все 9 секторов заполнены! Больше всего целей в сфере «${escapeHtml(maxEntry.sec.short)}» (${maxEntry.count}).`;
-    } else if (maxEntry.count >= 2 && minEntry.count === 0) {
-      const suggestList = zeroSectors.slice(0, 2).join(' и ');
-      adviceEl.innerHTML = `<strong>Индикатор баланса:</strong> у вас ${maxEntry.count} ${maxEntry.count >= 5 ? 'целей' : 'цели'} в секторе «${escapeHtml(maxEntry.sec.short)}» и 0 в сфере «${escapeHtml(zeroSectors[0])}». Добавьте цель в <strong>${escapeHtml(suggestList)}</strong>, чтобы колесо баланса было гармоничным.`;
-    } else {
-      adviceEl.innerHTML = `<strong>Индикатор баланса:</strong> заполнено ${9 - zeroSectors.length} из 9 секторов. Свободные сферы: <strong>${escapeHtml(zeroSectors.slice(0, 3).join(', '))}</strong>.`;
-    }
-  }
-
-  function setPosterStyle(styleKey, btn) {
-    state.posterStyle = styleKey;
-    saveState();
-    document.querySelectorAll('.style-pill-btn').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-    renderPosterPreview();
-  }
-
-  function renderPosterPreview() {
-    const previewBox = document.getElementById('a1PosterPreview');
-    const styleKey = state.posterStyle || 'minimal';
-    previewBox.className = `a1-poster-preview style-${styleKey}`;
-    document.getElementById('posterStyleName').textContent = POSTER_STYLES[styleKey] || 'Минимализм';
-
-    document.querySelectorAll('.style-pill-btn').forEach(b => {
-      b.classList.toggle('active', b.getAttribute('data-style') === styleKey);
-    });
-
-    const cellsContainer = document.getElementById('posterCells3x3');
-    cellsContainer.innerHTML = '';
-
-    SECTORS_3X3.forEach(sec => {
-      const items = state.dreams.filter(d => d.sectorId === sec.id);
-      const cell = document.createElement('div');
-      cell.className = 'poster-cell' + (sec.isCenter ? ' is-center' : '');
-
-      let bodyText = '';
-      if (styleKey === 'moodboard') {
-        bodyText = items.length > 0 ? items.map(x => `• ${x.text}`).join(' ') : 'Коллаж мечты';
-      } else if (styleKey === 'minimal') {
-        bodyText = items.length > 0 ? items[0].text : 'Образ и срок';
-      } else {
-        bodyText = items.length > 0 ? items.slice(0, 2).map(x => `• ${x.text}`).join('\n') : 'Сектор готов к заполнению';
-      }
-
-      cell.innerHTML = `<strong>${escapeHtml(sec.short)}</strong><div>${escapeHtml(bodyText)}</div>`;
-      cellsContainer.appendChild(cell);
-    });
-  }
-
-  function set30DayCheck() {
-    const now = new Date();
-    now.setDate(now.getDate() + 30);
-    const formatted = now.toISOString().slice(0, 10);
-    state.nextCheckDate = formatted;
-    saveState();
-    render30DayStatus();
-  }
-
-  function render30DayStatus() {
-    const el = document.getElementById('check30Status');
-    if (state.nextCheckDate) {
-      el.textContent = `✅ Следующая сверка карты запланирована на ${state.nextCheckDate} (через 30 дней).`;
-    } else {
-      el.textContent = '';
-    }
   }
 
   function saveUserName() {
@@ -1832,8 +1471,8 @@
       const box = document.createElement('div');
       box.className = 'scenario-box';
       box.innerHTML = `
-        <div class="scenario-label"><span>${s.ru}</span></div>
-        <textarea rows="2" id="scen_${s.id}" placeholder="${s.ph}">${escapeHtml(state.scenario[s.id] || '')}</textarea>
+        <div class="scenario-label"><span>${t('sph_' + s.id)}</span></div>
+        <textarea rows="2" id="scen_${s.id}" placeholder="${escapeHtml(t('ph_' + s.id))}">${escapeHtml(state.scenario[s.id] || '')}</textarea>
       `;
       container.appendChild(box);
     });
@@ -1846,7 +1485,7 @@
       if (el) state.scenario[s.id] = el.value.trim();
     });
     saveState();
-    alert('✅ Сценарий сохранён!');
+    alert(t('alert_scen_saved'));
   }
 
   function prefillSongBrief() {
@@ -1856,83 +1495,30 @@
     }
   }
 
-  function copyTextSafe(text) {
-    const statusEl = document.getElementById('copyStatusBadge');
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => {
-        statusEl.style.display = 'block';
-        statusEl.textContent = '✅ Текст заявки скопирован! Вставьте его в сообщение в MAX или Telegram.';
-      }).catch(() => {
-        fallbackCopy(text, statusEl);
-      });
-    } else {
-      fallbackCopy(text, statusEl);
-    }
-  }
-
-  function fallbackCopy(text, statusEl) {
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      statusEl.style.display = 'block';
-      statusEl.textContent = '✅ Текст заявки скопирован! Вставьте его в сообщение в MAX или Telegram.';
-    } catch (e) {
-      statusEl.style.display = 'block';
-      statusEl.textContent = '📋 Выделите и скопируйте текст заявки из рамки ниже:';
-    }
-  }
-
-  function copyOrderTextOnly() {
-    if (currentOrderMessage) {
-      copyTextSafe(currentOrderMessage);
-    }
-  }
-
-  function orderPackage(pkgName, price) {
-    closePaywall();
-    const name = state.userName || 'Клиент';
+  function orderPackage(pkgKey, price) {
+    const name = state.userName || t('msg_client');
     const songGoals = (document.getElementById('songGoalsInput')?.value || '').trim();
-    const songMood = document.getElementById('songMood')?.value || '';
-    const songPronoun = document.getElementById('songPronoun')?.value || '';
-    const styleLabel = POSTER_STYLES[state.posterStyle] || 'Минимализм';
+    const moodSel = document.getElementById('songMood');
+    const pronSel = document.getElementById('songPronoun');
+    const moodLabel = moodSel.options[moodSel.selectedIndex].textContent;
+    const pronLabel = pronSel.options[pronSel.selectedIndex].textContent;
 
-    let msg =
-      'Здравствуйте! Хочу оформить пакет из приложения «Мои Цели и Мечты».\n' +
-      'Пакет: ' + pkgName + ' (' + price.toLocaleString('ru-RU') + ' ₽)\n' +
-      'Имя: ' + name + '\n' +
-      'Целей в списке: ' + state.dreams.length + '\n' +
-      'Стиль макета 3×3: ' + styleLabel;
-
-    if (state.nextCheckDate) {
-      msg += '\nСверка через 30 дней: ' + state.nextCheckDate;
-    }
+    let msg = [
+      t('msg_hello'),
+      t('msg_pkg', { name: t(pkgKey), price: fmtPrice(price) }),
+      t('msg_name', { name: name }),
+      t('msg_count', { n: state.dreams.length })
+    ].join('\n');
 
     if ((price === 499 || price >= 990) && songGoals) {
-      msg += '\n\nБриф на песню:\n' +
-        '• Цели: ' + songGoals + '\n' +
-        '• Настроение: ' + songMood + '\n' +
-        '• Обращение: ' + songPronoun;
+      msg += '\n\n' + t('msg_brief') + '\n' + [
+        t('msg_b_goals', { v: songGoals }),
+        t('msg_b_mood', { v: moodLabel }),
+        t('msg_b_pron', { v: pronLabel })
+      ].join('\n');
     }
 
-    currentOrderMessage = msg;
-    document.getElementById('orderModalTitle').textContent = pkgName + ' — ' + price.toLocaleString('ru-RU') + ' ₽';
-    document.getElementById('orderPreviewText').textContent = msg;
-    document.getElementById('btnOpenMax').href = MAX_PROFILE_URL;
-    document.getElementById('btnOpenTg').href = TG_CONTACT_URL + encodeURIComponent(msg);
-    document.getElementById('orderModal').classList.add('open');
-
-    copyTextSafe(msg);
-  }
-
-  function closeOrderModal() {
-    document.getElementById('orderModal').classList.remove('open');
+    window.open(ORDER_CONTACT_URL + encodeURIComponent(msg), '_blank');
   }
 
   function openPaywall() {
@@ -1945,41 +1531,34 @@
 
   function activateCode() {
     const code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
-    if (code === 'PRO690' || code === 'A11490' || code === 'SCENARIO2026' || code === 'NEWYEAR' || code === '777') {
+    if (code === 'PRO690' || code === 'PRO500' || code === 'SCENARIO2026' || code === 'NEWYEAR' || code === '777') {
       state.isPro = true;
       saveState();
       closePaywall();
       renderAll();
-      alert('🎉 Доступ открыт! Теперь вы можете добавлять более 100 целей и фото без ограничений.');
+      alert(t('alert_pro_on'));
     } else {
-      alert('Неверный код. После оплаты пакета введите полученный код активации.');
+      alert(t('alert_bad_code'));
     }
   }
 
   function exportCard() {
-    let out = '=== МОИ ЦЕЛИ И МЕЧТЫ • КАРТА 3×3 (9 СЕКТОРОВ) ===\n\n';
-    if (state.userName) out += 'Автор: ' + state.userName + '\n';
-    out += 'Стиль макета А1: ' + (POSTER_STYLES[state.posterStyle] || 'Минимализм') + '\n';
-    if (state.nextCheckDate) out += 'Сверка через 30 дней: ' + state.nextCheckDate + '\n';
-    out += '\n';
-
+    let out = t('exp_head') + '\n\n';
+    if (state.userName) out += t('exp_author', { name: state.userName }) + '\n\n';
     state.dreams.forEach((d, i) => {
-      const sec = getSectorObj(d.sectorId);
-      out += (i + 1) + '. [' + (d.done ? '✓' : ' ') + '] ' + d.text + ' (' + sec.label + ', А1 #' + sec.slot + (d.deadline ? ', до ' + d.deadline : '') + ')\n';
-      if (d.step) out += '   -> Первый шаг: ' + d.step + '\n';
+      out += (i + 1) + '. [' + (d.done ? '✓' : ' ') + '] ' + d.text + ' (' + catName(d.cat) + (d.deadline ? t('exp_by', { d: d.deadline }) : '') + ')\n';
+      if (d.step) out += '   ' + t('exp_step', { s: d.step }) + '\n';
     });
-
-    out += '\n--- СЦЕНАРИЙ ПО 7 СФЕРАМ ---\n';
+    out += '\n' + t('exp_scen') + '\n';
     spheres.forEach(s => {
       if (state.scenario[s.id]) {
-        out += s.ru + ':\n' + state.scenario[s.id] + '\n\n';
+        out += t('sph_' + s.id) + ':\n' + state.scenario[s.id] + '\n\n';
       }
     });
-
     const blob = new Blob([out], { type: 'text/plain;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'Moi_Celi_i_Mechty_A1.txt';
+    a.download = lang === 'en' ? 'My_Goals_and_Dreams.txt' : 'Moi_Celi_i_Mechty.txt';
     a.click();
   }
 
@@ -1988,15 +1567,11 @@
   }
 
   function renderAll() {
-    onSectorChange();
     renderDreams();
-    renderWheel9();
-    renderPosterPreview();
-    render30DayStatus();
     renderScenario();
   }
 
-  renderAll();
+  applyLang();
 </script>
 </body>
 </html>
